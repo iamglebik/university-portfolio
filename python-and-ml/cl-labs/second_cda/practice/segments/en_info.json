@@ -1,0 +1,27 @@
+{
+  "lang": "en",
+  "n": 4,
+  "total_tokens": 1624905,
+  "segments": [
+    {
+      "index": 1,
+      "path": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\segments\\en_seg1.txt",
+      "tokens": 406226
+    },
+    {
+      "index": 2,
+      "path": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\segments\\en_seg2.txt",
+      "tokens": 406226
+    },
+    {
+      "index": 3,
+      "path": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\segments\\en_seg3.txt",
+      "tokens": 406227
+    },
+    {
+      "index": 4,
+      "path": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\segments\\en_seg4.txt",
+      "tokens": 406226
+    }
+  ]
+}

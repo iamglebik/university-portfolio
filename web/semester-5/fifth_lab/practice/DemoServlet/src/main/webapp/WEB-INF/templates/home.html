@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>DevTeam — Главная</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header style="display: flex; justify-content: space-between; align-items: center;">
+    <h1>Система управления DevTeam</h1>
+    <div th:if="${currentUser}" class="user-info">
+        <span style="margin-right: 15px;">👤 <b th:text="${currentUser.login}">user</b> (<span th:text="${currentUser.role}">ROLE</span>)</span>
+        <form th:action="@{/app/logout}" method="post" style="display:inline; padding:0; border:none; background:none;">
+            <button type="submit" style="background: #cc0000; width:auto; padding: 8px 15px; font-size: 14px;">Выйти</button>
+        </form>
+    </div>
+</header>
+
+<div class="container">
+    <div class="card" th:if="${currentUser == null}">
+        <h2>Вы вошли как гость</h2>
+        <p>Чтобы получить доступ к системе, пожалуйста, <a th:href="@{/app/login}">войдите</a> или <a th:href="@{/app/register}">зарегистрируйтесь</a>.</p>
+    </div>
+
+    <div class="card" th:if="${currentUser != null}">
+        <h2>Доступные разделы</h2>
+        <ul class="menu-list">
+            <li><a th:href="@{/app/developers}">Все разработчики</a></li>
+            <li><a th:href="@{/app/projects}">Проекты заказчика</a></li>
+            <li><a th:href="@{/app/project-devs}">Разработчики проекта</a></li>
+            <li><a th:href="@{/app/invoices}">Счета</a></li>
+
+            <li th:if="${currentUser.role.ordinal() >= 2}"><a th:href="@{/app/assign}">Назначить разработчика</a></li>
+            <li th:if="${currentUser.role.ordinal() >= 2}"><a th:href="@{/app/create-invoice}">Выставить счет</a></li>
+        </ul>
+
+        <p th:if="${currentUser.role.ordinal() == 0}" style="color:#cc0000;">
+            * Ваша роль GUEST. Вам доступен только просмотр данных. Обратитесь к администратору для изменения прав.
+        </p>
+    </div>
+</div>
+</body>
+</html>

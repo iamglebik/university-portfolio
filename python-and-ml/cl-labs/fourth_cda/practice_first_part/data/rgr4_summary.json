@@ -1,0 +1,392 @@
+{
+  "gensim_version": "4.4.0",
+  "prep": {
+    "source_file": "D:\\Important\\Labs\\CL_labs\\first_cda\\practice\\data\\ru.txt",
+    "saved_file": "D:\\Important\\Labs\\CL_labs\\fourth_cda\\theory\\preprocessed_ru.txt",
+    "raw_chars": 17730424,
+    "sentences": 2,
+    "total_tokens": 1771940,
+    "unique_tokens": 95860,
+    "preview": "росся_NOUN росся_NOUN йскай_NOUN федёр_NOUN ция_X сокра_NOUN рф_NOUN государство_NOUN восточный_ADJ европа_NOUN северный_ADJ азия_NOUN россия_NOUN крупный_ADJ государство_NOUN мир_NOUN её_ADJ территория_NOUN международный_ADJ признанный_ADJ граница_NOUN составлять_VERB км_NOUN вместе_ADV беларусь_NOUN образовать_VERB союзный_ADJ государство_NOUN население_NOUN страна_NOUN вместе_ADV аннексировать_ADJ крым_NOUN захватить_ADJ россия_NOUN год_NOUN международный_ADJ признавать_ADJ территория_NOUN украина_NOUN составлять_VERB человек_NOUN место_NOUN мир_NOUN столица_NOUN москва_NOUN государственный_ADJ язык_NOUN весь_ADJ территория_NOUN страна_NOUN русский_ADJ ряд_NOUN регион_NOUN россия_NOUN также_PART установить_ADJ свой_ADJ государственный_ADJ официальный_ADJ"
+  },
+  "task1": {
+    "cbow": {
+      "algorithm": "CBOW (sg=0)",
+      "vector_size": 500,
+      "window": 10,
+      "min_count": 2,
+      "vocab_size": 50129,
+      "train_time_sec": 3.72
+    },
+    "skipgram": {
+      "algorithm": "Skip-gram (sg=1)",
+      "vector_size": 300,
+      "window": 10,
+      "min_count": 2,
+      "vocab_size": 50129,
+      "train_time_sec": 6.22
+    },
+    "pairs_comparison": [
+      {
+        "w1": "россия_NOUN",
+        "w2": "государство_NOUN",
+        "cbow": 0.9996,
+        "skipgram": 0.9563,
+        "delta": -0.0433
+      },
+      {
+        "w1": "экономика_NOUN",
+        "w2": "развитие_NOUN",
+        "cbow": 0.9952,
+        "skipgram": 0.9974,
+        "delta": 0.0022
+      },
+      {
+        "w1": "город_NOUN",
+        "w2": "население_NOUN",
+        "cbow": 0.9979,
+        "skipgram": 0.9895,
+        "delta": -0.0084
+      }
+    ],
+    "words_comparison": [
+      {
+        "word": "россия_NOUN",
+        "cbow": [
+          {
+            "word": "год_NOUN",
+            "similarity": 0.9999
+          },
+          {
+            "word": "страна_NOUN",
+            "similarity": 0.9999
+          },
+          {
+            "word": "население_NOUN",
+            "similarity": 0.9998
+          },
+          {
+            "word": "территория_NOUN",
+            "similarity": 0.9998
+          },
+          {
+            "word": "являться_VERB",
+            "similarity": 0.9998
+          }
+        ],
+        "skipgram": [
+          {
+            "word": "страна_NOUN",
+            "similarity": 0.9721
+          },
+          {
+            "word": "мир_NOUN",
+            "similarity": 0.9641
+          },
+          {
+            "word": "место_NOUN",
+            "similarity": 0.9596
+          },
+          {
+            "word": "население_NOUN",
+            "similarity": 0.9585
+          },
+          {
+            "word": "территория_NOUN",
+            "similarity": 0.9584
+          }
+        ]
+      },
+      {
+        "word": "экономика_NOUN",
+        "cbow": [
+          {
+            "word": "год_NOUN",
+            "similarity": 0.9992
+          },
+          {
+            "word": "население_NOUN",
+            "similarity": 0.9992
+          },
+          {
+            "word": "россия_NOUN",
+            "similarity": 0.9992
+          },
+          {
+            "word": "территория_NOUN",
+            "similarity": 0.9992
+          },
+          {
+            "word": "страна_NOUN",
+            "similarity": 0.9992
+          }
+        ],
+        "skipgram": [
+          {
+            "word": "экономический_ADJ",
+            "similarity": 0.9994
+          },
+          {
+            "word": "уровень_NOUN",
+            "similarity": 0.9993
+          },
+          {
+            "word": "состояние_NOUN",
+            "similarity": 0.999
+          },
+          {
+            "word": "союзный_ADJ",
+            "similarity": 0.9988
+          },
+          {
+            "word": "составлять_VERB",
+            "similarity": 0.9988
+          }
+        ]
+      },
+      {
+        "word": "война_NOUN",
+        "cbow": [
+          {
+            "word": "государство_NOUN",
+            "similarity": 0.9994
+          },
+          {
+            "word": "государственный_ADJ",
+            "similarity": 0.9993
+          },
+          {
+            "word": "часть_NOUN",
+            "similarity": 0.9993
+          },
+          {
+            "word": "также_PART",
+            "similarity": 0.9993
+          },
+          {
+            "word": "область_NOUN",
+            "similarity": 0.9993
+          }
+        ],
+        "skipgram": [
+          {
+            "word": "период_NOUN",
+            "similarity": 0.997
+          },
+          {
+            "word": "международный_ADJ",
+            "similarity": 0.997
+          },
+          {
+            "word": "советский_ADJ",
+            "similarity": 0.9967
+          },
+          {
+            "word": "социалистический_ADJ",
+            "similarity": 0.9963
+          },
+          {
+            "word": "столица_NOUN",
+            "similarity": 0.9955
+          }
+        ]
+      }
+    ]
+  },
+  "task2": {
+    "model_id": "180 (НКРЯ, RusVectōrēs)",
+    "vocab_size": 189193,
+    "vector_size": 300,
+    "targets": [
+      {
+        "word": "день_NOUN",
+        "found": true,
+        "neighbors": [
+          {
+            "word": "неделя_NOUN",
+            "similarity": 0.7376
+          },
+          {
+            "word": "день_PROPN",
+            "similarity": 0.7068
+          },
+          {
+            "word": "месяц_NOUN",
+            "similarity": 0.7037
+          },
+          {
+            "word": "час_NOUN",
+            "similarity": 0.6644
+          },
+          {
+            "word": "утро_NOUN",
+            "similarity": 0.6527
+          },
+          {
+            "word": "вечер_NOUN",
+            "similarity": 0.6038
+          },
+          {
+            "word": "сутки_NOUN",
+            "similarity": 0.5923
+          },
+          {
+            "word": "воскресенье_NOUN",
+            "similarity": 0.5843
+          },
+          {
+            "word": "полдень_NOUN",
+            "similarity": 0.5744
+          },
+          {
+            "word": "суббота_NOUN",
+            "similarity": 0.5346
+          }
+        ]
+      },
+      {
+        "word": "ночь_NOUN",
+        "found": true,
+        "neighbors": [
+          {
+            "word": "ночь_PROPN",
+            "similarity": 0.8311
+          },
+          {
+            "word": "вечер_NOUN",
+            "similarity": 0.7184
+          },
+          {
+            "word": "рассвет_NOUN",
+            "similarity": 0.6966
+          },
+          {
+            "word": "ночи_NOUN",
+            "similarity": 0.692
+          },
+          {
+            "word": "полночь_NOUN",
+            "similarity": 0.6705
+          },
+          {
+            "word": "ночь_VERB",
+            "similarity": 0.6615
+          },
+          {
+            "word": "утро_NOUN",
+            "similarity": 0.6264
+          },
+          {
+            "word": "ночной_ADJ",
+            "similarity": 0.6025
+          },
+          {
+            "word": "полдень_NOUN",
+            "similarity": 0.5835
+          },
+          {
+            "word": "сумерки_NOUN",
+            "similarity": 0.5671
+          }
+        ]
+      },
+      {
+        "word": "семантика_NOUN",
+        "found": true,
+        "neighbors": [
+          {
+            "word": "семантический_ADJ",
+            "similarity": 0.8019
+          },
+          {
+            "word": "синтаксический_ADJ",
+            "similarity": 0.7569
+          },
+          {
+            "word": "модальный_ADJ",
+            "similarity": 0.7296
+          },
+          {
+            "word": "семантически_ADV",
+            "similarity": 0.7209
+          },
+          {
+            "word": "смысловой_ADJ",
+            "similarity": 0.7159
+          },
+          {
+            "word": "референция_NOUN",
+            "similarity": 0.7135
+          },
+          {
+            "word": "ноэтический_ADJ",
+            "similarity": 0.708
+          },
+          {
+            "word": "языковой_ADJ",
+            "similarity": 0.7067
+          },
+          {
+            "word": "лингвистический_ADJ",
+            "similarity": 0.6929
+          },
+          {
+            "word": "предикат_NOUN",
+            "similarity": 0.6878
+          }
+        ]
+      },
+      {
+        "word": "студент_NOUN",
+        "found": true,
+        "neighbors": [
+          {
+            "word": "преподаватель_NOUN",
+            "similarity": 0.6744
+          },
+          {
+            "word": "студенческий_ADJ",
+            "similarity": 0.6486
+          },
+          {
+            "word": "университетский_ADJ",
+            "similarity": 0.6443
+          },
+          {
+            "word": "заочник_NOUN",
+            "similarity": 0.6423
+          },
+          {
+            "word": "первокурсник_NOUN",
+            "similarity": 0.641
+          },
+          {
+            "word": "курсистка_NOUN",
+            "similarity": 0.6365
+          },
+          {
+            "word": "дипломник_NOUN",
+            "similarity": 0.6341
+          },
+          {
+            "word": "аспирант_NOUN",
+            "similarity": 0.6338
+          },
+          {
+            "word": "университет_NOUN",
+            "similarity": 0.6302
+          },
+          {
+            "word": "студентка_NOUN",
+            "similarity": 0.6299
+          }
+        ]
+      },
+      {
+        "word": "студент_ADJ",
+        "found": false,
+        "neighbors": []
+      }
+    ]
+  }
+}

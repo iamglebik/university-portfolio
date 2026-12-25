@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Счета</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<h1>Счета</h1>
+<div style="margin-bottom: 20px;">
+    <a th:href="@{/app/create-invoice}" style="display:inline-block; background-color:#1e8e3e; color:white; padding: 10px 15px; text-decoration:none; border-radius:4px;">+ Выставить новый счет</a>
+</div>
+<table>
+    <tr><th>ID</th><th>Проект</th><th>Сумма</th><th>Оплачен</th><th>Действие</th></tr>
+    <tr th:each="i : ${invoices}">
+        <td th:text="${i.id}">1</td>
+        <td th:text="${i.project != null ? i.project.id : '—'}">—</td>
+        <td th:text="${i.amount}">0</td>
+        <td th:text="${i.paid}">false</td>
+        <td>
+            <form method="post" th:action="@{/app/pay-invoice}" th:if="${!i.paid}">
+                <input type="hidden" name="invoiceId" th:value="${i.id}">
+                <button type="submit">Оплатить</button>
+            </form>
+        </td>
+    </tr>
+</table>
+<a th:href="@{/app/}">← На главную</a>
+</body>
+</html>

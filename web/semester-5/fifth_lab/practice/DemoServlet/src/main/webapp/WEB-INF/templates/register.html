@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <h2>Регистрация</h2>
+
+        <!-- Блок вывода ошибки -->
+        <div th:if="${error}" style="background: #f8d7da; color: #721c24; padding: 10px; margin-bottom: 15px; border-left: 4px solid #dc3545;">
+            <b th:text="${error}">Ошибка</b>
+        </div>
+
+        <form method="post" th:action="@{/app/register}">
+            <div style="margin-bottom: 15px;">
+                <label>Логин:</label>
+                <input type="text" name="login" required placeholder="Придумайте логин" style="width: 100%; padding: 8px;">
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <label>Пароль:</label>
+                <input type="password" name="password" required placeholder="Придумайте пароль" style="width: 100%; padding: 8px;">
+            </div>
+
+            <!-- ВОТ ЭТО ПОЛЕ ПОТЕРЯЛОСЬ -->
+            <div style="margin-bottom: 15px;">
+                <label>Повторите пароль:</label>
+                <input type="password" name="password2" required placeholder="Повторите пароль" style="width: 100%; padding: 8px;">
+            </div>
+
+            <button type="submit" style="width: 100%;">Зарегистрироваться</button>
+        </form>
+
+        <p style="text-align: center; margin-top: 15px;">
+            Уже есть аккаунт? <a th:href="@{/app/login}">Войти</a>
+        </p>
+    </div>
+</div>
+</body>
+</html>

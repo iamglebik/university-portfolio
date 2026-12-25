@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Fonts в проекте</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@300;400;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.8;
+            color: #333;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 30px;
+            background-color: #f9f9f9;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Roboto Slab', serif;
+            color: #8B0000;
+        }
+        
+        h1 {
+            text-align: center;
+            font-weight: 700;
+            border-bottom: 3px solid #e74c3c;
+            padding-bottom: 15px;
+            margin-bottom: 40px;
+        }
+        
+        h2 {
+            font-weight: 600;
+            border-left: 4px solid #800020;
+            padding-left: 15px;
+            margin-top: 50px;
+        }
+        
+        h3 {
+            font-weight: 500;
+            color: #660019;
+            margin-top: 30px;
+        }
+        
+        .font-demo {
+            background-color: white;
+            padding: 30px;
+            margin-bottom: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .roboto-slab {
+            font-family: 'Roboto Slab', serif;
+        }
+        
+        .open-sans {
+            font-family: 'Open Sans', sans-serif;
+        }
+        
+        .font-weight-light {
+            font-weight: 300;
+        }
+        
+        .font-weight-regular {
+            font-weight: 400;
+        }
+        
+        .font-weight-bold {
+            font-weight: 700;
+        }
+        
+        .font-weight-semi-bold {
+            font-weight: 600;
+        }
+        
+        .sample-text {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            border-left: 4px solid #2ecc71;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 12px 25px;
+            background-color: #800020;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .back-link:hover {
+            background-color: #660019;
+        }
+        
+        .font-info {
+            background-color: #f9e6ed;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Использование Google Fonts в проекте</h1>
+    
+    <div class="font-info">
+        <p>На этой странице демонстрируется использование двух шрифтов из Google Fonts: <span class="roboto-slab font-weight-bold">Roboto Slab</span> (для заголовков) и <span class="open-sans font-weight-regular">Open Sans</span> (для основного текста).</p>
+    </div>
+    
+    <div class="font-demo">
+        <h2>Шрифт Roboto Slab для заголовков</h2>
+        <p class="roboto-slab font-weight-light">Roboto Slab Light (300): Этот шрифт хорошо подходит для второстепенных заголовков и подзаголовков.</p>
+        
+        <p class="roboto-slab font-weight-regular">Roboto Slab Regular (400): Основной вес для заголовков среднего уровня.</p>
+        
+        <p class="roboto-slab font-weight-bold">Roboto Slab Bold (700): Используется для главных заголовков и акцентирования важных разделов.</p>
+        
+        <div class="sample-text roboto-slab">
+            <h3>Пример заголовка третьего уровня</h3>
+            <p>Roboto Slab — это шрифт с засечками (serif), который является частью семейства Roboto. Он был разработан специально для экранного чтения.</p>
+        </div>
+    </div>
+    
+    <div class="font-demo">
+        <h2>Шрифт Open Sans для основного текста</h2>
+        <p class="open-sans font-weight-light">Open Sans Light (300): Легкое начертание, подходящее для вспомогательного текста.</p>
+        
+        <p class="open-sans font-weight-regular">Open Sans Regular (400): Основное начертание для всего текста контента.</p>
+        
+        <p class="open-sans font-weight-semi-bold">Open Sans Semi-Bold (600): Используется для выделения важных фрагментов текста.</p>
+        
+        <div class="sample-text open-sans">
+            <h3 class="open-sans">Пример основного текста</h3>
+            <p>Open Sans — это гуманистический гротескный шрифт (sans-serif), разработанный Стивом Мэттесоном.</p>
+            <p>Шрифт оптимизирован для веб-интерфейсов, мобильных приложений и печати.</p>
+        </div>
+    </div>
+    
+    <div class="font-demo">
+        <h2>Применение шрифтов в проекте "Отдел кадров"</h2>
+        <p class="open-sans">В основном проекте "Отдел кадров" шрифт <span class="roboto-slab font-weight-bold">Roboto Slab</span> используется для всех заголовков, что придает интерфейсу солидность.</p>
+        
+        <p class="open-sans">Для основного текста используется <span class="open-sans font-weight-regular">Open Sans</span>, который обеспечивает отличную читаемость.</p>
+        
+        <div class="sample-text">
+            <h3 class="roboto-slab">Преимущества сочетания этих шрифтов</h3>
+            <p class="open-sans">Сочетание шрифта с засечками для заголовков и без засечек для основного текста создает визуальную иерархию.</p>
+        </div>
+    </div>
+    
+    <a href="index.html" class="back-link">Вернуться на главную страницу</a>
+</body>
+</html>

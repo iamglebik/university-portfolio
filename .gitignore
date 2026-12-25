@@ -1,0 +1,92 @@
+# Git & OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Secrets & logs
+.env
+.env.*
+*.log
+*firebase*admin*.json
+*.pem
+*.key
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Node / Web
+node_modules/
+dist/
+build/
+.angular/
+
+# C / C++ / Qt / Visual Studio
+x64/
+x86/
+Debug/
+Release/
+*.exe
+*.dll
+*.so
+*.dylib
+*.o
+*.obj
+*.out
+*.pdb
+*.ilk
+*.idb
+*.pro.user
+*.vcxproj.user
+*.suo
+*.sdf
+*.opensdf
+*.ipch
+.vs/
+.qtcreator/
+
+# Java / Eclipse
+.metadata/
+.settings/
+*.class
+*.jar
+*.war
+bin/
+
+# Databases & local data artifacts
+*.mdf
+*.ldf
+*.bak
+*.db
+*.sqlite
+*.sqlite3
+*.dat
+*.idx
+
+# Archives & installers
+*.zip
+*.rar
+*.7z
+*.deb
+*.msi
+
+# Misc / IDE
+.vscode/
+.idea/
+__MACOSX/
+
+# ML caches, weights & large corpora
+.hf_cache/
+outputs/
+model_180/
+_cache/
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.ckpt

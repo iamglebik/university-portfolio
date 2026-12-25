@@ -1,0 +1,2 @@
+SELECT DISTINCT godpost
+FROM Student;

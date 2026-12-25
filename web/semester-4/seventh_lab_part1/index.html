@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отдел кадров - SPA</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>ОТДЕЛ КАДРОВ</h1>
+            <p>Система управления персоналом</p>
+        </header>
+        
+        <nav class="app-nav">
+            <a href="#" data-page="home" class="nav-link active">Главная</a>
+            <a href="#" data-page="employees" class="nav-link">Сотрудники</a>
+        </nav>
+        
+        <main id="app-content" class="app-content"></main>
+        
+        <footer class="app-footer">
+            <p>Лабораторная работа №7 - Single Page Application (SPA)</p>
+            <p>Студент: Синяков Глеб Максимович | Группа: 12 | Дата: 29.03.2026</p>
+        </footer>
+    </div>
+    
+    <script src="js/spa.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var links = document.querySelectorAll('.nav-link');
+            
+            links.forEach(function(link) {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    var page = this.getAttribute('data-page');
+                    appNavigate(page);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

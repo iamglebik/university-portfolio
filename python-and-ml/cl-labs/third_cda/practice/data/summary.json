@@ -1,0 +1,68 @@
+{
+  "langs": {
+    "ru": {
+      "lang": "ru",
+      "task1": {
+        "mode": "lemma",
+        "tokens1": 852779,
+        "tokens2": 852779,
+        "unique1": 59058,
+        "unique2": 62118,
+        "vocab": 91345,
+        "multiset1": 852779,
+        "multiset2": 852779,
+        "intersection_multiset": 629195,
+        "jaccard_multiset": 0.5846,
+        "onehot_cosine": 0.4925,
+        "tf_cosine": 0.9404
+      },
+      "task2": {
+        "mode": "lemma",
+        "bigrams1": 852778,
+        "bigrams2": 852778,
+        "vocab_bigrams": 1162501,
+        "tf_cosine": 0.6162
+      },
+      "task3": {
+        "mode": "lemma",
+        "vocab": 91345,
+        "tfidf_cosine": 0.938
+      }
+    },
+    "en": {
+      "lang": "en",
+      "task1": {
+        "mode": "lemma",
+        "tokens1": 401282,
+        "tokens2": 401282,
+        "unique1": 27609,
+        "unique2": 23148,
+        "vocab": 38222,
+        "multiset1": 401282,
+        "multiset2": 401282,
+        "intersection_multiset": 260067,
+        "jaccard_multiset": 0.4794,
+        "onehot_cosine": 0.4958,
+        "tf_cosine": 0.8168
+      },
+      "task2": {
+        "mode": "lemma",
+        "bigrams1": 401281,
+        "bigrams2": 401281,
+        "vocab_bigrams": 572126,
+        "tf_cosine": 0.3599
+      },
+      "task3": {
+        "mode": "lemma",
+        "vocab": 38222,
+        "tfidf_cosine": 0.7993
+      },
+      "task4": {
+        "tfidf_lemma": 0.7993,
+        "tfidf_stem": 0.7717,
+        "stem_vocab": 33180,
+        "lemma_vocab": 38222
+      }
+    }
+  }
+}

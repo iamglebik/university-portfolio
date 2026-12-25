@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отдел кадров - Динамическое меню</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>ОТДЕЛ КАДРОВ</h1>
+            <p>Динамическое меню на JavaScript</p>
+        </div>
+        
+        <div class="nav">
+            <a href="MAKET_DIV.html">Главная</a>
+            <a href="form.html">Кадровая форма</a>
+            <a href="page6.html">Динамическое меню</a>
+            <a href="storage.html">Хранилище</a>
+        </div>
+        
+        <nav id="horizontal-menu-container" class="horizontal-menu-container"></nav>
+        
+        <div class="main-wrapper">
+            <div class="menu-column">
+                <div class="menu-title">📌 Быстрая навигация</div>
+                <ul class="menu-list">
+                    <li><a href="#" onclick="event.preventDefault(); scrollToSection('about')">📖 О динамическом меню</a></li>
+                    <li><a href="#" onclick="event.preventDefault(); scrollToSection('instruction')">🎯 Инструкция по использованию</a></li>
+                    <li><a href="#" onclick="event.preventDefault(); scrollToSection('info')">ℹ️ Информационная панель</a></li>
+                    <li><a href="#" onclick="event.preventDefault(); showRandomInfo()">🎲 Случайная информация</a></li>
+                </ul>
+                <div style="padding: 15px; border-top: 1px solid #e0e0e0; margin-top: 10px;">
+                    <div style="background-color: #f5e8ef; padding: 12px; border-radius: 6px;">
+                        <div style="font-weight: bold; color: #800020; margin-bottom: 8px;">📊 Статистика меню:</div>
+                        <div style="font-size: 0.85rem; color: #555;" id="menuStats">Загрузка...</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-column">
+                <div class="breadcrumb">
+                    📍 Вы находитесь: <span>Динамическое меню</span> → <span id="currentLocation">Главное меню</span>
+                </div>
+                
+                <div class="content">
+                    <h2 id="about">Динамическое меню с выпадающими подменю</h2>
+                    <p>Меню построено динамически по заданному массиву данных. При нажатии на пункт, имеющий подменю, появляется вертикальное меню с вложенными пунктами. Данное меню полностью строится на JavaScript без использования жестко заданной HTML-структуры.</p>
+                    
+                    <div class="info-box" id="instruction">
+                        <h3>📌 Инструкция по использованию</h3>
+                        <p><strong>Пункты меню с подменю</strong> отмечены стрелкой "▼". При нажатии на них открывается вертикальное подменю.</p>
+                        <p><strong>Пункты с подменю второго уровня</strong> отмечены стрелкой "▶". При нажатии на них открывается дополнительное подменю справа.</p>
+                        <p><strong>Обычные пункты меню</strong> отображают подробную информацию в панели ниже.</p>
+                        <p><strong>Для закрытия подменю</strong> просто кликните в любом месте вне меню.</p>
+                    </div>
+                    
+                    <div id="info" class="demo-section">
+                        <h3>ℹ️ Информация о выбранном пункте</h3>
+                        <p>Нажмите на любой пункт меню, чтобы увидеть подробную информацию здесь.</p>
+                        <div id="click-info" class="click-info">
+                            👈 Ожидание выбора пункта меню...
+                        </div>
+                    </div>
+                    
+                    <h3>📋 Особенности реализации</h3>
+                    <p>Функция <strong>ShowMenu(MenuItemsA, ParentElem, isSubmenu)</strong> рекурсивно строит все уровни меню. Каждому пункту, содержащему подменю, назначается обработчик события click, который динамически создает и отображает вложенное меню.</p>
+                    <p>Меню поддерживает неограниченную вложенность (в данном примере реализовано до 3 уровней). При клике вне области меню все открытые подменю автоматически закрываются.</p>
+                    
+                    <h3>🎯 Навигация по отделам кадров</h3>
+                    <p>Используйте горизонтальное меню для навигации по разделам кадрового учета. Меню содержит информацию о кадровом учете, персонале, отпусках, развитии сотрудников, документах и заработной плате.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Лабораторная работа №6 - Динамическое меню и LocalStorage</p>
+            <p>Студент: Синяков Глеб Максимович | Группа: 12 | Дата: 23.03.2026</p>
+            <p>© 2026 Отдел кадров - Автоматизированная система управления</p>
+        </div>
+    </div>
+    
+    <script src="js/menu-data.js"></script>
+    <script src="js/menu-builder.js"></script>
+    
+    <script>
+        function showInfo(message, details = '') {
+            const infoDiv = document.getElementById('click-info');
+            const locationSpan = document.getElementById('currentLocation');
+            if (infoDiv) {
+                let displayText = '<strong>' + message + '</strong>';
+                if (details) {
+                    displayText += '<br><small>' + details + '</small>';
+                }
+                infoDiv.innerHTML = '📌 ' + displayText;
+                if (locationSpan) {
+                    locationSpan.textContent = message;
+                }
+            }
+        }
+        
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+        
+        function showRandomInfo() {
+            const allItems = [];
+            function collectItems(items) {
+                items.forEach(item => {
+                    if (item.info) {
+                        allItems.push({ name: item.name, info: item.info });
+                    }
+                    if (item.submenu) {
+                        collectItems(item.submenu);
+                    }
+                });
+            }
+            collectItems(MenuA);
+            
+            if (allItems.length > 0) {
+                const random = allItems[Math.floor(Math.random() * allItems.length)];
+                showInfo(random.name, random.info);
+            }
+        }
+        
+        function countMenuItems(items) {
+            let count = 0;
+            items.forEach(item => {
+                count++;
+                if (item.submenu) {
+                    count += countMenuItems(item.submenu);
+                }
+            });
+            return count;
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('horizontal-menu-container');
+            if (container) {
+                ShowMenu(MenuA, container, false);
+            }
+            
+            const totalItems = countMenuItems(MenuA);
+            const statsDiv = document.getElementById('menuStats');
+            if (statsDiv) {
+                statsDiv.innerHTML = `
+                    <div>📌 Всего пунктов: ${totalItems}</div>
+                    <div>📁 Основных разделов: ${MenuA.length}</div>
+                    <div>🔽 Уровней вложенности: 3</div>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>

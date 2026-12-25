@@ -1,0 +1,8 @@
+{
+    "files": [
+        "database.py",
+        "game_window.py",
+        "main.py",
+        "stats_window.py"
+    ]
+}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Выставить счет</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header><h1>Выставить новый счет</h1></header>
+<div class="container">
+    <div class="card">
+        <form method="post" th:action="@{/app/create-invoice}">
+            <label>Выберите проект:</label>
+            <select name="projectId" required class="custom-select">
+                <option value="" disabled selected>-- Выберите проект --</option>
+                <option th:each="p : ${allProjects}"
+                        th:value="${p.id}"
+                        th:text="'Проект №' + ${p.id} + ' (Стоимость: ' + ${p.cost} + ')'">
+                </option>
+            </select>
+
+            <label>Сумма счета (BYN):</label>
+            <input type="number" step="0.01" name="amount" required placeholder="Например: 1500.50">
+
+            <button type="submit" style="background-color: #1e8e3e;">Выставить счет</button>
+        </form>
+        <a th:href="@{/app/invoices}" class="back-link">← К списку счетов</a>
+    </div>
+</div>
+</body>
+</html>

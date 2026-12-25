@@ -1,0 +1,35 @@
+{
+  "lang": "en",
+  "task1": {
+    "mode": "lemma",
+    "tokens1": 401282,
+    "tokens2": 401282,
+    "unique1": 27609,
+    "unique2": 23148,
+    "vocab": 38222,
+    "multiset1": 401282,
+    "multiset2": 401282,
+    "intersection_multiset": 260067,
+    "jaccard_multiset": 0.4794,
+    "onehot_cosine": 0.4958,
+    "tf_cosine": 0.8168
+  },
+  "task2": {
+    "mode": "lemma",
+    "bigrams1": 401281,
+    "bigrams2": 401281,
+    "vocab_bigrams": 572126,
+    "tf_cosine": 0.3599
+  },
+  "task3": {
+    "mode": "lemma",
+    "vocab": 38222,
+    "tfidf_cosine": 0.7993
+  },
+  "task4": {
+    "tfidf_lemma": 0.7993,
+    "tfidf_stem": 0.7717,
+    "stem_vocab": 33180,
+    "lemma_vocab": 38222
+  }
+}

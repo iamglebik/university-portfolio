@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отдел кадров - Табличная верстка</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            background-color: #800020;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-style: italic;
+        }
+        
+        .nav {
+            background-color: #f5e8ef;
+            padding: 15px;
+            text-align: center;
+            border-bottom: 2px solid #800020;
+        }
+        
+        .nav a {
+            color: #800020;
+            text-decoration: none;
+            padding: 8px 15px;
+            margin: 0 5px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        .nav a:hover {
+            background-color: #800020;
+            color: white;
+        }
+        
+        .layout-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .layout-table td {
+            vertical-align: top;
+        }
+        
+        .menu-column {
+            width: 250px;
+            background-color: #f9f9f9;
+            border-right: 2px solid #800020;
+            padding: 0;
+        }
+        
+        .content-column {
+            background-color: white;
+            padding: 25px;
+        }
+        
+        .menu {
+            list-style: none;
+        }
+        
+        .menu li {
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .menu a {
+            display: block;
+            padding: 15px 20px;
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .menu a:hover {
+            background-color: #800020;
+            color: white;
+            padding-left: 30px;
+        }
+        
+        .menu-title {
+            background-color: #800020;
+            color: white;
+            padding: 15px 20px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+        
+        .content h2 {
+            color: #800020;
+            margin: 25px 0 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #f0f0f0;
+            font-size: 1.8rem;
+        }
+        
+        .content h2:first-of-type {
+            margin-top: 0;
+        }
+        
+        .content h3 {
+            color: #660019;
+            margin: 20px 0 10px;
+            font-size: 1.4rem;
+        }
+        
+        .content p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+            text-align: justify;
+        }
+        
+        .hr-list {
+            background-color: #f9e6ed;
+            padding: 20px 30px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #800020;
+            list-style-type: square;
+        }
+        
+        .hr-list li {
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+            color: #800020;
+            font-weight: 500;
+        }
+        
+        .quote-box {
+            background-color: #f5e8ef;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 30px 0;
+            text-align: center;
+            border: 2px dashed #800020;
+        }
+        
+        .quote-box p {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #800020;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .separator {
+            text-align: center;
+            margin: 30px 0;
+            font-size: 1.2rem;
+            color: #800020;
+            font-weight: bold;
+        }
+        
+        .separator hr {
+            width: 80%;
+            margin: 10px auto;
+            border: 1px solid #800020;
+        }
+        
+        .footer {
+            background-color: #333;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        .footer p {
+            margin: 5px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .layout-table,
+            .layout-table tbody,
+            .layout-table tr,
+            .layout-table td {
+                display: block;
+            }
+            
+            .menu-column {
+                width: 100%;
+                border-right: none;
+                border-bottom: 2px solid #800020;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>ПРИВЕТ СОТРУДНИКАМ ОТДЕЛА КАДРОВ!</h1>
+            <p>Автоматизированная система управления персоналом</p>
+        </div>
+        
+        <div class="nav">
+            <a href="index.html">Главная</a>
+            <a href="page1.html">Описание</a>
+            <a href="page3.html">Шрифты</a>
+            <a href="page4.html">Таблица</a>
+            <a href="page5.html">Рамка</a>
+        </div>
+        
+        <table class="layout-table">
+            <tr>
+                <td class="menu-column">
+                    <div class="menu-title">Функции отдела кадров:</div>
+                    <ul class="menu">
+                        <li><a href="https://bsu.by/employee/40398-d">планирование персонала</a></li>
+                        <li><a href="https://bsu.by/employee/40398-d">подбор кандидатов</a></li>
+                        <li><a href="https://bsu.by/employee/40398-d">оформление приема</a></li>
+                        <li><a href="https://bsu.by/employee/40398-d">ведение личных дел</a></li>
+                        <li><a href="https://bsu.by/employee/40398-d">кадровый учет</a></li>
+                        <li><a href="https://bsu.by/employee/40398-d">расчет зарплаты</a></li>
+                        <li><a href="https://bsu.by/employee/40398-d">отпуска</a></li>
+                        <li><a href="https://bsu.by/employee/40398-d">больничные листы</a></li>
+                        <li><a href="https://bsu.by/employee/40398-d">командировки</a></li>
+                        <li><a href="https://bsu.by/employee/40398-d">обучение персонала</a></li>
+                        <li><a href="https://bsu.by/employee/40398-d">аттестация</a></li>
+                        <li><a href="https://bsu.by/employee/40398-d">кадровый резерв</a></li>
+                        <li><a href="https://bsu.by/employee/40398-d">мотивация</a></li>
+                        <li><a href="https://bsu.by/employee/40398-d">адаптация</a></li>
+                        <li><a href="https://bsu.by/employee/40398-d">увольнение</a></li>
+                        <li><a href="https://bsu.by/employee/40398-d">отчетность</a></li>
+                        <li><a href="https://bsu.by/employee/40398-d">аналитика</a></li>
+                        <li><a href="https://bsu.by/employee/40398-d">документооборот</a></li>
+                        <li><a href="https://bsu.by/employee/40398-d">воинский учет</a></li>
+                        <li><a href="https://bsu.by/employee/40398-d">охрана труда</a></li>
+                    </ul>
+                </td>
+                
+                <td class="content-column">
+                    <div class="content">
+                        <h2>ОТДЕЛ КАДРОВ</h2>
+                        <p>Отдел кадров — ключевое подразделение организации, которое отвечает за управление персоналом, ведение кадровой документации и обеспечение эффективной работы сотрудников. Основная цель отдела кадров — создание условий для эффективной трудовой деятельности каждого работника.</p>
+                        
+                        <p>Существует множество направлений работы отдела кадров, каждое из которых требует профессионального подхода и знания трудового законодательства. Отдел кадров является связующим звеном между руководством компании и сотрудниками.</p>
+                        
+                        <h2>Автоматизация кадрового учета</h2>
+                        <p>Современные организации внедряют автоматизированные системы управления персоналом. Данный проект представляет собой веб-приложение для автоматизации работы отдела кадров. Система разработана с учетом современных требований к удобству использования и безопасности данных.</p>
+                        
+                        <div class="hr-list">
+                            <h3>Основные функции автоматизированной системы:</h3>
+                            <ul>
+                                <li>Ведение базы данных сотрудников</li>
+                                <li>Оформление приказов по личному составу</li>
+                                <li>Учет рабочего времени</li>
+                                <li>Расчет заработной платы</li>
+                                <li>Формирование отчетности</li>
+                                <li>Кадровое делопроизводство</li>
+                                <li>Управление отпусками и командировками</li>
+                            </ul>
+                        </div>
+                        
+                        <h2>Структура данных</h2>
+                        <p>База данных системы содержит информацию обо всех сотрудниках организации, включая личные данные, контактную информацию, образование, опыт работы, профессиональные навыки. Для каждого сотрудника создается электронное личное дело, в котором хранятся сканированные копии документов.</p>
+                        
+                        <div class="separator">
+                            <hr>
+                            <p>✦ ✦ ✦</p>
+                            <hr>
+                        </div>
+                        
+                        <div class="quote-box">
+                            <p>ГЛАВНОЕ НЕ ДОЛЖНОСТЬ, А ОТВЕТСТВЕННОСТЬ!</p>
+                        </div>
+                        
+                        <h2>Преимущества автоматизации</h2>
+                        <p>Внедрение автоматизированной системы управления отделом кадров приносит организации значительные преимущества. Прежде всего, это сокращение времени на выполнение рутинных операций, повышение точности кадрового учета, обеспечение единообразия кадровых процедур по всей организации.</p>
+                        
+                        <h2>Технологии разработки</h2>
+                        <p>Для разработки системы использованы современные веб-технологии. Клиентская часть реализована на HTML5, CSS3 и JavaScript. Серверная часть построена на платформе Node.js с использованием PostgreSQL в качестве базы данных. Для кэширования данных используется Redis.</p>
+                        
+                        <h2>Перспективы развития</h2>
+                        <p>В будущем планируется расширение функционала системы за счет интеграции с искусственным интеллектом для автоматизации первичного отбора резюме и прогнозирования кадровых потребностей. Также планируется развитие мобильного приложения системы.</p>
+                    </div>
+                </td>
+            </tr>
+        </table>
+        
+        <div class="footer">
+            <p>Лабораторная работа №2 - Табличная верстка (MAKET_TABLE)</p>
+            <p>Студент: Синяков Глеб Максимович | Группа: 12 | Дата: 22.02.26</p>
+            <p>© 2026 Отдел кадров - Автоматизированная система управления</p>
+        </div>
+    </div>
+</body>
+</html>

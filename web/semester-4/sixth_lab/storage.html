@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отдел кадров - LocalStorage</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>ОТДЕЛ КАДРОВ</h1>
+            <p>Хранение данных в LocalStorage</p>
+        </div>
+        
+        <div class="nav">
+            <a href="MAKET_DIV.html">Главная</a>
+            <a href="form.html">Кадровая форма</a>
+            <a href="page6.html">Динамическое меню</a>
+            <a href="storage.html">Хранилище</a>
+        </div>
+        
+        <div class="main-wrapper">
+            <div class="menu-column">
+                <div class="menu-title">Управление хранилищем:</div>
+                <ul class="menu-list">
+                    <li><a onclick="showAllStorage()">📋 Показать все записи</a></li>
+                    <li><a onclick="clearAllStorage()">🗑️ Очистить всё хранилище</a></li>
+                    <li><a onclick="getStorageSize()">📊 Размер хранилища</a></li>
+                </ul>
+            </div>
+            
+            <div class="content-column">
+                <div class="content">
+                    <h2>📦 Класс TLocalStorage</h2>
+                    <p>Класс для работы с локальным хранилищем (window.localStorage). Позволяет сохранять, загружать и удалять данные о сотрудниках.</p>
+                    
+                    <div class="storage-panel">
+                        <h3>➕ Добавить/Редактировать запись о сотруднике</h3>
+                        <div class="form-group">
+                            <label>Ключ (Табельный номер):</label>
+                            <input type="text" id="storageKey" placeholder="Например: ТН-001">
+                        </div>
+                        <div class="form-group">
+                            <label>Данные (JSON формат):</label>
+                            <textarea id="storageValue" rows="5" placeholder='{"fullName": "Иванов И.И.", "position": "Инженер", "salary": 50000}'></textarea>
+                        </div>
+                        <div class="btn-group">
+                            <button class="btn-save" onclick="saveToStorage()">💾 Сохранить</button>
+                            <button class="btn-load" onclick="loadFromStorage()">📂 Загрузить по ключу</button>
+                            <button class="btn-delete" onclick="deleteFromStorage()">🗑️ Удалить</button>
+                            <button class="btn-clear" onclick="clearForm()">🧹 Очистить форму</button>
+                        </div>
+                        <div id="message" class="message"></div>
+                    </div>
+                    
+                    <div class="storage-info">
+                        <h3>📁 Сохраненные записи сотрудников</h3>
+                        <div id="storageList" class="storage-list">
+                            <p style="color: #999;">Нажмите "Показать все записи" в левом меню</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Лабораторная работа №6 - Динамическое меню и LocalStorage</p>
+            <p>Студент: Синяков Глеб Максимович | Группа: 12 | Дата: 23.03.2026</p>
+            <p>© 2026 Отдел кадров - Автоматизированная система управления</p>
+        </div>
+    </div>
+    
+    <script src="js/local-storage.js"></script>
+    <script src="js/storage-ui.js"></script>
+</body>
+</html>

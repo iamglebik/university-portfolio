@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа 1: Конвертер цветовых моделей</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        :root {
+            --primary: #3498db;
+            --secondary: #2c3e50;
+            --accent: #e74c3c;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --border-radius: 12px;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1400px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            padding: 30px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid var(--primary);
+            position: relative;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        h1 {
+            color: var(--secondary);
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: #6c757d;
+            font-size: 1.3rem;
+            font-weight: 400;
+        }
+
+        .model-info {
+            font-size: 0.85rem;
+            color: #6c757d;
+            font-weight: 400;
+            opacity: 0.8;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 1200px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+
+        .color-model {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .color-model:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .color-model h2 {
+            font-size: 1.4rem;
+            color: var(--secondary);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(52, 152, 219, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .color-model h2 i {
+            color: var(--primary);
+        }
+
+        .color-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .color-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .color-input-group label {
+            font-weight: 600;
+            color: var(--secondary);
+            font-size: 1.05rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .value-display {
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .input-with-slider {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        input[type="number"] {
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            width: 100%;
+            transition: var(--transition);
+            background: var(--light);
+            font-family: 'Courier New', monospace;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+            background: white;
+        }
+
+        .slider-container {
+            position: relative;
+            padding: 10px 0;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 14px;
+            border-radius: 7px;
+            background: #e0e0e0;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .slider:hover {
+            opacity: 0.9;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .slider::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+        }
+
+        .slider::-moz-range-thumb {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            background: transparent;
+        }
+
+        /* Цвета слайдеров */
+        .red-slider { background: linear-gradient(to right, #000, #ff0000); }
+        .red-slider::-webkit-slider-thumb { background: #ff0000; }
+        
+        .green-slider { background: linear-gradient(to right, #000, #00ff00); }
+        .green-slider::-webkit-slider-thumb { background: #00ff00; }
+        
+        .blue-slider { background: linear-gradient(to right, #000, #0000ff); }
+        .blue-slider::-webkit-slider-thumb { background: #0000ff; }
+        
+        .cyan-slider { background: linear-gradient(to right, #fff, #00ffff); }
+        .cyan-slider::-webkit-slider-thumb { background: #00ffff; }
+        
+        .magenta-slider { background: linear-gradient(to right, #fff, #ff00ff); }
+        .magenta-slider::-webkit-slider-thumb { background: #ff00ff; }
+        
+        .yellow-slider { background: linear-gradient(to right, #fff, #ffff00); }
+        .yellow-slider::-webkit-slider-thumb { background: #ffff00; }
+        
+        .black-slider { background: linear-gradient(to right, #fff, #000); }
+        .black-slider::-webkit-slider-thumb { background: #000; }
+        
+        .hue-slider {
+            background: linear-gradient(to right, 
+                #ff0000, #ffff00, #00ff00, #00ffff, 
+                #0000ff, #ff00ff, #ff0000);
+        }
+        .hue-slider::-webkit-slider-thumb { background: #fff; }
+        
+        .lightness-slider {
+            background: linear-gradient(to right, #000, #808080, #fff);
+        }
+        .lightness-slider::-webkit-slider-thumb { background: #666; }
+        
+        .saturation-slider {
+            background: linear-gradient(to right, #808080, currentColor);
+        }
+        .saturation-slider::-webkit-slider-thumb { background: #fff; }
+
+        .center-column {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .color-preview {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .color-display {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .color-box {
+            width: 100%;
+            height: 180px;
+            border-radius: 15px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+            border: 8px solid white;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .color-box:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .color-info {
+            text-align: center;
+            width: 100%;
+        }
+
+        .hex-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 10px;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 1px;
+            padding: 15px;
+            background: var(--light);
+            border-radius: 10px;
+            border: 2px dashed #dee2e6;
+        }
+
+        .rgb-value {
+            font-size: 1.2rem;
+            color: #6c757d;
+            font-family: 'Courier New', monospace;
+            opacity: 0.9;
+        }
+
+        .color-palette h3 {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .palette-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .palette-color {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .palette-color::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.1);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .palette-color:hover {
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .palette-color:hover::after {
+            opacity: 1;
+        }
+
+        .palette-color.active {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.3);
+            transform: scale(1.05);
+        }
+
+        .color-wheel-container {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .color-wheel-container h3 {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        #colorWheel {
+            border-radius: 50%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 8px solid white;
+            margin: 0 auto;
+            display: block;
+            cursor: crosshair;
+            transition: var(--transition);
+        }
+
+        #colorWheel:hover {
+            transform: rotate(5deg);
+        }
+
+        .wheel-controls {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: -200px auto 0;
+            pointer-events: none;
+        }
+
+        .wheel-marker {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border: 3px solid var(--secondary);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.7);
+            z-index: 10;
+        }
+
+        .warning-message {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            border: 2px solid #ffc107;
+            border-radius: 10px;
+            padding: 18px 25px;
+            margin: 25px 0;
+            display: none;
+            align-items: center;
+            gap: 20px;
+            color: #856404;
+            font-weight: 600;
+            animation: slideIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .warning-message::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 100%;
+            background: var(--warning);
+        }
+
+        .warning-message.show {
+            display: flex;
+        }
+
+        .warning-message i {
+            font-size: 1.8rem;
+            color: var(--warning);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        footer {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 2px solid rgba(0, 0, 0, 0.1);
+            color: #6c757d;
+            margin-top: 30px;
+        }
+
+        footer p {
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+        }
+
+        .instructions {
+            font-style: italic;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.1rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            padding: 10px;
+            border-radius: 8px;
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #2980b9);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #6c757d, #495057);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .copy-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            display: none;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+            animation: slideInRight 0.4s ease;
+        }
+
+        .copy-notification.show {
+            display: flex;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-flask"></i> Лабораторная работа 1</h1>
+            <p class="subtitle">Исследование цветовых моделей: RGB ↔ CMYK ↔ HLS</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Левая колонка: RGB -->
+            <div class="color-model rgb-model">
+                <h2><i class="fas fa-tv"></i> RGB модель</h2>
+                <div class="color-inputs">
+                    <div class="color-input-group">
+                        <label>Red (R) <span class="value-display" id="redValue">120</span></label>
+                        <div class="input-with-slider">
+                            <input type="number" id="red" min="0" max="255" value="120" step="1">
+                            <div class="slider-container">
+                                <input type="range" id="red-slider" min="0" max="255" value="120" class="slider red-slider">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="color-input-group">
+                        <label>Green (G) <span class="value-display" id="greenValue">80</span></label>
+                        <div class="input-with-slider">
+                            <input type="number" id="green" min="0" max="255" value="80" step="1">
+                            <div class="slider-container">
+                                <input type="range" id="green-slider" min="0" max="255" value="80" class="slider green-slider">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="color-input-group">
+                        <label>Blue (B) <span class="value-display" id="blueValue">200</span></label>
+                        <div class="input-with-slider">
+                            <input type="number" id="blue" min="0" max="255" value="200" step="1">
+                            <div class="slider-container">
+                                <input type="range" id="blue-slider" min="0" max="255" value="200" class="slider blue-slider">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Центральная колонка: Предпросмотр и CMYK -->
+            <div class="center-column">
+                <div class="color-preview">
+                    <h2><i class="fas fa-eye-dropper"></i> Предпросмотр цвета</h2>
+                    <div class="color-display">
+                        <div class="color-box" id="colorBox" title="Кликните для копирования цвета"></div>
+                        <div class="color-info">
+                            <div class="hex-value" id="hexValue">#7850C8</div>
+                            <div class="rgb-value" id="rgbValue">rgb(120, 80, 200)</div>
+                        </div>
+                    </div>
+                    
+                    <div class="color-palette">
+                        <h3><i class="fas fa-swatchbook"></i> Палитра цветов</h3>
+                        <div class="palette-grid">
+                            <div class="palette-color" style="background-color: #FF0000;" data-color="#FF0000"></div>
+                            <div class="palette-color" style="background-color: #00FF00;" data-color="#00FF00"></div>
+                            <div class="palette-color" style="background-color: #0000FF;" data-color="#0000FF"></div>
+                            <div class="palette-color" style="background-color: #FFFF00;" data-color="#FFFF00"></div>
+                            <div class="palette-color" style="background-color: #FF00FF;" data-color="#FF00FF"></div>
+                            <div class="palette-color" style="background-color: #00FFFF;" data-color="#00FFFF"></div>
+                            <div class="palette-color" style="background-color: #000000;" data-color="#000000"></div>
+                            <div class="palette-color" style="background-color: #FFFFFF;" data-color="#FFFFFF"></div>
+                            <div class="palette-color" style="background-color: #FFA500;" data-color="#FFA500"></div>
+                            <div class="palette-color" style="background-color: #800080;" data-color="#800080"></div>
+                            <div class="palette-color" style="background-color: #008080;" data-color="#008080"></div>
+                            <div class="palette-color" style="background-color: #A52A2A;" data-color="#A52A2A"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="color-model cmyk-model">
+                    <h2><i class="fas fa-print"></i> CMYK модель</h2>
+                    <div class="color-inputs">
+                        <div class="color-input-group">
+                            <label>Cyan (C) <span class="value-display" id="cyanValue">40%</span></label>
+                            <div class="input-with-slider">
+                                <input type="number" id="cyan" min="0" max="100" value="40" step="1">
+                                <div class="slider-container">
+                                    <input type="range" id="cyan-slider" min="0" max="100" value="40" class="slider cyan-slider">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="color-input-group">
+                            <label>Magenta (M) <span class="value-display" id="magentaValue">60%</span></label>
+                            <div class="input-with-slider">
+                                <input type="number" id="magenta" min="0" max="100" value="60" step="1">
+                                <div class="slider-container">
+                                    <input type="range" id="magenta-slider" min="0" max="100" value="60" class="slider magenta-slider">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="color-input-group">
+                            <label>Yellow (Y) <span class="value-display" id="yellowValue">0%</span></label>
+                            <div class="input-with-slider">
+                                <input type="number" id="yellow" min="0" max="100" value="0" step="1">
+                                <div class="slider-container">
+                                    <input type="range" id="yellow-slider" min="0" max="100" value="0" class="slider yellow-slider">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="color-input-group">
+                            <label>Black (K) <span class="value-display" id="blackValue">22%</span></label>
+                            <div class="input-with-slider">
+                                <input type="number" id="black" min="0" max="100" value="22" step="1">
+                                <div class="slider-container">
+                                    <input type="range" id="black-slider" min="0" max="100" value="22" class="slider black-slider">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Правая колонка: HLS -->
+            <div class="color-model hls-model">
+                <h2><i class="fas fa-adjust"></i> HLS модель</h2>
+                <div class="color-inputs">
+                    <div class="color-input-group">
+                        <label>Hue (H) <span class="value-display" id="hueValue">260°</span></label>
+                        <div class="input-with-slider">
+                            <input type="number" id="hue" min="0" max="360" value="260" step="1">
+                            <div class="slider-container">
+                                <input type="range" id="hue-slider" min="0" max="360" value="260" class="slider hue-slider">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="color-input-group">
+                        <label>Lightness (L) <span class="value-display" id="lightnessValue">55%</span></label>
+                        <div class="input-with-slider">
+                            <input type="number" id="lightness" min="0" max="100" value="55" step="1">
+                            <div class="slider-container">
+                                <input type="range" id="lightness-slider" min="0" max="100" value="55" class="slider lightness-slider">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="color-input-group">
+                        <label>Saturation (S) <span class="value-display" id="saturationValue">60%</span></label>
+                        <div class="input-with-slider">
+                            <input type="number" id="saturation" min="0" max="100" value="60" step="1">
+                            <div class="slider-container">
+                                <input type="range" id="saturation-slider" min="0" max="100" value="60" class="slider saturation-slider">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="color-wheel-container">
+                    <h3><i class="fas fa-circle"></i> Цветовой круг</h3>
+                    <canvas id="colorWheel" width="200" height="200"></canvas>
+                    <div class="wheel-controls">
+                        <div class="wheel-marker" id="wheelMarker"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-primary" id="randomColor">
+                <i class="fas fa-random"></i> Случайный цвет
+            </button>
+            <button class="btn btn-secondary" id="resetColor">
+                <i class="fas fa-redo"></i> Сбросить
+            </button>
+        </div>
+
+        <div class="warning-message" id="warningMessage">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span id="warningText"></span>
+        </div>
+
+        <div class="copy-notification" id="copyNotification">
+            <i class="fas fa-check-circle"></i>
+            <span>Цвет скопирован в буфер обмена!</span>
+        </div>
+
+        <footer>
+            <p><strong>Лабораторная работа по компьютерной графике</strong></p>
+            <p class="instructions">Измените любой параметр цвета - все модели автоматически пересчитаются!</p>
+            <p><small>RGB (0-255) ↔ CMYK (0-100%) ↔ HLS (H:0-360°, S/L:0-100%)</small></p>
+        </footer>
+    </div>
+
+    <script>
+class ColorConverter {
+    constructor() {
+        this.currentColor = {
+            rgb: { r: 120, g: 80, b: 200 },
+            cmyk: { c: 40, m: 60, y: 0, k: 22 },
+            hls: { h: 260, l: 55, s: 60 }
+        };
+        this.lastWarning = null;
+    }
+
+    clamp(value, min, max) {
+        return Math.min(Math.max(value, min), max);
+    }
+
+    checkBounds(value, min, max, type) {
+        if (value < min || value > max) {
+            return `Значение ${type} вышло за границы (${min}-${max}). Исправлено на ${this.clamp(value, min, max)}.`;
+        }
+        return null;
+    }
+
+    // RGB в CMYK (точная формула как в примере)
+    rgbToCmyk(r, g, b) {
+        r = this.clamp(r, 0, 255) / 255;
+        g = this.clamp(g, 0, 255) / 255;
+        b = this.clamp(b, 0, 255) / 255;
+        
+        const k = 1 - Math.max(r, g, b);
+        
+        if (k === 1) {
+            return { c: 0, m: 0, y: 0, k: 100 };
+        }
+        
+        const c = (1 - r - k) / (1 - k);
+        const m = (1 - g - k) / (1 - k);
+        const y = (1 - b - k) / (1 - k);
+        
+        // Округляем до 3 знаков после запятой как в примере
+        return {
+            c: Math.round(c * 100 * 1000) / 1000,
+            m: Math.round(m * 100 * 1000) / 1000,
+            y: Math.round(y * 100 * 1000) / 1000,
+            k: Math.round(k * 100 * 1000) / 1000
+        };
+    }
+
+    // CMYK в RGB (обратная формула)
+    cmykToRgb(c, m, y, k) {
+        c = this.clamp(c, 0, 100) / 100;
+        m = this.clamp(m, 0, 100) / 100;
+        y = this.clamp(y, 0, 100) / 100;
+        k = this.clamp(k, 0, 100) / 100;
+        
+        const r = 255 * (1 - c) * (1 - k);
+        const g = 255 * (1 - m) * (1 - k);
+        const b = 255 * (1 - y) * (1 - k);
+        
+        return {
+            r: Math.round(this.clamp(r, 0, 255)),
+            g: Math.round(this.clamp(g, 0, 255)),
+            b: Math.round(this.clamp(b, 0, 255))
+        };
+    }
+
+    // RGB в HLS (точная формула как в примере)
+    rgbToHls(r, g, b) {
+        r = this.clamp(r, 0, 255) / 255;
+        g = this.clamp(g, 0, 255) / 255;
+        b = this.clamp(b, 0, 255) / 255;
+        
+        const max = Math.max(r, g, b);
+        const min = Math.min(r, g, b);
+        
+        let h, s;
+        let l = (max + min) / 2;
+        
+        if (max === min) {
+            h = s = 0;
+        } else {
+            const d = max - min;
+            s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+            
+            if (max === r) {
+                h = (g - b) / d + (g < b ? 6 : 0);
+            } else if (max === g) {
+                h = (b - r) / d + 2;
+            } else {
+                h = (r - g) / d + 4;
+            }
+            
+            h /= 6;
+        }
+        
+        return {
+            h: Math.round(h * 360 * 100) / 100, // 260.00°
+            l: Math.round(l * 100 * 1000) / 1000, // 54.902%
+            s: Math.round(s * 100 * 1000) / 1000  // 52.174%
+        };
+    }
+
+    // HLS в RGB
+    hlsToRgb(h, l, s) {
+        h = this.clamp(h, 0, 360) / 360;
+        l = this.clamp(l, 0, 100) / 100;
+        s = this.clamp(s, 0, 100) / 100;
+        
+        if (s === 0) {
+            const value = Math.round(l * 255);
+            return { r: value, g: value, b: value };
+        }
+        
+        const hue2rgb = (p, q, t) => {
+            if (t < 0) t += 1;
+            if (t > 1) t -= 1;
+            if (t < 1/6) return p + (q - p) * 6 * t;
+            if (t < 1/2) return q;
+            if (t < 2/3) return p + (q - p) * (2/3 - t) * 6;
+            return p;
+        };
+        
+        const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+        const p = 2 * l - q;
+        
+        const r = hue2rgb(p, q, h + 1/3);
+        const g = hue2rgb(p, q, h);
+        const b = hue2rgb(p, q, h - 1/3);
+        
+        return {
+            r: Math.round(r * 255),
+            g: Math.round(g * 255),
+            b: Math.round(b * 255)
+        };
+    }
+
+    rgbToHex(r, g, b) {
+        r = this.clamp(r, 0, 255);
+        g = this.clamp(g, 0, 255);
+        b = this.clamp(b, 0, 255);
+        
+        return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1).toUpperCase()}`;
+    }
+
+    hexToRgb(hex) {
+        hex = hex.replace(/^#/, '');
+        
+        if (hex.length === 3) {
+            hex = hex.split('').map(c => c + c).join('');
+        }
+        
+        const num = parseInt(hex, 16);
+        return {
+            r: (num >> 16) & 255,
+            g: (num >> 8) & 255,
+            b: num & 255
+        };
+    }
+
+    updateFromRgb(r, g, b) {
+        const rgbWarning = this.checkBounds(r, 0, 255, 'R') ||
+                          this.checkBounds(g, 0, 255, 'G') ||
+                          this.checkBounds(b, 0, 255, 'B');
+        
+        if (rgbWarning) {
+            this.showWarning(rgbWarning);
+        }
+        
+        this.currentColor.rgb = {
+            r: this.clamp(r, 0, 255),
+            g: this.clamp(g, 0, 255),
+            b: this.clamp(b, 0, 255)
+        };
+        
+        // Используем исправленные формулы
+        const cmyk = this.rgbToCmyk(r, g, b);
+        const hls = this.rgbToHls(r, g, b);
+        
+        this.currentColor.cmyk = {
+            c: Math.round(cmyk.c),
+            m: Math.round(cmyk.m),
+            y: Math.round(cmyk.y),
+            k: Math.round(cmyk.k)
+        };
+        
+        this.currentColor.hls = {
+            h: Math.round(hls.h),
+            l: Math.round(hls.l),
+            s: Math.round(hls.s)
+        };
+        
+        return this.currentColor;
+    }
+
+    updateFromCmyk(c, m, y, k) {
+        const cmykWarning = this.checkBounds(c, 0, 100, 'Cyan') ||
+                           this.checkBounds(m, 0, 100, 'Magenta') ||
+                           this.checkBounds(y, 0, 100, 'Yellow') ||
+                           this.checkBounds(k, 0, 100, 'Black');
+        
+        if (cmykWarning) {
+            this.showWarning(cmykWarning);
+        }
+        
+        this.currentColor.cmyk = {
+            c: this.clamp(c, 0, 100),
+            m: this.clamp(m, 0, 100),
+            y: this.clamp(y, 0, 100),
+            k: this.clamp(k, 0, 100)
+        };
+        
+        const rgb = this.cmykToRgb(c, m, y, k);
+        const hls = this.rgbToHls(rgb.r, rgb.g, rgb.b);
+        
+        this.currentColor.rgb = rgb;
+        this.currentColor.hls = {
+            h: Math.round(hls.h),
+            l: Math.round(hls.l),
+            s: Math.round(hls.s)
+        };
+        
+        return this.currentColor;
+    }
+
+    updateFromHls(h, l, s) {
+        const hlsWarning = this.checkBounds(h, 0, 360, 'Hue') ||
+                          this.checkBounds(l, 0, 100, 'Lightness') ||
+                          this.checkBounds(s, 0, 100, 'Saturation');
+        
+        if (hlsWarning) {
+            this.showWarning(hlsWarning);
+        }
+        
+        this.currentColor.hls = {
+            h: this.clamp(h, 0, 360),
+            l: this.clamp(l, 0, 100),
+            s: this.clamp(s, 0, 100)
+        };
+        
+        const rgb = this.hlsToRgb(h, l, s);
+        const cmyk = this.rgbToCmyk(rgb.r, rgb.g, rgb.b);
+        
+        this.currentColor.rgb = rgb;
+        this.currentColor.cmyk = {
+            c: Math.round(cmyk.c),
+            m: Math.round(cmyk.m),
+            y: Math.round(cmyk.y),
+            k: Math.round(cmyk.k)
+        };
+        
+        return this.currentColor;
+    }
+
+    updateFromHex(hex) {
+        try {
+            const rgb = this.hexToRgb(hex);
+            return this.updateFromRgb(rgb.r, rgb.g, rgb.b);
+        } catch (error) {
+            this.showWarning('Неверный HEX формат цвета!');
+            return this.currentColor;
+        }
+    }
+
+    showWarning(message) {
+        if (message !== this.lastWarning) {
+            this.lastWarning = message;
+            window.showWarning(message);
+        }
+    }
+
+    getHexColor() {
+        const { r, g, b } = this.currentColor.rgb;
+        return this.rgbToHex(r, g, b);
+    }
+
+    getCssRgb() {
+        const { r, g, b } = this.currentColor.rgb;
+        return `rgb(${r}, ${g}, ${b})`;
+    }
+
+    generateRandomColor() {
+        const r = Math.floor(Math.random() * 256);
+        const g = Math.floor(Math.random() * 256);
+        const b = Math.floor(Math.random() * 256);
+        return this.updateFromRgb(r, g, b);
+    }
+
+    resetToDefault() {
+        return this.updateFromRgb(120, 80, 200);
+    }
+
+    testExample() {
+        console.log("=== Тестирование примера RGB(120,80,200) ===");
+        
+        const rgb = { r: 120, g: 80, b: 200 };
+        console.log("RGB:", rgb);
+        
+        // RGB → CMYK
+        const cmyk = this.rgbToCmyk(rgb.r, rgb.g, rgb.b);
+        console.log("RGB → CMYK:", cmyk);
+        console.log("Ожидается: C=40.000, M=60.000, Y=0.000, K=21.569");
+        
+        // RGB → HLS
+        const hls = this.rgbToHls(rgb.r, rgb.g, rgb.b);
+        console.log("RGB → HLS:", hls);
+        console.log("Ожидается: H=260.00°, L=54.902%, S=52.174%");
+        
+        // Проверка обратного преобразования
+        const rgbFromCmyk = this.cmykToRgb(cmyk.c, cmyk.m, cmyk.y, cmyk.k);
+        console.log("CMYK → RGB:", rgbFromCmyk);
+        
+        const rgbFromHls = this.hlsToRgb(hls.h, hls.l, hls.s);
+        console.log("HLS → RGB:", rgbFromHls);
+        
+        return { cmyk, hls };
+    }
+
+    drawColorWheel(canvas, hue) {
+        const ctx = canvas.getContext('2d');
+        const centerX = canvas.width / 2;
+        const centerY = canvas.height / 2;
+        const radius = Math.min(centerX, centerY) - 10;
+        
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        for (let angle = 0; angle < 360; angle += 1) {
+            const startAngle = (angle - 0.5) * Math.PI / 180;
+            const endAngle = (angle + 0.5) * Math.PI / 180;
+            
+            const rgbColor = this.hlsToRgb(angle, 50, 100);
+            const color = `rgb(${rgbColor.r}, ${rgbColor.g}, ${rgbColor.b})`;
+            
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY);
+            ctx.arc(centerX, centerY, radius, startAngle, endAngle);
+            ctx.closePath();
+            ctx.fillStyle = color;
+            ctx.fill();
+        }
+        
+        const gradient = ctx.createRadialGradient(
+            centerX, centerY, radius * 0.3,
+            centerX, centerY, radius * 0.8
+        );
+        gradient.addColorStop(0, 'rgba(255, 255, 255, 0.8)');
+        gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, radius * 0.8, 0, Math.PI * 2);
+        ctx.fillStyle = gradient;
+        ctx.fill();
+        
+        const markerAngle = (hue - 90) * Math.PI / 180;
+        const markerRadius = radius * 0.65;
+        const markerX = centerX + markerRadius * Math.cos(markerAngle);
+        const markerY = centerY + markerRadius * Math.sin(markerAngle);
+        
+        ctx.beginPath();
+        ctx.arc(markerX, markerY, 12, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+        ctx.fill();
+        ctx.strokeStyle = '#2c3e50';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        
+        ctx.beginPath();
+        ctx.arc(markerX, markerY, 8, 0, Math.PI * 2);
+        ctx.fillStyle = this.getHexColor();
+        ctx.fill();
+    }
+}
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const converter = new ColorConverter();
+            
+            // Элементы интерфейса
+            const colorBox = document.getElementById('colorBox');
+            const hexValue = document.getElementById('hexValue');
+            const rgbValue = document.getElementById('rgbValue');
+            
+            // Элементы отображения значений
+            const redValue = document.getElementById('redValue');
+            const greenValue = document.getElementById('greenValue');
+            const blueValue = document.getElementById('blueValue');
+            const cyanValue = document.getElementById('cyanValue');
+            const magentaValue = document.getElementById('magentaValue');
+            const yellowValue = document.getElementById('yellowValue');
+            const blackValue = document.getElementById('blackValue');
+            const hueValue = document.getElementById('hueValue');
+            const lightnessValue = document.getElementById('lightnessValue');
+            const saturationValue = document.getElementById('saturationValue');
+            
+            // RGB элементы
+            const redInput = document.getElementById('red');
+            const greenInput = document.getElementById('green');
+            const blueInput = document.getElementById('blue');
+            const redSlider = document.getElementById('red-slider');
+            const greenSlider = document.getElementById('green-slider');
+            const blueSlider = document.getElementById('blue-slider');
+            
+            // CMYK элементы
+            const cyanInput = document.getElementById('cyan');
+            const magentaInput = document.getElementById('magenta');
+            const yellowInput = document.getElementById('yellow');
+            const blackInput = document.getElementById('black');
+            const cyanSlider = document.getElementById('cyan-slider');
+            const magentaSlider = document.getElementById('magenta-slider');
+            const yellowSlider = document.getElementById('yellow-slider');
+            const blackSlider = document.getElementById('black-slider');
+            
+            // HLS элементы
+            const hueInput = document.getElementById('hue');
+            const lightnessInput = document.getElementById('lightness');
+            const saturationInput = document.getElementById('saturation');
+            const hueSlider = document.getElementById('hue-slider');
+            const lightnessSlider = document.getElementById('lightness-slider');
+            const saturationSlider = document.getElementById('saturation-slider');
+            
+            // Цветовой круг
+            const colorWheel = document.getElementById('colorWheel');
+            const wheelMarker = document.getElementById('wheelMarker');
+            
+            // Палитра цветов
+            const paletteColors = document.querySelectorAll('.palette-color');
+            
+            // Кнопки
+            const randomColorBtn = document.getElementById('randomColor');
+            const resetColorBtn = document.getElementById('resetColor');
+            
+            // Уведомления
+            const copyNotification = document.getElementById('copyNotification');
+            function updateUI() {
+                const color = converter.currentColor;
+                const hex = converter.getHexColor();
+                const rgb = converter.getCssRgb();
+                
+                // Обновляем предпросмотр
+                colorBox.style.backgroundColor = hex;
+                hexValue.textContent = hex;
+                rgbValue.textContent = rgb;
+                
+                // Обновляем значения RGB
+                redInput.value = color.rgb.r;
+                greenInput.value = color.rgb.g;
+                blueInput.value = color.rgb.b;
+                redSlider.value = color.rgb.r;
+                greenSlider.value = color.rgb.g;
+                blueSlider.value = color.rgb.b;
+                redValue.textContent = color.rgb.r;
+                greenValue.textContent = color.rgb.g;
+                blueValue.textContent = color.rgb.b;
+                
+                cyanInput.value = color.cmyk.c;
+                magentaInput.value = color.cmyk.m;
+                yellowInput.value = color.cmyk.y;
+                blackInput.value = color.cmyk.k;
+                cyanSlider.value = color.cmyk.c;
+                magentaSlider.value = color.cmyk.m;
+                yellowSlider.value = color.cmyk.y;
+                blackSlider.value = color.cmyk.k;
+                cyanValue.textContent = `${color.cmyk.c}%`;
+                magentaValue.textContent = `${color.cmyk.m}%`;
+                yellowValue.textContent = `${color.cmyk.y}%`;
+                blackValue.textContent = `${color.cmyk.k}%`;
+                
+                hueInput.value = color.hls.h;
+                lightnessInput.value = color.hls.l;
+                saturationInput.value = color.hls.s;
+                hueSlider.value = color.hls.h;
+                lightnessSlider.value = color.hls.l;
+                saturationSlider.value = color.hls.s;
+                hueValue.textContent = `${color.hls.h}°`;
+                lightnessValue.textContent = `${color.hls.l}%`;
+                saturationValue.textContent = `${color.hls.s}%`;
+                
+                converter.drawColorWheel(colorWheel, color.hls.h);
+                
+                updateWheelMarker(color.hls.h);
+                
+                updateActivePaletteColor(hex);
+            }
+            function updateWheelMarker(hue) {
+                const centerX = colorWheel.width / 2;
+                const centerY = colorWheel.height / 2;
+                const radius = Math.min(centerX, centerY) - 10;
+                const markerAngle = (hue - 90) * Math.PI / 180;
+                const markerRadius = radius * 0.65;
+                const markerX = centerX + markerRadius * Math.cos(markerAngle);
+                const markerY = centerY + markerRadius * Math.sin(markerAngle);
+                
+                wheelMarker.style.left = `${(markerX / colorWheel.width) * 100}%`;
+                wheelMarker.style.top = `${(markerY / colorWheel.height) * 100}%`;
+            }
+            
+            function updateActivePaletteColor(hex) {
+                paletteColors.forEach(color => {
+                    if (color.dataset.color.toUpperCase() === hex) {
+                        color.classList.add('active');
+                    } else {
+                        color.classList.remove('active');
+                    }
+                });
+            }
+            
+            window.showWarning = function(message) {
+                const warningElement = document.getElementById('warningMessage');
+                const warningText = document.getElementById('warningText');
+                warningText.textContent = message;
+                warningElement.classList.add('show');
+                
+                setTimeout(() => {
+                    warningElement.classList.remove('show');
+                }, 4000);
+            };
+            function showCopyNotification() {
+                copyNotification.classList.add('show');
+                setTimeout(() => {
+                    copyNotification.classList.remove('show');
+                }, 2000);
+            }
+            function copyToClipboard(text) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showCopyNotification();
+                }).catch(err => {
+                    console.error('Ошибка копирования: ', err);
+                });
+            }
+            function setupRgbListeners() {
+                redInput.addEventListener('input', function() {
+                    const value = parseInt(this.value) || 0;
+                    redSlider.value = value;
+                    converter.updateFromRgb(value, parseInt(greenInput.value) || 0, parseInt(blueInput.value) || 0);
+                    updateUI();
+                });
+                
+                redSlider.addEventListener('input', function() {
+                    redInput.value = this.value;
+                    redValue.textContent = this.value;
+                    converter.updateFromRgb(parseInt(this.value), parseInt(greenInput.value) || 0, parseInt(blueInput.value) || 0);
+                    updateUI();
+                });
+                
+                // Зеленый канал
+                greenInput.addEventListener('input', function() {
+                    const value = parseInt(this.value) || 0;
+                    greenSlider.value = value;
+                    converter.updateFromRgb(parseInt(redInput.value) || 0, value, parseInt(blueInput.value) || 0);
+                    updateUI();
+                });
+                
+                greenSlider.addEventListener('input', function() {
+                    greenInput.value = this.value;
+                    greenValue.textContent = this.value;
+                    converter.updateFromRgb(parseInt(redInput.value) || 0, parseInt(this.value), parseInt(blueInput.value) || 0);
+                    updateUI();
+                });
+                
+                // Синий канал
+                blueInput.addEventListener('input', function() {
+                    const value = parseInt(this.value) || 0;
+                    blueSlider.value = value;
+                    converter.updateFromRgb(parseInt(redInput.value) || 0, parseInt(greenInput.value) || 0, value);
+                    updateUI();
+                });
+                
+                blueSlider.addEventListener('input', function() {
+                    blueInput.value = this.value;
+                    blueValue.textContent = this.value;
+                    converter.updateFromRgb(parseInt(redInput.value) || 0, parseInt(greenInput.value) || 0, parseInt(this.value));
+                    updateUI();
+                });
+            }
+            
+            /**
+             * Обработчики событий для CMYK
+             */
+            function setupCmykListeners() {
+                // Cyan
+                cyanInput.addEventListener('input', function() {
+                    const value = parseInt(this.value) || 0;
+                    cyanSlider.value = value;
+                    converter.updateFromCmyk(value, parseInt(magentaInput.value) || 0, 
+                                          parseInt(yellowInput.value) || 0, parseInt(blackInput.value) || 0);
+                    updateUI();
+                });
+                
+                cyanSlider.addEventListener('input', function() {
+                    cyanInput.value = this.value;
+                    cyanValue.textContent = `${this.value}%`;
+                    converter.updateFromCmyk(parseInt(this.value), parseInt(magentaInput.value) || 0,
+                                          parseInt(yellowInput.value) || 0, parseInt(blackInput.value) || 0);
+                    updateUI();
+                });
+                
+                // Magenta
+                magentaInput.addEventListener('input', function() {
+                    const value = parseInt(this.value) || 0;
+                    magentaSlider.value = value;
+                    converter.updateFromCmyk(parseInt(cyanInput.value) || 0, value,
+                                          parseInt(yellowInput.value) || 0, parseInt(blackInput.value) || 0);
+                    updateUI();
+                });
+                
+                magentaSlider.addEventListener('input', function() {
+                    magentaInput.value = this.value;
+                    magentaValue.textContent = `${this.value}%`;
+                    converter.updateFromCmyk(parseInt(cyanInput.value) || 0, parseInt(this.value),
+                                          parseInt(yellowInput.value) || 0, parseInt(blackInput.value) || 0);
+                    updateUI();
+                });
+                
+                // Yellow
+                yellowInput.addEventListener('input', function() {
+                    const value = parseInt(this.value) || 0;
+                    yellowSlider.value = value;
+                    converter.updateFromCmyk(parseInt(cyanInput.value) || 0, parseInt(magentaInput.value) || 0,
+                                          value, parseInt(blackInput.value) || 0);
+                    updateUI();
+                });
+                
+                yellowSlider.addEventListener('input', function() {
+                    yellowInput.value = this.value;
+                    yellowValue.textContent = `${this.value}%`;
+                    converter.updateFromCmyk(parseInt(cyanInput.value) || 0, parseInt(magentaInput.value) || 0,
+                                          parseInt(this.value), parseInt(blackInput.value) || 0);
+                    updateUI();
+                });
+                
+                blackInput.addEventListener('input', function() {
+                    const value = parseInt(this.value) || 0;
+                    blackSlider.value = value;
+                    converter.updateFromCmyk(parseInt(cyanInput.value) || 0, parseInt(magentaInput.value) || 0,
+                                          parseInt(yellowInput.value) || 0, value);
+                    updateUI();
+                });
+                
+                blackSlider.addEventListener('input', function() {
+                    blackInput.value = this.value;
+                    blackValue.textContent = `${this.value}%`;
+                    converter.updateFromCmyk(parseInt(cyanInput.value) || 0, parseInt(magentaInput.value) || 0,
+                                          parseInt(yellowInput.value) || 0, parseInt(this.value));
+                    updateUI();
+                });
+            }
+            
+            function setupHlsListeners() {
+                hueInput.addEventListener('input', function() {
+                    const value = parseInt(this.value) || 0;
+                    hueSlider.value = value;
+                    converter.updateFromHls(value, parseInt(lightnessInput.value) || 0, parseInt(saturationInput.value) || 0);
+                    updateUI();
+                });
+                
+                hueSlider.addEventListener('input', function() {
+                    hueInput.value = this.value;
+                    hueValue.textContent = `${this.value}°`;
+                    converter.updateFromHls(parseInt(this.value), parseInt(lightnessInput.value) || 0, parseInt(saturationInput.value) || 0);
+                    updateUI();
+                });
+                
+                // Lightness
+                lightnessInput.addEventListener('input', function() {
+                    const value = parseInt(this.value) || 0;
+                    lightnessSlider.value = value;
+                    converter.updateFromHls(parseInt(hueInput.value) || 0, value, parseInt(saturationInput.value) || 0);
+                    updateUI();
+                });
+                
+                lightnessSlider.addEventListener('input', function() {
+                    lightnessInput.value = this.value;
+                    lightnessValue.textContent = `${this.value}%`;
+                    converter.updateFromHls(parseInt(hueInput.value) || 0, parseInt(this.value), parseInt(saturationInput.value) || 0);
+                    updateUI();
+                });
+                
+                // Saturation
+                saturationInput.addEventListener('input', function() {
+                    const value = parseInt(this.value) || 0;
+                    saturationSlider.value = value;
+                    converter.updateFromHls(parseInt(hueInput.value) || 0, parseInt(lightnessInput.value) || 0, value);
+                    updateUI();
+                });
+                
+                saturationSlider.addEventListener('input', function() {
+                    saturationInput.value = this.value;
+                    saturationValue.textContent = `${this.value}%`;
+                    converter.updateFromHls(parseInt(hueInput.value) || 0, parseInt(lightnessInput.value) || 0, parseInt(this.value));
+                    updateUI();
+                });
+            }
+            
+            /**
+             * Обработчик клика на цветовом круге
+             */
+            function setupColorWheelListener() {
+                colorWheel.addEventListener('click', function(e) {
+                    const rect = colorWheel.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    const centerX = colorWheel.width / 2;
+                    const centerY = colorWheel.height / 2;
+                    
+                    const dx = x - centerX;
+                    const dy = y - centerY;
+                    
+                    // Вычисляем угол
+                    let angle = Math.atan2(dy, dx) * 180 / Math.PI;
+                    angle = (angle + 360) % 360;
+                    
+                    // Преобразуем угол в значение Hue (0-360)
+                    let hue = (angle + 90) % 360;
+                    
+                    converter.updateFromHls(hue, converter.currentColor.hls.l, converter.currentColor.hls.s);
+                    updateUI();
+                });
+            }
+            
+            /**
+             * Обработчики для палитры цветов
+             */
+            function setupPaletteListeners() {
+                paletteColors.forEach(color => {
+                    color.addEventListener('click', function() {
+                        const hexColor = this.dataset.color;
+                        converter.updateFromHex(hexColor);
+                        updateUI();
+                    });
+                });
+            }
+            
+            /**
+             * Обработчики для кнопок
+             */
+            function setupButtonListeners() {
+                randomColorBtn.addEventListener('click', function() {
+                    converter.generateRandomColor();
+                    updateUI();
+                });
+                
+                resetColorBtn.addEventListener('click', function() {
+                    converter.resetToDefault();
+                    updateUI();
+                });
+            }
+            
+            /**
+             * Копирование цвета при клике на предпросмотр
+             */
+            function setupCopyListeners() {
+                colorBox.addEventListener('click', function() {
+                    copyToClipboard(converter.getHexColor());
+                });
+                
+                hexValue.addEventListener('click', function() {
+                    copyToClipboard(this.textContent);
+                });
+            }
+            
+            /**
+             * Инициализация всех обработчиков
+             */
+            function init() {
+                setupRgbListeners();
+                setupCmykListeners();
+                setupHlsListeners();
+                setupColorWheelListener();
+                setupPaletteListeners();
+                setupButtonListeners();
+                setupCopyListeners();
+                
+                // Первоначальное обновление интерфейса
+                updateUI();
+                
+                // Анимация при загрузке
+                colorBox.style.animation = 'none';
+                setTimeout(() => {
+                    colorBox.style.animation = '';
+                }, 10);
+            }
+            
+            // Запуск приложения
+            init();
+        });
+    </script>
+</body>
+</html>

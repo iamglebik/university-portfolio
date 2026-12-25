@@ -1,0 +1,9 @@
+{
+  "source_file": "D:\\Important\\Labs\\CL_labs\\first_cda\\practice\\data\\ru.txt",
+  "saved_file": "D:\\Important\\Labs\\CL_labs\\fourth_cda\\theory\\preprocessed_ru.txt",
+  "raw_chars": 17730424,
+  "sentences": 2,
+  "total_tokens": 1771940,
+  "unique_tokens": 95860,
+  "preview": "росся_NOUN росся_NOUN йскай_NOUN федёр_NOUN ция_X сокра_NOUN рф_NOUN государство_NOUN восточный_ADJ европа_NOUN северный_ADJ азия_NOUN россия_NOUN крупный_ADJ государство_NOUN мир_NOUN её_ADJ территория_NOUN международный_ADJ признанный_ADJ граница_NOUN составлять_VERB км_NOUN вместе_ADV беларусь_NOUN образовать_VERB союзный_ADJ государство_NOUN население_NOUN страна_NOUN вместе_ADV аннексировать_ADJ крым_NOUN захватить_ADJ россия_NOUN год_NOUN международный_ADJ признавать_ADJ территория_NOUN украина_NOUN составлять_VERB человек_NOUN место_NOUN мир_NOUN столица_NOUN москва_NOUN государственный_ADJ язык_NOUN весь_ADJ территория_NOUN страна_NOUN русский_ADJ ряд_NOUN регион_NOUN россия_NOUN также_PART установить_ADJ свой_ADJ государственный_ADJ официальный_ADJ"
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{page.title}">Welcome</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/layout :: navbar('home')}"></div>
+
+<div class="container">
+    <div class="card">
+        <h1 th:text="#{page.title}">Добро пожаловать</h1>
+        <p th:text="#{page.greeting(${user})}">Привет, Admin!</p>
+        <p style="color: var(--muted);" th:text="#{page.subtitle}">Subtitle</p>
+    </div>
+
+    <div class="grid-cards">
+        <div class="stat-card">
+            <span class="stat-value" th:text="${customerCount}">0</span>
+            <span class="stat-label" th:text="#{home.stats.customers}">Customers</span>
+            <a th:href="@{/customers}" class="btn btn-sm" th:text="#{home.open}">Open</a>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value" th:text="${developerCount}">0</span>
+            <span class="stat-label" th:text="#{home.stats.developers}">Developers</span>
+            <a th:href="@{/developers}" class="btn btn-sm" th:text="#{home.open}">Open</a>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value" th:text="${projectCount}">0</span>
+            <span class="stat-label" th:text="#{home.stats.projects}">Projects</span>
+            <a th:href="@{/projects}" class="btn btn-sm" th:text="#{home.open}">Open</a>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value" th:text="${assignmentCount}">0</span>
+            <span class="stat-label" th:text="#{home.stats.assignments}">Assignments</span>
+            <a th:href="@{/assignments}" class="btn btn-sm" th:text="#{home.open}">Open</a>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value" th:text="${invoiceCount}">0</span>
+            <span class="stat-label" th:text="#{home.stats.invoices}">Invoices</span>
+            <a th:href="@{/invoices}" class="btn btn-sm" th:text="#{home.open}">Open</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

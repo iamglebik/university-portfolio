@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Векторная модель текста — РГР №3</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">🧮</span>
+    <h1>Векторная модель текста</h1>
+    <span class="tags">РГР №3 · RU · EN</span>
+  </div>
+
+  <div class="steps">
+    <span class="step" id="step-1"><span class="num">1</span>Язык</span>
+    <span class="arrow">→</span>
+    <span class="step" id="step-2"><span class="num">2</span>Тексты</span>
+    <span class="arrow">→</span>
+    <span class="step" id="step-3"><span class="num">3</span>Модели</span>
+  </div>
+
+  <div class="controls">
+    <label>Язык:
+      <select id="lang-select">
+        {% for code, name in langs.items() %}
+          <option value="{{ code }}">{{ name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+  </div>
+</header>
+
+<main class="layout">
+
+  <aside class="sidebar">
+
+    <section class="card">
+      <h2>Шаг 1 · Язык</h2>
+      <div class="hint">
+        Для RU доступны задания 1–3, для EN — все четыре (включая стемминг).
+      </div>
+      <div class="check done" id="chk-lang">
+        <span class="dot"></span>
+        <span id="chk-lang-text">RU выбран</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Шаг 2 · Тексты</h2>
+      <div class="hint">
+        Из корпуса РГР1 берутся два фрагмента примерно равного размера.
+      </div>
+      <button id="prepare-btn">📂 Подготовить два текста</button>
+      <div class="check" id="chk-texts">
+        <span class="dot"></span>
+        <span id="chk-texts-text">Тексты ещё не подготовлены</span>
+      </div>
+      <div class="stat-row"><span>Размер T1:</span><b id="tx1">—</b></div>
+      <div class="stat-row"><span>Размер T2:</span><b id="tx2">—</b></div>
+    </section>
+
+    <section class="card">
+      <h2>Шаг 3 · Модели</h2>
+      <div class="hint">
+        One-hot, TF, биграммы, TF-IDF и стемминг (EN).
+      </div>
+      <button id="build-btn">⚙️ Посчитать модели</button>
+      <button id="build-all-btn" class="ghost">⚙️ Всё (RU + EN)</button>
+      <div class="check" id="chk-models">
+        <span class="dot"></span>
+        <span id="chk-models-text">Модели ещё не посчитаны</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Сводка</h2>
+      <div class="stat-row"><span>Токенов T1:</span><b id="toks1">—</b></div>
+      <div class="stat-row"><span>Токенов T2:</span><b id="toks2">—</b></div>
+      <div class="stat-row"><span>Уникальных T1:</span><b id="uniq1">—</b></div>
+      <div class="stat-row"><span>Уникальных T2:</span><b id="uniq2">—</b></div>
+      <div class="stat-row"><span>Словарь (uni):</span><b id="vocab-uni">—</b></div>
+    </section>
+
+    <section class="card">
+      <h2>Просмотр</h2>
+      <button id="peek-btn" class="ghost">👁 Токены</button>
+      <button id="open-summary-btn" class="ghost">📊 JSON-сводка</button>
+    </section>
+
+  </aside>
+
+  <section class="content">
+
+    <div class="content-header">
+      <h2 id="results-title">Результаты</h2>
+      <div class="pager">
+        <span id="page-info">—</span>
+      </div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="task1" class="active">Задание 1 · One-hot + TF</button>
+      <button data-tab="task2">Задание 2 · Биграммы</button>
+      <button data-tab="task3">Задание 3 · TF-IDF</button>
+      <button data-tab="task4" id="tab-task4">Задание 4 · Стемминг (EN)</button>
+      <button data-tab="examples">Примеры</button>
+    </div>
+
+    <div class="results" id="tab-content">
+      <div class="empty-tab">
+        Выберите язык и нажмите <b>«Посчитать модели»</b> — здесь появятся
+        результаты по выбранному заданию.
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="statusbar">
+  <span id="status">Готово</span>
+</footer>
+
+<div class="modal" id="modal-tokens">
+  <div class="modal-box" style="min-width: 560px; max-width: 760px;">
+    <h3 id="tokens-title">Токены</h3>
+
+    <div class="seg" id="which-seg">
+      <button data-which="1" class="active">Текст 1</button>
+      <button data-which="2">Текст 2</button>
+    </div>
+    <div class="seg" id="mode-seg">
+      <button data-mode="lemma" class="active">lemma</button>
+      <button data-mode="raw">raw</button>
+      <button data-mode="stem">stem (EN)</button>
+    </div>
+
+    <div style="max-height: 50vh; overflow-y: auto;">
+      <table class="tokens-table">
+        <thead>
+          <tr><th class="num">#</th><th>Токен</th></tr>
+        </thead>
+        <tbody id="tokens-body">
+          <tr><td colspan="2" class="empty">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="modal-actions">
+      <button class="ghost" id="peek-refresh">Обновить</button>
+      <button data-close>Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal-summary">
+  <div class="modal-box" style="min-width: 640px; max-width: 900px;">
+    <h3>data/summary.json</h3>
+    <pre id="summary-json"
+         style="background: var(--panel-alt); border: 1px solid var(--border);
+                border-radius: 8px; padding: 12px; max-height: 60vh; overflow: auto;
+                font-family: Consolas, monospace; font-size: 12px; color: var(--text);">—</pre>
+    <div class="modal-actions">
+      <button class="ghost" data-close>Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

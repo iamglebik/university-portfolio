@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отдел кадров - ООП (Лабораторная работа №4)</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>👥 ПРИВЕТ СОТРУДНИКАМ ОТДЕЛА КАДРОВ!</h1>
+            <p>Автоматизированная система управления персоналом (ООП версия)</p>
+            <div class="badges">
+                <span class="variant-badge">Вариант 20 | Отдел кадров</span>
+                <span class="lab-badge">Лабораторная работа №4</span>
+            </div>
+        </header>
+        
+        <nav class="nav">
+            <a href="#">Главная</a>
+            <a href="#">Сотрудники</a>
+            <a href="#">Вакансии</a>
+            <a href="#">Документы</a>
+            <a href="#">Отчеты</a>
+            <a href="#">Контакты</a>
+        </nav>
+        
+        <div class="main-flex">
+            <aside class="menu-column">
+                <div class="menu-title">Функции отдела кадров:</div>
+                <ul class="menu">
+                    <li><a href="#">📊 планирование персонала</a></li>
+                    <li><a href="#">🔍 подбор кандидатов</a></li>
+                    <li><a href="#">📝 оформление приема</a></li>
+                    <li><a href="#">📁 ведение личных дел</a></li>
+                    <li><a href="#">📈 кадровый учет</a></li>
+                    <li><a href="#">💰 расчет зарплаты</a></li>
+                    <li><a href="#">🏖️ отпуска</a></li>
+                    <li><a href="#">🤒 больничные листы</a></li>
+                    <li><a href="#">✈️ командировки</a></li>
+                    <li><a href="#">🎓 обучение персонала</a></li>
+                    <li><a href="#">📋 аттестация</a></li>
+                    <li><a href="#">🗂️ кадровый резерв</a></li>
+                    <li><a href="#">⭐ мотивация</a></li>
+                    <li><a href="#">🤝 адаптация</a></li>
+                    <li><a href="#">🚪 увольнение</a></li>
+                    <li><a href="#">📑 отчетность</a></li>
+                    <li><a href="#">📊 аналитика</a></li>
+                    <li><a href="#">📎 документооборот</a></li>
+                    <li><a href="#">⚔️ воинский учет</a></li>
+                    <li><a href="#">🛡️ охрана труда</a></li>
+                </ul>
+            </aside>
+            
+            <main class="content-column">
+                <section class="info-section">
+                    <h3>
+                        📌 Информация о классе THashStorage
+                        <span class="oop-badge">ООП</span>
+                    </h3>
+                    <p><strong>Класс:</strong> THashStorage - хранилище ключ-значение</p>
+                    <p><strong>Ключ:</strong> Табельный номер сотрудника</p>
+                    <p><strong>Значение:</strong> Информация о сотруднике (объект с полями)</p>
+                    <p><strong>Публичные методы:</strong></p>
+                    <ul>
+                        <li><code>Reset()</code> - очистка хранилища</li>
+                        <li><code>AddValue(key, value)</code> - добавление/обновление</li>
+                        <li><code>GetValue(key)</code> - получение значения по ключу</li>
+                        <li><code>DeleteValue(key)</code> - удаление по ключу</li>
+                        <li><code>GetKeys()</code> - массив всех ключей</li>
+                    </ul>
+                </section>
+                
+                <div class="stats-box" id="stats-container">
+                    <div class="stat-item">
+                        <div class="stat-label">Всего сотрудников</div>
+                        <div class="stat-value" id="total-count">0</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Последнее действие</div>
+                        <div class="stat-value" id="last-action" style="font-size: 1.2rem;">—</div>
+                    </div>
+                </div>
+                
+                <div class="button-grid">
+                    <div class="button-card">
+                        <span class="button-icon">➕</span>
+                        <button onclick="addEmployeeHandler()" class="btn-custom">
+                            Ввод информации о сотруднике
+                        </button>
+                    </div>
+                    
+                    <div class="button-card">
+                        <span class="button-icon">🗑️</span>
+                        <button onclick="deleteEmployeeHandler()" class="btn-custom">
+                            Удаление информации
+                        </button>
+                    </div>
+                    
+                    <div class="button-card">
+                        <span class="button-icon">🔍</span>
+                        <button onclick="getEmployeeHandler()" class="btn-custom">
+                            Получение информации
+                        </button>
+                    </div>
+                    
+                    <div class="button-card">
+                        <span class="button-icon">📋</span>
+                        <button onclick="listAllEmployeesHandler()" class="btn-custom">
+                            Перечень всех сотрудников
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button onclick="addSampleData()" class="btn-secondary">
+                        📦 Заполнить тестовыми данными
+                    </button>
+                    <button onclick="resetStorage()" class="btn-secondary btn-reset">
+                        🧹 Очистить хранилище (Reset)
+                    </button>
+                </div>
+                
+                <section class="console-section">
+                    <div class="console-header">
+                        <span class="console-dot red"></span>
+                        <span class="console-dot yellow"></span>
+                        <span class="console-dot green"></span>
+                        <span class="console-title">Консоль системы (ООП версия)</span>
+                    </div>
+                    <div class="console-content" id="console-placeholder">
+                        Система готова к работе. Используется класс THashStorage.
+                    </div>
+                </section>
+                
+                <article class="content">
+                    <h2>ОТДЕЛ КАДРОВ</h2>
+                    <p>Отдел кадров — ключевое подразделение организации, которое отвечает за управление персоналом, ведение кадровой документации и обеспечение эффективной работы сотрудников. Основная цель отдела кадров — создание условий для эффективной трудовой деятельности каждого работника.</p>
+                    
+                    <p>Существует множество направлений работы отдела кадров, каждое из которых требует профессионального подхода и знания трудового законодательства. Отдел кадров является связующим звеном между руководством компании и сотрудниками.</p>
+                    
+                    <h2>Штатное расписание отдела кадров</h2>
+                    
+                    <table class="staff-table">
+                        <caption>Штатное расписание отдела кадров</caption>
+                        <thead>
+                            <tr>
+                                <th>№</th>
+                                <th>Должность</th>
+                                <th>Оклад (руб.)</th>
+                                <th>Количество</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1</td><td>Начальник отдела кадров</td><td>95 000</td><td>1</td></tr>
+                            <tr><td>2</td><td>Заместитель начальника</td><td>85 000</td><td>1</td></tr>
+                            <tr><td>3</td><td>Старший специалист по подбору</td><td>75 000</td><td>2</td></tr>
+                            <tr><td>4</td><td>Специалист по подбору</td><td>65 000</td><td>3</td></tr>
+                            <tr><td>5</td><td>Инспектор по кадрам</td><td>60 000</td><td>4</td></tr>
+                        </tbody>
+                        <tfoot>
+                            <tr><td colspan="3" style="text-align: right;">Итого:</td><td>11</td></tr>
+                        </tfoot>
+                    </table>
+                    
+                    <div class="hr-list">
+                        <h3>Основные функции автоматизированной системы:</h3>
+                        <ul>
+                            <li>Ведение базы данных сотрудников</li>
+                            <li>Оформление приказов по личному составу</li>
+                            <li>Учет рабочего времени</li>
+                            <li>Расчет заработной платы</li>
+                            <li>Формирование отчетности</li>
+                            <li>Кадровое делопроизводство</li>
+                            <li>Управление отпусками и командировками</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="separator">
+                        <hr>
+                        <p>✦ ✦ ✦</p>
+                        <hr>
+                    </div>
+                    
+                    <div class="quote-box">
+                        <p>КАДРЫ РЕШАЮТ ВСЁ!</p>
+                    </div>
+                    
+                    <h2>Преимущества автоматизации</h2>
+                    <p>Внедрение автоматизированной системы управления отделом кадров приносит организации значительные преимущества. Прежде всего, это сокращение времени на выполнение рутинных операций, повышение точности кадрового учета, обеспечение единообразия кадровых процедур по всей организации.</p>
+                </article>
+            </main>
+        </div>
+        
+        <footer class="footer">
+            <p>Лабораторная работа №4 - ООП в JavaScript (класс THashStorage)</p>
+            <p>Студент: Синяков Глеб Максимович | Группа: 12 | Дата: 02.03.2026</p>
+            <p>© 2026 Отдел кадров - Объектно-ориентированная версия</p>
+        </footer>
+    </div>
+    
+    <script src="js/thash-storage.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/ui-handlers.js"></script>
+</body>
+</html>

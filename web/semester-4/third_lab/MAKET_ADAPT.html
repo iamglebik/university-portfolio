@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отдел кадров - Управление сотрудниками (Адаптивная версия)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f0f0;
+            padding: 20px;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #800020 0%, #660019 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-style: italic;
+        }
+        
+        .variant-badge {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-top: 10px;
+            border: 2px solid white;
+        }
+        
+        .nav {
+            background-color: #f5e8ef;
+            padding: 15px;
+            text-align: center;
+            border-bottom: 2px solid #800020;
+        }
+        
+        .nav a {
+            color: #800020;
+            text-decoration: none;
+            padding: 8px 15px;
+            margin: 0 5px;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .nav a:hover {
+            background-color: #800020;
+            color: white;
+        }
+        
+        .main-flex {
+            display: flex;
+            flex-direction: row;
+        }
+        
+        .menu-column {
+            width: 280px;
+            background-color: #f9f9f9;
+            border-right: 2px solid #800020;
+        }
+        
+        .content-column {
+            flex: 1;
+            padding: 25px;
+        }
+        
+        .menu {
+            list-style: none;
+        }
+        
+        .menu li {
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .menu a {
+            display: block;
+            padding: 12px 20px;
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+        
+        .menu a:hover {
+            background-color: #800020;
+            color: white;
+            padding-left: 30px;
+        }
+        
+        .menu-title {
+            background-color: #800020;
+            color: white;
+            padding: 15px 20px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+        
+        .info-section {
+            background: linear-gradient(145deg, #f9f9f9 0%, #f0f0f0 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border-left: 6px solid #800020;
+        }
+        
+        .info-section h3 {
+            color: #800020;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .info-section p {
+            margin-bottom: 8px;
+        }
+        
+        .info-section ul {
+            margin-left: 20px;
+            margin-top: 8px;
+        }
+        
+        .info-section li {
+            margin-bottom: 3px;
+        }
+        
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .button-card {
+            background-color: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px 15px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .button-card:hover {
+            transform: translateY(-5px);
+            border-color: #800020;
+            box-shadow: 0 15px 30px rgba(128, 0, 32, 0.15);
+        }
+        
+        .button-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .btn-custom {
+            width: 100%;
+            padding: 12px 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(145deg, #800020, #660019);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn-custom:hover {
+            background: linear-gradient(145deg, #660019, #4d0013);
+            transform: scale(1.02);
+            box-shadow: 0 6px 12px rgba(128, 0, 32, 0.3);
+        }
+        
+        .btn-secondary {
+            background-color: #4CAF50;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #45a049;
+            transform: scale(1.02);
+        }
+        
+        .console-section {
+            background-color: #1e1e1e;
+            color: #00ff00;
+            padding: 20px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            margin: 25px 0;
+        }
+        
+        .console-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #333;
+        }
+        
+        .console-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .console-dot.red { background-color: #ff5f56; }
+        .console-dot.yellow { background-color: #ffbd2e; }
+        .console-dot.green { background-color: #27c93f; }
+        
+        .console-title {
+            color: #ccc;
+            margin-left: 10px;
+        }
+        
+        .console-content {
+            background-color: #2d2d2d;
+            padding: 15px;
+            border-radius: 8px;
+            min-height: 120px;
+            font-size: 0.95rem;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        
+        .content h2 {
+            color: #800020;
+            margin: 20px 0 10px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .content h3 {
+            color: #660019;
+            margin: 15px 0 10px;
+        }
+        
+        .staff-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .staff-table caption {
+            background-color: #800020;
+            color: white;
+            padding: 10px;
+            font-weight: bold;
+        }
+        
+        .staff-table th {
+            background-color: #f5e8ef;
+            color: #800020;
+            padding: 10px;
+            border: 1px solid #800020;
+        }
+        
+        .staff-table td {
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+        }
+        
+        .staff-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .quote-box {
+            background-color: #f5e8ef;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+            border: 2px dashed #800020;
+        }
+        
+        .quote-box p {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #800020;
+        }
+        
+        .footer {
+            background-color: #333;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        .footer p {
+            margin: 5px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .main-flex {
+                flex-direction: column;
+            }
+            
+            .menu-column {
+                width: 100%;
+                border-right: none;
+                border-top: 2px solid #800020;
+                order: 2;
+            }
+            
+            .content-column {
+                order: 1;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body { padding: 10px; }
+            
+            .header { padding: 20px 10px; }
+            .header h1 { font-size: 1.5rem; }
+            
+            .nav a {
+                display: block;
+                margin: 5px 0;
+            }
+            
+            .button-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    
+    <script>
+        let employees = {};
+
+        function addEmployee(key, value) {
+            if (key && key.trim() !== '' && value && value.trim() !== '') {
+                employees[key] = value;
+                console.log(`✅ Сотрудник с табельным номером "${key}" успешно добавлен.`);
+            } else {
+                console.log('❌ Ошибка: Табельный номер и информация должны быть заполнены.');
+            }
+        }
+
+        function deleteEmployee(key) {
+            if (employees.hasOwnProperty(key)) {
+                delete employees[key];
+                console.log(`✅ Сотрудник с табельным номером "${key}" успешно удален.`);
+            } else {
+                console.log(`❌ Сотрудник с табельным номером "${key}" не найден.`);
+            }
+        }
+
+        function getEmployeeInfo(key) {
+            if (employees.hasOwnProperty(key)) {
+                return `📋 Табельный номер: ${key} | Информация: ${employees[key]}`;
+            } else {
+                return `❌ нет информации о сотруднике с табельным номером ${key}`;
+            }
+        }
+
+        function listAllEmployees() {
+            let result = '';
+            let count = 0;
+            
+            for (let key in employees) {
+                if (employees.hasOwnProperty(key)) {
+                    result += `📌 Табельный номер: ${key} | Информация: ${employees[key]}\n`;
+                    count++;
+                }
+            }
+            
+            if (count === 0) {
+                return '📭 В базе данных нет сотрудников.';
+            }
+            
+            return result + `\n👥 Всего сотрудников: ${count}`;
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>👥 ПРИВЕТ СОТРУДНИКАМ ОТДЕЛА КАДРОВ!</h1>
+            <p>Автоматизированная система управления персоналом</p>
+            <span class="variant-badge">Вариант 20 | Лабораторная работа №3</span>
+        </div>
+        
+        <div class="nav">
+            <a href="#">Главная</a>
+            <a href="#">Сотрудники</a>
+            <a href="#">Вакансии</a>
+            <a href="#">Документы</a>
+            <a href="#">Отчеты</a>
+            <a href="#">Контакты</a>
+        </div>
+        
+        <div class="main-flex">
+            <!-- Левое меню -->
+            <div class="menu-column">
+                <div class="menu-title">Функции отдела кадров:</div>
+                <ul class="menu">
+                    <li><a href="#">📊 планирование персонала</a></li>
+                    <li><a href="#">🔍 подбор кандидатов</a></li>
+                    <li><a href="#">📝 оформление приема</a></li>
+                    <li><a href="#">📁 ведение личных дел</a></li>
+                    <li><a href="#">📈 кадровый учет</a></li>
+                    <li><a href="#">💰 расчет зарплаты</a></li>
+                    <li><a href="#">🏖️ отпуска</a></li>
+                    <li><a href="#">🤒 больничные листы</a></li>
+                    <li><a href="#">✈️ командировки</a></li>
+                    <li><a href="#">🎓 обучение персонала</a></li>
+                    <li><a href="#">📋 аттестация</a></li>
+                    <li><a href="#">🗂️ кадровый резерв</a></li>
+                    <li><a href="#">⭐ мотивация</a></li>
+                    <li><a href="#">🤝 адаптация</a></li>
+                    <li><a href="#">🚪 увольнение</a></li>
+                    <li><a href="#">📑 отчетность</a></li>
+                    <li><a href="#">📊 аналитика</a></li>
+                    <li><a href="#">📎 документооборот</a></li>
+                    <li><a href="#">⚔️ воинский учет</a></li>
+                    <li><a href="#">🛡️ охрана труда</a></li>
+                </ul>
+            </div>
+            
+            <!-- Основной контент -->
+            <div class="content-column">
+                <!-- Информация о системе -->
+                <div class="info-section">
+                    <h3>📌 Информация о системе</h3>
+                    <p><strong>Хранилище данных:</strong> Хэш (объект JavaScript)</p>
+                    <p><strong>Ключ:</strong> Табельный номер сотрудника</p>
+                    <p><strong>Значение:</strong> Информация о сотруднике (ФИО, должность, дата приема)</p>
+                    <p><strong>Библиотечные функции:</strong> addEmployee, deleteEmployee, getEmployeeInfo, listAllEmployees</p>
+                </div>
+                
+                <!-- Кнопки управления -->
+                <div class="button-grid">
+                    <div class="button-card">
+                        <span class="button-icon">➕</span>
+                        <input type="button" 
+                               onclick="addEmployeeHandler()" 
+                               value="Добавить сотрудника" 
+                               class="btn-custom">
+                    </div>
+                    
+                    <div class="button-card">
+                        <span class="button-icon">🗑️</span>
+                        <input type="button" 
+                               onclick="deleteEmployeeHandler()" 
+                               value="Удалить сотрудника" 
+                               class="btn-custom">
+                    </div>
+                    
+                    <div class="button-card">
+                        <span class="button-icon">🔍</span>
+                        <input type="button" 
+                               onclick="getEmployeeHandler()" 
+                               value="Найти сотрудника" 
+                               class="btn-custom">
+                    </div>
+                    
+                    <div class="button-card">
+                        <span class="button-icon">📋</span>
+                        <input type="button" 
+                               onclick="listAllEmployeesHandler()" 
+                               value="Весь список" 
+                               class="btn-custom">
+                    </div>
+                </div>
+                
+                <!-- Кнопка тестовых данных -->
+                <div style="text-align: center; margin-bottom: 25px;">
+                    <button onclick="addSampleData()" class="btn-secondary">
+                        📦 Заполнить базу тестовыми данными
+                    </button>
+                </div>
+                
+                <!-- Консоль -->
+                <div class="console-section">
+                    <div class="console-header">
+                        <span class="console-dot red"></span>
+                        <span class="console-dot yellow"></span>
+                        <span class="console-dot green"></span>
+                        <span class="console-title">Консоль системы</span>
+                    </div>
+                    <div class="console-content" id="console-placeholder">
+                        Система готова к работе. Нажимайте кнопки для управления базой сотрудников.
+                    </div>
+                </div>
+                
+                <!-- Информационный контент -->
+                <div class="content">
+                    <h2>ОТДЕЛ КАДРОВ</h2>
+                    <p>Отдел кадров — ключевое подразделение организации, которое отвечает за управление персоналом, ведение кадровой документации и обеспечение эффективной работы сотрудников. Основная цель отдела кадров — создание условий для эффективной трудовой деятельности каждого работника.</p>
+                    
+                    <h2>Штатное расписание отдела кадров</h2>
+                    
+                    <table class="staff-table">
+                        <caption>Штатное расписание отдела кадров</caption>
+                        <thead>
+                            <tr>
+                                <th>№</th>
+                                <th>Должность</th>
+                                <th>Оклад (руб.)</th>
+                                <th>Количество</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1</td><td>Начальник отдела кадров</td><td>95 000</td><td>1</td></tr>
+                            <tr><td>2</td><td>Заместитель начальника</td><td>85 000</td><td>1</td></tr>
+                            <tr><td>3</td><td>Старший специалист по подбору</td><td>75 000</td><td>2</td></tr>
+                            <tr><td>4</td><td>Специалист по подбору</td><td>65 000</td><td>3</td></tr>
+                            <tr><td>5</td><td>Инспектор по кадрам</td><td>60 000</td><td>4</td></tr>
+                        </tbody>
+                        <tfoot>
+                            <tr><td colspan="3" style="text-align: right;">Итого:</td><td>11</td></tr>
+                        </tfoot>
+                    </table>
+                    
+                    <div class="quote-box">
+                        <p>КАДРЫ РЕШАЮТ ВСЁ!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Лабораторная работа №3 - Объединенная версия (Управление сотрудниками + Адаптивный макет)</p>
+            <p>Студент: Синяков Глеб Максимович | Группа: 12 | Дата: 23.02.26</p>
+            <p>© 2026 Отдел кадров - Автоматизированная система управления</p>
+        </div>
+    </div>
+    
+    <script>
+        (function() {
+            const originalLog = console.log;
+            const consoleDiv = document.getElementById('console-placeholder');
+            
+            console.log = function() {
+                originalLog.apply(console, arguments);
+                
+                const message = Array.from(arguments).join(' ');
+                const line = document.createElement('div');
+                line.textContent = message;
+                line.style.marginBottom = '3px';
+                line.style.borderBottom = '1px solid #444';
+                line.style.paddingBottom = '2px';
+                line.style.fontSize = '0.9rem';
+                consoleDiv.appendChild(line);
+                
+                consoleDiv.scrollTop = consoleDiv.scrollHeight;
+            };
+            
+            const originalClear = console.clear;
+            console.clear = function() {
+                originalClear.apply(console);
+                consoleDiv.innerHTML = 'Система готова к работе. Нажимайте кнопки для управления базой сотрудников.';
+            };
+        })();
+
+        function addEmployeeHandler() {
+            console.clear();
+            console.log('=== ДОБАВЛЕНИЕ НОВОГО СОТРУДНИКА ===');
+            
+            let key = prompt('Введите табельный номер сотрудника (например: ТН-001):', 'ТН-');
+            if (key === null) {
+                console.log('Операция отменена пользователем.');
+                return;
+            }
+            
+            let value = prompt('Введите информацию о сотруднике (ФИО, должность, дата приема):', 'Иванов И.И., Инженер, 01.02.2025');
+            if (value === null) {
+                console.log('Операция отменена пользователем.');
+                return;
+            }
+            
+            addEmployee(key, value);
+            console.log('\n' + listAllEmployees());
+        }
+        
+        function deleteEmployeeHandler() {
+            console.clear();
+            console.log('=== УДАЛЕНИЕ СОТРУДНИКА ===');
+            
+            if (Object.keys(employees).length === 0) {
+                console.log('В базе данных нет сотрудников для удаления.');
+                return;
+            }
+            
+            console.log('Существующие сотрудники:');
+            for (let key in employees) {
+                console.log(`  - ${key}: ${employees[key]}`);
+            }
+            
+            let key = prompt('Введите табельный номер сотрудника для удаления:', '');
+            if (key === null) {
+                console.log('Операция отменена пользователем.');
+                return;
+            }
+            
+            deleteEmployee(key);
+            console.log('\n' + listAllEmployees());
+        }
+        
+        function getEmployeeHandler() {
+            console.clear();
+            console.log('=== ПОИСК ИНФОРМАЦИИ О СОТРУДНИКЕ ===');
+            
+            if (Object.keys(employees).length === 0) {
+                console.log('В базе данных нет сотрудников.');
+                return;
+            }
+            
+            console.log('Доступные сотрудники:');
+            for (let key in employees) {
+                console.log(`  - ${key}`);
+            }
+            
+            let key = prompt('Введите табельный номер сотрудника:', '');
+            if (key === null) {
+                console.log('Операция отменена пользователем.');
+                return;
+            }
+            
+            let info = getEmployeeInfo(key);
+            console.log(info);
+        }
+        
+        function listAllEmployeesHandler() {
+            console.clear();
+            console.log('=== ПОЛНЫЙ СПИСОК СОТРУДНИКОВ ===');
+            console.log(listAllEmployees());
+        }
+        
+        function addSampleData() {
+            console.clear();
+            console.log('=== ЗАГРУЗКА ТЕСТОВЫХ ДАННЫХ ===');
+            addEmployee('ТН-001', 'Иванов И.И., Начальник отдела кадров, с 15.01.2020');
+            addEmployee('ТН-042', 'Петрова М.С., Специалист по подбору, с 10.03.2021');
+            addEmployee('ТН-089', 'Сидоров А.В., Инспектор по кадрам, с 23.06.2022');
+            addEmployee('ТН-115', 'Козлова Е.П., Делопроизводитель, с 01.09.2023');
+            console.log('\n' + listAllEmployees());
+        }
+    </script>
+</body>
+</html>

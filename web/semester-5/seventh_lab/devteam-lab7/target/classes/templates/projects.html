@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{projects.title}">Projects</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/layout :: navbar('projects')}"></div>
+
+<div class="container">
+    <div class="card">
+        <h2 th:text="#{projects.addTitle}">Create Project</h2>
+        <form th:action="@{/projects}" method="post" class="form-inline">
+            <div class="form-group">
+                <label th:text="#{projects.techTask}">Tech Task</label>
+                <select name="techTaskId" required>
+                    <option th:each="tt : ${techTasks}"
+                            th:value="${tt.id}"
+                            th:text="|#${tt.id} - ${tt.customer.name}: ${tt.description}|">Task</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label th:text="#{projects.cost}">Cost</label>
+                <input type="number" name="cost" step="0.01" min="0" value="100000" required>
+            </div>
+            <button type="submit" class="btn" th:text="#{common.add}">Add</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+            <h2 style="margin:0;" th:text="#{projects.title}">Projects</h2>
+            <form th:action="@{/projects}" method="get" class="form-inline">
+                <select name="customerId">
+                    <option value="" th:text="#{projects.allCustomers}">All customers</option>
+                    <option th:each="c : ${customers}"
+                            th:value="${c.id}"
+                            th:text="${c.name}"
+                            th:selected="${selectedCustomerId != null and selectedCustomerId == c.id}">Customer</option>
+                </select>
+                <button type="submit" class="btn btn-sm" th:text="#{common.filter}">Filter</button>
+                <a th:href="@{/projects}" class="btn btn-sm btn-secondary" th:text="#{common.reset}">Reset</a>
+            </form>
+        </div>
+
+        <table>
+            <thead>
+            <tr>
+                <th th:text="#{common.id}">ID</th>
+                <th th:text="#{projects.customer}">Customer</th>
+                <th th:text="#{projects.techTask}">Tech Task</th>
+                <th th:text="#{projects.cost}">Cost</th>
+                <th th:text="#{projects.createdAt}">Created</th>
+                <th th:text="#{common.actions}">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="p : ${projectPage.content}">
+                <td th:text="${p.id}">1</td>
+                <td th:text="${p.techTask.customer.name}">Customer</td>
+                <td th:text="${p.techTask.description}">Description</td>
+                <td th:text="${p.cost}">0.00</td>
+                <td th:text="${p.createdAt}">2026-01-01</td>
+                <td>
+                    <a th:href="@{/projects/{id}(id=${p.id})}" class="btn btn-sm" th:text="#{common.details}">Details</a>
+                </td>
+            </tr>
+            <tr th:if="${projectPage.empty}">
+                <td colspan="6" th:text="#{common.empty}">Empty</td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div th:replace="~{fragments/layout :: pagination(${projectPage}, '/projects', ${pageSize})}"></div>
+    </div>
+</div>
+
+</body>
+</html>

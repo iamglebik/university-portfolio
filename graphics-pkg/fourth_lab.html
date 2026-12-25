@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа 4: Базовые растровые алгоритмы</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: #3498db;
+            margin: 20px 0 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        h3 {
+            color: #2980b9;
+            margin: 15px 0 10px;
+        }
+        
+        .lab-info {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .control-panel {
+            flex: 1;
+            min-width: 300px;
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .visualization {
+            flex: 2;
+            min-width: 700px;
+        }
+        
+        .canvas-container {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            position: relative;
+            cursor: move;
+            user-select: none;
+        }
+        
+        canvas {
+            display: block;
+            background-color: white;
+        }
+        
+        .algorithm-selector {
+            margin-bottom: 20px;
+        }
+        
+        .algorithm-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .algorithm-btn {
+            padding: 10px 5px;
+            background-color: #ecf0f1;
+            border: 1px solid #bdc3c7;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        .algorithm-btn:hover {
+            background-color: #d5dbdb;
+        }
+        
+        .algorithm-btn.active {
+            background-color: #3498db;
+            color: white;
+            border-color: #2980b9;
+        }
+        
+        .point-input {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        label {
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        input {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .execution-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        button {
+            padding: 10px 15px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-size: 16px;
+            flex: 1;
+        }
+        
+        button:hover {
+            background-color: #2980b9;
+        }
+        
+        button:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+        }
+        
+        .results {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        
+        .time-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        .step-info {
+            margin-top: 10px;
+        }
+        
+        .calculations {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+            font-size: 13px;
+        }
+        
+        .grid-info {
+            background-color: #e8f4fc;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 14px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .point-indicator {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+        }
+        
+        .point-start {
+            background-color: #2ecc71;
+            border: 2px solid #27ae60;
+        }
+        
+        .point-end {
+            background-color: #e74c3c;
+            border: 2px solid #c0392b;
+        }
+        
+        .coordinates {
+            position: absolute;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-size: 12px;
+            pointer-events: none;
+            transform: translate(5px, 5px);
+            z-index: 10;
+        }
+        
+        .grid-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .grid-controls button {
+            flex: 0 0 auto;
+            padding: 5px 10px;
+            font-size: 14px;
+        }
+        
+        .comparison {
+            margin-top: 20px;
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        
+        .comparison-table th, .comparison-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        .comparison-table th {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        @media (max-width: 1200px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .control-panel, .visualization {
+                min-width: 100%;
+            }
+            
+            .algorithm-buttons {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .algorithm-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .point-input {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Лабораторная работа 4: Базовые растровые алгоритмы</h1>
+            <p>Визуализация алгоритмов растеризации отрезков и окружности</p>
+        </header>
+        
+        <div class="main-content">
+            <div class="control-panel">
+                <h2>Управление</h2>
+                
+                <div class="algorithm-selector">
+                    <h3>Выбор алгоритма</h3>
+                    <div class="algorithm-buttons">
+                        <div class="algorithm-btn active" data-algorithm="step">Пошаговый</div>
+                        <div class="algorithm-btn" data-algorithm="dda">Алгоритм ЦДА</div>
+                        <div class="algorithm-btn" data-algorithm="bresenham">Брезенхема (отрезок)</div>
+                        <div class="algorithm-btn" data-algorithm="wu">Алгоритм Ву (сглаживание)</div>
+                        <div class="algorithm-btn" data-algorithm="castle">Кастла-Питвея</div>
+                        <div class="algorithm-btn" data-algorithm="circle">Брезенхема (окружность)</div>
+                    </div>
+                </div>
+                
+                <div class="point-input">
+                    <div class="input-group">
+                        <label for="startX">Начальная точка X:</label>
+                        <input type="number" id="startX" value="5" min="-100" max="100">
+                    </div>
+                    <div class="input-group">
+                        <label for="startY">Начальная точка Y:</label>
+                        <input type="number" id="startY" value="5" min="-100" max="100">
+                    </div>
+                    <div class="input-group">
+                        <label for="endX">Конечная точка X:</label>
+                        <input type="number" id="endX" value="20" min="-100" max="100">
+                    </div>
+                    <div class="input-group">
+                        <label for="endY">Конечная точка Y:</label>
+                        <input type="number" id="endY" value="15" min="-100" max="100">
+                    </div>
+                </div>
+                
+                <div class="execution-controls">
+                    <button id="drawBtn">Нарисовать</button>
+                    <button id="stepBtn" disabled>Следующий шаг</button>
+                    <button id="resetBtn">Сброс</button>
+                </div>
+                
+                <div class="results">
+                    <h3>Результаты</h3>
+                    <div class="time-info">
+                        <span>Время выполнения:</span>
+                        <span id="timeValue">0 мс</span>
+                    </div>
+                    <div class="time-info">
+                        <span>Количество пикселей:</span>
+                        <span id="pixelCount">0</span>
+                    </div>
+                    <div class="step-info">
+                        <span>Текущий шаг:</span>
+                        <span id="currentStep">-</span>
+                    </div>
+                </div>
+                
+                <div class="calculations">
+                    <h3>Вычисления алгоритма</h3>
+                    <div id="calcDetails">Выберите алгоритм и нарисуйте линию для просмотра вычислений.</div>
+                </div>
+                
+                <div class="grid-info">
+                    <h3>Управление сеткой</h3>
+                    <p>• Перетаскивайте холст мышью для перемещения по сетке</p>
+                    <p>• Используйте колесо мыши для масштабирования</p>
+                    <p>• Для сброса вида сетки нажмите кнопку "Сброс сетки"</p>
+                    <div class="grid-controls">
+                        <button id="resetViewBtn">Сброс сетки</button>
+                        <button id="zoomInBtn">+ Увеличить</button>
+                        <button id="zoomOutBtn">- Уменьшить</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="visualization">
+                <h2>Визуализация</h2>
+                <div class="canvas-container">
+                    <canvas id="gridCanvas" width="800" height="600"></canvas>
+                    <div id="pointIndicators"></div>
+                </div>
+                
+                <div class="algorithm-info">
+                    <h3 id="algorithmTitle">Пошаговый алгоритм</h3>
+                    <p id="algorithmDescription">Алгоритм основан на вычислении точек линии с использованием уравнения y = kx + b. Для каждого целого x вычисляется соответствующее значение y, которое затем округляется до ближайшего целого.</p>
+                </div>
+                
+                <div class="comparison">
+                    <h3>Сравнение алгоритмов</h3>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Алгоритм</th>
+                                <th>Точность</th>
+                                <th>Скорость</th>
+                                <th>Сглаживание</th>
+                                <th>Тип операций</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Пошаговый</td>
+                                <td>Низкая</td>
+                                <td>Медленная</td>
+                                <td>Нет</td>
+                                <td>Вещественные</td>
+                            </tr>
+                            <tr>
+                                <td>ЦДА</td>
+                                <td>Средняя</td>
+                                <td>Средняя</td>
+                                <td>Нет</td>
+                                <td>Вещественные</td>
+                            </tr>
+                            <tr>
+                                <td>Брезенхема</td>
+                                <td>Высокая</td>
+                                <td>Быстрая</td>
+                                <td>Нет</td>
+                                <td>Целочисленные</td>
+                            </tr>
+                            <tr>
+                                <td>Ву</td>
+                                <td>Очень высокая</td>
+                                <td>Средняя</td>
+                                <td>Да</td>
+                                <td>Вещественные</td>
+                            </tr>
+                            <tr>
+                                <td>Кастла-Питвея</td>
+                                <td>Высокая</td>
+                                <td>Быстрая</td>
+                                <td>Нет</td>
+                                <td>Целочисленные</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Лабораторная работа по компьютерной графике. Выполнение: базовые растровые алгоритмы.</p>
+            <p>Для использования: выберите алгоритм, установите координаты точек и нажмите "Нарисовать".</p>
+            <p>Добавлены алгоритмы: Ву (сглаживание) и Кастла-Питвея (оптимизированный Брезенхем).</p>
+        </footer>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('gridCanvas');
+        const ctx = canvas.getContext('2d');
+        const gridSize = 20;
+        
+        let currentAlgorithm = 'step';
+        let isDrawing = false;
+        let stepMode = false;
+        let currentStep = 0;
+        let algorithmSteps = [];
+        let algorithmCalculations = [];
+        let startTime = 0;
+        
+        let offsetX = 0;
+        let offsetY = 0;
+        let scale = 1;
+        let isDragging = false;
+        let lastMouseX = 0;
+        let lastMouseY = 0;
+        
+        const algorithmBtns = document.querySelectorAll('.algorithm-btn');
+        const drawBtn = document.getElementById('drawBtn');
+        const stepBtn = document.getElementById('stepBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const resetViewBtn = document.getElementById('resetViewBtn');
+        const zoomInBtn = document.getElementById('zoomInBtn');
+        const zoomOutBtn = document.getElementById('zoomOutBtn');
+        const timeValue = document.getElementById('timeValue');
+        const pixelCount = document.getElementById('pixelCount');
+        const currentStepEl = document.getElementById('currentStep');
+        const calcDetails = document.getElementById('calcDetails');
+        const algorithmTitle = document.getElementById('algorithmTitle');
+        const algorithmDescription = document.getElementById('algorithmDescription');
+        const pointIndicators = document.getElementById('pointIndicators');
+        
+        const startXInput = document.getElementById('startX');
+        const startYInput = document.getElementById('startY');
+        const endXInput = document.getElementById('endX');
+        const endYInput = document.getElementById('endY');
+        
+        const algorithms = {
+            step: {
+                title: "Пошаговый алгоритм",
+                description: "Алгоритм основан на вычислении точек линии с использованием уравнения y = kx + b. Для каждого целого x в диапазоне от x1 до x2 вычисляется соответствующее значение y = kx + b, которое затем округляется до ближайшего целого. Прост в реализации, но использует операции с плавающей точкой."
+            },
+            dda: {
+                title: "Алгоритм ЦДА (Digital Differential Analyzer)",
+                description: "Алгоритм цифрового дифференциального анализатора (ЦДА) использует приращения для вычисления координат пикселей. На каждом шаге к текущим координатам добавляются приращения Δx и Δy. Эффективнее пошагового алгоритма, но также использует операции с плавающей точкой."
+            },
+            bresenham: {
+                title: "Алгоритм Брезенхема (отрезок)",
+                description: "Алгоритм Брезенхема для отрезков использует только целочисленные операции. На основе анализа знака ошибки определяется, какой пиксель (по горизонтали или диагонали) лучше приближает идеальную линию. Один из самых эффективных алгоритмов растеризации отрезков."
+            },
+            wu: {
+                title: "Алгоритм Ву (Xiaolin Wu's line algorithm)",
+                description: "Алгоритм Ву для сглаживания линий использует антиалиасинг (устранение ступенчатости). Рисует два пикселя на каждом шаге с разной интенсивностью в зависимости от расстояния до идеальной линии. Создает более гладкие линии, но требует больше вычислений."
+            },
+            castle: {
+                title: "Алгоритм Кастла-Питвея (Castle-Pitway)",
+                description: "Оптимизированная версия алгоритма Брезенхема, также известная как 'Fast Line Algorithm'. Использует целочисленную арифметику без умножения и деления. Особенно эффективен для встроенных систем с ограниченными вычислительными ресурсами."
+            },
+            circle: {
+                title: "Алгоритм Брезенхема (окружность)",
+                description: "Алгоритм Брезенхема для окружности использует симметрию окружности для отрисовки только одной восьмой части, а остальные получаются симметричным отражением. Основан на целочисленных вычислениях и анализе ошибки."
+            }
+        };
+        
+        function init() {
+            drawGrid();
+            setupEventListeners();
+            updateAlgorithmInfo('step');
+        }
+        
+        function setupEventListeners() {
+            algorithmBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    algorithmBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentAlgorithm = btn.dataset.algorithm;
+                    updateAlgorithmInfo(currentAlgorithm);
+                    resetCanvas();
+                });
+            });
+            
+            drawBtn.addEventListener('click', () => {
+                const x1 = parseInt(startXInput.value);
+                const y1 = parseInt(startYInput.value);
+                const x2 = parseInt(endXInput.value);
+                const y2 = parseInt(endYInput.value);
+                
+                if (isNaN(x1) || isNaN(y1) || isNaN(x2) || isNaN(y2)) {
+                    alert('Пожалуйста, введите корректные координаты');
+                    return;
+                }
+                
+                resetCanvas();
+                drawPoints(x1, y1, x2, y2);
+                
+                if (currentAlgorithm === 'circle') {
+                    drawCircle(x1, y1, x2, y2);
+                } else {
+                    drawLine(x1, y1, x2, y2);
+                }
+                
+                if (algorithmSteps.length > 0 && stepMode) {
+                    executeStep(currentStep);
+                    currentStep++;
+                    currentStepEl.textContent = `${currentStep} / ${algorithmSteps.length}`;
+                }
+            });
+            
+            stepBtn.addEventListener('click', () => {
+                if (currentStep < algorithmSteps.length) {
+                    executeStep(currentStep);
+                    currentStep++;
+                    currentStepEl.textContent = `${currentStep} / ${algorithmSteps.length}`;
+                    
+                    if (currentStep >= algorithmSteps.length) {
+                        stepBtn.disabled = true;
+                        drawBtn.disabled = false;
+                    }
+                }
+            });
+            
+            resetBtn.addEventListener('click', resetCanvas);
+            
+            resetViewBtn.addEventListener('click', () => {
+                offsetX = 0;
+                offsetY = 0;
+                scale = 1;
+                drawGrid();
+                redrawAll();
+            });
+            
+            zoomInBtn.addEventListener('click', () => {
+                scale *= 1.2;
+                drawGrid();
+                redrawAll();
+            });
+            
+            zoomOutBtn.addEventListener('click', () => {
+                scale /= 1.2;
+                if (scale < 0.1) scale = 0.1;
+                drawGrid();
+                redrawAll();
+            });
+            
+            canvas.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                lastMouseX = e.clientX;
+                lastMouseY = e.clientY;
+                canvas.style.cursor = 'grabbing';
+            });
+            
+            canvas.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                
+                const dx = e.clientX - lastMouseX;
+                const dy = e.clientY - lastMouseY;
+                
+                offsetX += dx;
+                offsetY += dy;
+                
+                lastMouseX = e.clientX;
+                lastMouseY = e.clientY;
+                
+                drawGrid();
+                redrawAll();
+            });
+            
+            canvas.addEventListener('mouseup', () => {
+                isDragging = false;
+                canvas.style.cursor = 'move';
+            });
+            
+            canvas.addEventListener('mouseleave', () => {
+                isDragging = false;
+                canvas.style.cursor = 'move';
+            });
+            
+            canvas.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                const zoomFactor = 1.1;
+                const mouseX = e.clientX - canvas.getBoundingClientRect().left;
+                const mouseY = e.clientY - canvas.getBoundingClientRect().top;
+                
+                const worldX = (mouseX - canvas.width/2 - offsetX) / (gridSize * scale);
+                const worldY = -(mouseY - canvas.height/2 - offsetY) / (gridSize * scale);
+                
+                if (e.deltaY < 0) {
+                    scale *= zoomFactor;
+                } else {
+                    scale /= zoomFactor;
+                    if (scale < 0.1) scale = 0.1;
+                }
+                
+                offsetX = mouseX - canvas.width/2 - worldX * gridSize * scale;
+                offsetY = mouseY - canvas.height/2 + worldY * gridSize * scale;
+                
+                drawGrid();
+                redrawAll();
+            });
+            
+            canvas.addEventListener('click', (e) => {
+                if (isDragging) return;
+                
+                const rect = canvas.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const worldX = Math.round((x - canvas.width/2 - offsetX) / (gridSize * scale));
+                const worldY = Math.round((canvas.height/2 - y + offsetY) / (gridSize * scale));
+                
+                if (!isDrawing) {
+                    startXInput.value = worldX;
+                    startYInput.value = worldY;
+                    isDrawing = true;
+                } else {
+                    endXInput.value = worldX;
+                    endYInput.value = worldY;
+                    isDrawing = false;
+                    
+                    drawBtn.click();
+                }
+                
+                updatePointIndicators();
+            });
+        }
+        
+        function updateAlgorithmInfo(algorithm) {
+            algorithmTitle.textContent = algorithms[algorithm].title;
+            algorithmDescription.textContent = algorithms[algorithm].description;
+        }
+        
+        function drawGrid() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.save();
+            ctx.translate(canvas.width/2 + offsetX, canvas.height/2 + offsetY);
+            ctx.scale(scale, scale);
+            
+            const scaledGridSize = gridSize;
+            const visibleWidth = canvas.width / scale;
+            const visibleHeight = canvas.height / scale;
+            
+            ctx.strokeStyle = '#e0e0e0';
+            ctx.lineWidth = 1 / scale;
+            
+            const startX = Math.floor(-visibleWidth/2 / scaledGridSize) * scaledGridSize;
+            const endX = Math.ceil(visibleWidth/2 / scaledGridSize) * scaledGridSize;
+            const startY = Math.floor(-visibleHeight/2 / scaledGridSize) * scaledGridSize;
+            const endY = Math.ceil(visibleHeight/2 / scaledGridSize) * scaledGridSize;
+            
+            for (let x = startX; x <= endX; x += scaledGridSize) {
+                ctx.beginPath();
+                ctx.moveTo(x, startY);
+                ctx.lineTo(x, endY);
+                ctx.stroke();
+            }
+            
+            for (let y = startY; y <= endY; y += scaledGridSize) {
+                ctx.beginPath();
+                ctx.moveTo(startX, y);
+                ctx.lineTo(endX, y);
+                ctx.stroke();
+            }
+            
+            ctx.strokeStyle = '#000000';
+            ctx.lineWidth = 2 / scale;
+            
+            ctx.beginPath();
+            ctx.moveTo(startX, 0);
+            ctx.lineTo(endX, 0);
+            ctx.stroke();
+            
+            ctx.beginPath();
+            ctx.moveTo(0, startY);
+            ctx.lineTo(0, endY);
+            ctx.stroke();
+            
+            ctx.fillStyle = '#000000';
+            ctx.beginPath();
+            ctx.moveTo(endX - 10/scaledGridSize, -5/scaledGridSize);
+            ctx.lineTo(endX, 0);
+            ctx.lineTo(endX - 10/scaledGridSize, 5/scaledGridSize);
+            ctx.fill();
+            
+            ctx.beginPath();
+            ctx.moveTo(-5/scaledGridSize, startY + 10/scaledGridSize);
+            ctx.lineTo(0, startY);
+            ctx.lineTo(5/scaledGridSize, startY + 10/scaledGridSize);
+            ctx.fill();
+            
+            ctx.fillStyle = '#000000';
+            ctx.font = `${14/scale}px Arial`;
+            ctx.fillText('X', endX - 20/scaledGridSize, -10/scaledGridSize);
+            ctx.fillText('Y', 10/scaledGridSize, startY + 20/scaledGridSize);
+            
+            ctx.fillStyle = '#666666';
+            ctx.font = `${12/scale}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            
+            for (let x = scaledGridSize; x <= endX; x += scaledGridSize) {
+                const value = x / scaledGridSize;
+                ctx.fillText(value, x, 15/scaledGridSize);
+            }
+            
+            for (let x = -scaledGridSize; x >= startX; x -= scaledGridSize) {
+                const value = x / scaledGridSize;
+                ctx.fillText(value, x, 15/scaledGridSize);
+            }
+            
+            for (let y = scaledGridSize; y <= endY; y += scaledGridSize) {
+                const value = y / scaledGridSize;
+                ctx.fillText(value, -15/scaledGridSize, y);
+            }
+            
+            for (let y = -scaledGridSize; y >= startY; y -= scaledGridSize) {
+                const value = y / scaledGridSize;
+                ctx.fillText(value, -15/scaledGridSize, y);
+            }
+            
+            ctx.fillText('0', -10/scaledGridSize, 15/scaledGridSize);
+            
+            ctx.restore();
+        }
+        
+        function toCanvasCoords(x, y) {
+            const scaledX = x * gridSize * scale;
+            const scaledY = y * gridSize * scale;
+            
+            return {
+                x: canvas.width/2 + offsetX + scaledX,
+                y: canvas.height/2 + offsetY - scaledY
+            };
+        }
+        
+        function drawPixel(x, y, color = '#3498db', alpha = 1.0) {
+            const coords = toCanvasCoords(x, y);
+            const pixelSize = gridSize * scale;
+            
+            ctx.save();
+            
+            if (alpha < 1.0) {
+                ctx.globalAlpha = alpha;
+            }
+            
+            ctx.fillStyle = color;
+            ctx.fillRect(
+                coords.x - pixelSize/2 + 1,
+                coords.y - pixelSize/2 + 1,
+                pixelSize - 2,
+                pixelSize - 2
+            );
+            
+            if (alpha < 1.0) {
+                ctx.globalAlpha = 1.0;
+            }
+            
+            ctx.restore();
+        }
+        
+        function drawLine(x1, y1, x2, y2) {
+            algorithmSteps = [];
+            algorithmCalculations = [];
+            currentStep = 0;
+            stepMode = false;
+            stepBtn.disabled = true;
+            drawBtn.disabled = false;
+            
+            startTime = performance.now();
+            
+            switch(currentAlgorithm) {
+                case 'step':
+                    stepByStep(x1, y1, x2, y2);
+                    break;
+                case 'dda':
+                    ddaAlgorithm(x1, y1, x2, y2);
+                    break;
+                case 'bresenham':
+                    bresenhamLine(x1, y1, x2, y2);
+                    break;
+                case 'wu':
+                    wuLine(x1, y1, x2, y2);
+                    break;
+                case 'castle':
+                    castlePitwayLine(x1, y1, x2, y2);
+                    break;
+            }
+            
+            const endTime = performance.now();
+            timeValue.textContent = `${(endTime - startTime).toFixed(2)} мс`;
+            pixelCount.textContent = algorithmSteps.length;
+            
+            if (algorithmSteps.length > 0) {
+                for (let i = 0; i < algorithmSteps.length; i++) {
+                    const step = algorithmSteps[i];
+                    const alpha = step.alpha || 1.0;
+                    const color = step.color || (i === algorithmSteps.length - 1 ? '#e74c3c' : '#3498db');
+                    drawPixel(step.x, step.y, color, alpha);
+                }
+            }
+            
+            stepMode = true;
+            stepBtn.disabled = false;
+            currentStepEl.textContent = `0 / ${algorithmSteps.length}`;
+            
+            displayCalculations();
+        }
+        
+        function drawCircle(x1, y1, x2, y2) {
+            const radius = Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+            
+            algorithmSteps = [];
+            algorithmCalculations = [];
+            currentStep = 0;
+            stepMode = false;
+            stepBtn.disabled = true;
+            drawBtn.disabled = false;
+            
+            startTime = performance.now();
+            
+            bresenhamCircle(x1, y1, Math.round(radius));
+            
+            const endTime = performance.now();
+            timeValue.textContent = `${(endTime - startTime).toFixed(2)} мс`;
+            pixelCount.textContent = algorithmSteps.length;
+            
+            if (algorithmSteps.length > 0) {
+                for (let i = 0; i < algorithmSteps.length; i++) {
+                    const step = algorithmSteps[i];
+                    drawPixel(step.x, step.y, i === algorithmSteps.length - 1 ? '#e74c3c' : '#3498db');
+                }
+            }
+            
+            stepMode = true;
+            stepBtn.disabled = false;
+            currentStepEl.textContent = `0 / ${algorithmSteps.length}`;
+            
+            displayCalculations();
+        }
+        
+        function stepByStep(x1, y1, x2, y2) {
+            let calcText = "Пошаговый алгоритм:\n";
+            calcText += `Начальная точка: (${x1}, ${y1})\n`;
+            calcText += `Конечная точка: (${x2}, ${y2})\n\n`;
+            
+            if (x1 === x2) {
+                calcText += "Вертикальная линия (x = const)\n";
+                const startY = Math.min(y1, y2);
+                const endY = Math.max(y1, y2);
+                
+                for (let y = startY; y <= endY; y++) {
+                    algorithmSteps.push({x: x1, y: y});
+                    calcText += `Шаг ${algorithmSteps.length}: Рисуем пиксель (${x1}, ${y})\n`;
+                }
+                
+                algorithmCalculations.push(calcText);
+                return;
+            }
+            
+            const k = (y2 - y1) / (x2 - x1);
+            const b = y1 - k * x1;
+            
+            calcText += `Вычисляем угловой коэффициент: k = (${y2} - ${y1}) / (${x2} - ${x1}) = ${k.toFixed(2)}\n`;
+            calcText += `Вычисляем свободный член: b = ${y1} - ${k.toFixed(2)} * ${x1} = ${b.toFixed(2)}\n`;
+            calcText += `Уравнение линии: y = ${k.toFixed(2)} * x + ${b.toFixed(2)}\n\n`;
+            
+            if (Math.abs(k) <= 1) {
+                const startX = Math.min(x1, x2);
+                const endX = Math.max(x1, x2);
+                
+                calcText += `|k| = ${Math.abs(k).toFixed(2)} <= 1, итерируем по X\n`;
+                
+                for (let x = startX; x <= endX; x++) {
+                    const y = k * x + b;
+                    const roundedY = Math.round(y);
+                    
+                    algorithmSteps.push({x: x, y: roundedY});
+                    calcText += `Шаг ${algorithmSteps.length}: x = ${x}, y = ${k.toFixed(2)} * ${x} + ${b.toFixed(2)} = ${y.toFixed(2)} → округляем до ${roundedY}\n`;
+                }
+            } else {
+                const startY = Math.min(y1, y2);
+                const endY = Math.max(y1, y2);
+                
+                calcText += `|k| = ${Math.abs(k).toFixed(2)} > 1, итерируем по Y\n`;
+                
+                for (let y = startY; y <= endY; y++) {
+                    const x = (y - b) / k;
+                    const roundedX = Math.round(x);
+                    
+                    algorithmSteps.push({x: roundedX, y: y});
+                    calcText += `Шаг ${algorithmSteps.length}: y = ${y}, x = (${y} - ${b.toFixed(2)}) / ${k.toFixed(2)} = ${x.toFixed(2)} → округляем до ${roundedX}\n`;
+                }
+            }
+            
+            algorithmCalculations.push(calcText);
+        }
+        
+        function ddaAlgorithm(x1, y1, x2, y2) {
+            let calcText = "Алгоритм ЦДА (Digital Differential Analyzer):\n";
+            calcText += `Начальная точка: (${x1}, ${y1})\n`;
+            calcText += `Конечная точка: (${x2}, ${y2})\n\n`;
+            
+            const dx = x2 - x1;
+            const dy = y2 - y1;
+            
+            calcText += `Δx = ${x2} - ${x1} = ${dx}\n`;
+            calcText += `Δy = ${y2} - ${y1} = ${dy}\n`;
+            
+            const steps = Math.max(Math.abs(dx), Math.abs(dy));
+            calcText += `Количество шагов: max(|${dx}|, |${dy}|) = ${steps}\n`;
+            
+            const xIncrement = dx / steps;
+            const yIncrement = dy / steps;
+            
+            calcText += `Приращение по X: ${dx} / ${steps} = ${xIncrement.toFixed(2)}\n`;
+            calcText += `Приращение по Y: ${dy} / ${steps} = ${yIncrement.toFixed(2)}\n\n`;
+            
+            let x = x1;
+            let y = y1;
+            
+            algorithmSteps.push({x: Math.round(x), y: Math.round(y)});
+            calcText += `Шаг 1: x = ${x.toFixed(2)}, y = ${y.toFixed(2)} → округляем до (${Math.round(x)}, ${Math.round(y)})\n`;
+            
+            for (let i = 1; i <= steps; i++) {
+                x += xIncrement;
+                y += yIncrement;
+                
+                algorithmSteps.push({x: Math.round(x), y: Math.round(y)});
+                calcText += `Шаг ${i+1}: x = ${x.toFixed(2)}, y = ${y.toFixed(2)} → округляем до (${Math.round(x)}, ${Math.round(y)})\n`;
+            }
+            
+            algorithmCalculations.push(calcText);
+        }
+        
+        function bresenhamLine(x1, y1, x2, y2) {
+            let calcText = "Алгоритм Брезенхема для отрезков:\n";
+            calcText += `Начальная точка: (${x1}, ${y1})\n`;
+            calcText += `Конечная точка: (${x2}, ${y2})\n\n`;
+            
+            let dx = Math.abs(x2 - x1);
+            let dy = Math.abs(y2 - y1);
+            
+            calcText += `Δx = |${x2} - ${x1}| = ${dx}\n`;
+            calcText += `Δy = |${y2} - ${y1}| = ${dy}\n`;
+            
+            const sx = x1 < x2 ? 1 : -1;
+            const sy = y1 < y2 ? 1 : -1;
+            
+            calcText += `sx = ${sx} (направление по X)\n`;
+            calcText += `sy = ${sy} (направление по Y)\n`;
+            
+            let err = dx - dy;
+            calcText += `Начальная ошибка: err = Δx - Δy = ${dx} - ${dy} = ${err}\n\n`;
+            
+            let x = x1;
+            let y = y1;
+            let step = 1;
+            
+            algorithmSteps.push({x: x, y: y});
+            calcText += `Шаг ${step}: Рисуем пиксель (${x}, ${y}), err = ${err}\n`;
+            
+            while (x !== x2 || y !== y2) {
+                step++;
+                const err2 = 2 * err;
+                
+                calcText += `Шаг ${step}: 2 * err = 2 * ${err} = ${err2}\n`;
+                
+                if (err2 > -dy) {
+                    err -= dy;
+                    x += sx;
+                    calcText += `  ${err2} > -${dy}, поэтому уменьшаем err на Δy: err = ${err + dy} - ${dy} = ${err}, x += ${sx} = ${x}\n`;
+                }
+                
+                if (err2 < dx) {
+                    err += dx;
+                    y += sy;
+                    calcText += `  ${err2} < ${dx}, поэтому увеличиваем err на Δx: err = ${err - dx} + ${dx} = ${err}, y += ${sy} = ${y}\n`;
+                }
+                
+                algorithmSteps.push({x: x, y: y});
+                calcText += `  Рисуем пиксель (${x}, ${y}), err = ${err}\n`;
+            }
+            
+            algorithmCalculations.push(calcText);
+        }
+        
+        function wuLine(x1, y1, x2, y2) {
+            let calcText = "Алгоритм Ву (Xiaolin Wu) для сглаживания линий:\n";
+            calcText += `Начальная точка: (${x1}, ${y1})\n`;
+            calcText += `Конечная точка: (${x2}, ${y2})\n\n`;
+            
+            const steep = Math.abs(y2 - y1) > Math.abs(x2 - x1);
+            
+            calcText += `Проверяем крутизну: |${y2} - ${y1}| > |${x2} - ${x1}| ? ${Math.abs(y2 - y1)} > ${Math.abs(x2 - x1)} = ${steep}\n`;
+            
+            if (steep) {
+                [x1, y1] = [y1, x1];
+                [x2, y2] = [y2, x2];
+                calcText += `Линия крутая, меняем X и Y местами: (${x1}, ${y1}) -> (${x2}, ${y2})\n`;
+            }
+            
+            if (x1 > x2) {
+                [x1, x2] = [x2, x1];
+                [y1, y2] = [y2, y1];
+                calcText += `Начальная точка правее конечной, меняем их местами\n`;
+            }
+            
+            const dx = x2 - x1;
+            const dy = y2 - y1;
+            const gradient = dx === 0 ? 1 : dy / dx;
+            
+            calcText += `Δx = ${x2} - ${x1} = ${dx}\n`;
+            calcText += `Δy = ${y2} - ${y1} = ${dy}\n`;
+            calcText += `Градиент (угловой коэффициент): gradient = Δy / Δx = ${dy} / ${dx} = ${gradient.toFixed(2)}\n\n`;
+            
+            let xend = Math.round(x1);
+            let yend = y1 + gradient * (xend - x1);
+            let xgap = 1 - (x1 + 0.5) % 1;
+            
+            calcText += `xend = round(${x1}) = ${xend}\n`;
+            calcText += `yend = ${y1} + ${gradient.toFixed(2)} * (${xend} - ${x1}) = ${yend.toFixed(2)}\n`;
+            calcText += `xgap = 1 - fract(${x1} + 0.5) = ${xgap.toFixed(2)}\n`;
+            
+            let xpxl1 = xend;
+            let ypxl1 = Math.floor(yend);
+            
+            calcText += `Первая точка: xpxl1 = ${xpxl1}, ypxl1 = floor(${yend.toFixed(2)}) = ${ypxl1}\n`;
+            
+            if (steep) {
+                algorithmSteps.push({x: ypxl1, y: xpxl1, alpha: 1 - (yend % 1) * xgap, color: '#3498db'});
+                algorithmSteps.push({x: ypxl1 + 1, y: xpxl1, alpha: (yend % 1) * xgap, color: '#3498db'});
+                calcText += `Рисуем две точки с разной интенсивностью:\n`;
+                calcText += `  (${ypxl1}, ${xpxl1}) с интенсивностью ${(1 - (yend % 1) * xgap).toFixed(2)}\n`;
+                calcText += `  (${ypxl1 + 1}, ${xpxl1}) с интенсивностью ${((yend % 1) * xgap).toFixed(2)}\n`;
+            } else {
+                algorithmSteps.push({x: xpxl1, y: ypxl1, alpha: 1 - (yend % 1) * xgap, color: '#3498db'});
+                algorithmSteps.push({x: xpxl1, y: ypxl1 + 1, alpha: (yend % 1) * xgap, color: '#3498db'});
+                calcText += `Рисуем две точки с разной интенсивностью:\n`;
+                calcText += `  (${xpxl1}, ${ypxl1}) с интенсивностью ${(1 - (yend % 1) * xgap).toFixed(2)}\n`;
+                calcText += `  (${xpxl1}, ${ypxl1 + 1}) с интенсивностью ${((yend % 1) * xgap).toFixed(2)}\n`;
+            }
+            
+            let intery = yend + gradient;
+            calcText += `intery = yend + gradient = ${yend.toFixed(2)} + ${gradient.toFixed(2)} = ${intery.toFixed(2)}\n\n`;
+            
+            xend = Math.round(x2);
+            yend = y2 + gradient * (xend - x2);
+            xgap = (x2 + 0.5) % 1;
+            
+            calcText += `Вторая конечная точка:\n`;
+            calcText += `xend = round(${x2}) = ${xend}\n`;
+            calcText += `yend = ${y2} + ${gradient.toFixed(2)} * (${xend} - ${x2}) = ${yend.toFixed(2)}\n`;
+            calcText += `xgap = fract(${x2} + 0.5) = ${xgap.toFixed(2)}\n`;
+            
+            let xpxl2 = xend;
+            let ypxl2 = Math.floor(yend);
+            
+            calcText += `Вторая точка: xpxl2 = ${xpxl2}, ypxl2 = floor(${yend.toFixed(2)}) = ${ypxl2}\n\n`;
+            
+            let stepCount = 2;
+            
+            for (let x = xpxl1 + 1; x < xpxl2; x++) {
+                stepCount++;
+                calcText += `Шаг ${stepCount}: x = ${x}\n`;
+                
+                if (steep) {
+                    algorithmSteps.push({x: Math.floor(intery), y: x, alpha: 1 - (intery % 1), color: '#3498db'});
+                    algorithmSteps.push({x: Math.floor(intery) + 1, y: x, alpha: intery % 1, color: '#3498db'});
+                    calcText += `  Рисуем: (${Math.floor(intery)}, ${x}) с интенсивностью ${(1 - (intery % 1)).toFixed(2)}\n`;
+                    calcText += `          (${Math.floor(intery) + 1}, ${x}) с интенсивностью ${(intery % 1).toFixed(2)}\n`;
+                } else {
+                    algorithmSteps.push({x: x, y: Math.floor(intery), alpha: 1 - (intery % 1), color: '#3498db'});
+                    algorithmSteps.push({x: x, y: Math.floor(intery) + 1, alpha: intery % 1, color: '#3498db'});
+                    calcText += `  Рисуем: (${x}, ${Math.floor(intery)}) с интенсивностью ${(1 - (intery % 1)).toFixed(2)}\n`;
+                    calcText += `          (${x}, ${Math.floor(intery) + 1}) с интенсивностью ${(intery % 1).toFixed(2)}\n`;
+                }
+                
+                intery += gradient;
+                calcText += `  intery = ${intery.toFixed(2)} + ${gradient.toFixed(2)} = ${intery.toFixed(2)}\n`;
+            }
+            
+            stepCount++;
+            calcText += `\nШаг ${stepCount}: конечная точка\n`;
+            
+            if (steep) {
+                algorithmSteps.push({x: ypxl2, y: xpxl2, alpha: 1 - (yend % 1) * xgap, color: '#e74c3c'});
+                algorithmSteps.push({x: ypxl2 + 1, y: xpxl2, alpha: (yend % 1) * xgap, color: '#e74c3c'});
+                calcText += `Рисуем две конечные точки:\n`;
+                calcText += `  (${ypxl2}, ${xpxl2}) с интенсивностью ${(1 - (yend % 1) * xgap).toFixed(2)}\n`;
+                calcText += `  (${ypxl2 + 1}, ${xpxl2}) с интенсивностью ${((yend % 1) * xgap).toFixed(2)}\n`;
+            } else {
+                algorithmSteps.push({x: xpxl2, y: ypxl2, alpha: 1 - (yend % 1) * xgap, color: '#e74c3c'});
+                algorithmSteps.push({x: xpxl2, y: ypxl2 + 1, alpha: (yend % 1) * xgap, color: '#e74c3c'});
+                calcText += `Рисуем две конечные точки:\n`;
+                calcText += `  (${xpxl2}, ${ypxl2}) с интенсивностью ${(1 - (yend % 1) * xgap).toFixed(2)}\n`;
+                calcText += `  (${xpxl2}, ${ypxl2 + 1}) с интенсивностью ${((yend % 1) * xgap).toFixed(2)}\n`;
+            }
+            
+            algorithmCalculations.push(calcText);
+        }
+        
+        function castlePitwayLine(x1, y1, x2, y2) {
+            let calcText = "Алгоритм Кастла-Питвея (Fast Line Algorithm):\n";
+            calcText += `Начальная точка: (${x1}, ${y1})\n`;
+            calcText += `Конечная точка: (${x2}, ${y2})\n\n`;
+            
+            let dx = Math.abs(x2 - x1);
+            let dy = Math.abs(y2 - y1);
+            
+            calcText += `Δx = |${x2} - ${x1}| = ${dx}\n`;
+            calcText += `Δy = |${y2} - ${y1}| = ${dy}\n`;
+            
+            const sx = x1 < x2 ? 1 : -1;
+            const sy = y1 < y2 ? 1 : -1;
+            
+            calcText += `sx = ${sx} (направление по X)\n`;
+            calcText += `sy = ${sy} (направление по Y)\n`;
+            
+            if (dx >= dy) {
+                calcText += `Δx >= Δy (${dx} >= ${dy}), используем основной цикл для dx\n`;
+                calcText += `err = Δy * 2 - Δx = ${dy} * 2 - ${dx} = ${2*dy - dx}\n`;
+                
+                let err = 2 * dy - dx;
+                let x = x1;
+                let y = y1;
+                let step = 1;
+                
+                algorithmSteps.push({x: x, y: y});
+                calcText += `Шаг ${step}: Рисуем пиксель (${x}, ${y}), err = ${err}\n`;
+                
+                for (let i = 0; i < dx; i++) {
+                    step++;
+                    calcText += `\nШаг ${step}:\n`;
+                    
+                    if (err >= 0) {
+                        y += sy;
+                        err -= 2 * dx;
+                        calcText += `  err >= 0 (${err + 2*dx} >= 0), поэтому y += ${sy} = ${y}, err -= 2*Δx = ${err}\n`;
+                    }
+                    
+                    x += sx;
+                    err += 2 * dy;
+                    calcText += `  x += ${sx} = ${x}, err += 2*Δy = ${err}\n`;
+                    
+                    algorithmSteps.push({x: x, y: y});
+                    calcText += `  Рисуем пиксель (${x}, ${y})\n`;
+                }
+            } else {
+                calcText += `Δx < Δy (${dx} < ${dy}), используем основной цикл для dy\n`;
+                calcText += `err = Δx * 2 - Δy = ${dx} * 2 - ${dy} = ${2*dx - dy}\n`;
+                
+                let err = 2 * dx - dy;
+                let x = x1;
+                let y = y1;
+                let step = 1;
+                
+                algorithmSteps.push({x: x, y: y});
+                calcText += `Шаг ${step}: Рисуем пиксель (${x}, ${y}), err = ${err}\n`;
+                
+                for (let i = 0; i < dy; i++) {
+                    step++;
+                    calcText += `\nШаг ${step}:\n`;
+                    
+                    if (err >= 0) {
+                        x += sx;
+                        err -= 2 * dy;
+                        calcText += `  err >= 0 (${err + 2*dy} >= 0), поэтому x += ${sx} = ${x}, err -= 2*Δy = ${err}\n`;
+                    }
+                    
+                    y += sy;
+                    err += 2 * dx;
+                    calcText += `  y += ${sy} = ${y}, err += 2*Δx = ${err}\n`;
+                    
+                    algorithmSteps.push({x: x, y: y});
+                    calcText += `  Рисуем пиксель (${x}, ${y})\n`;
+                }
+            }
+            
+            algorithmCalculations.push(calcText);
+        }
+        
+        function bresenhamCircle(cx, cy, radius) {
+            let calcText = "Алгоритм Брезенхема для окружности:\n";
+            calcText += `Центр окружности: (${cx}, ${cy})\n`;
+            calcText += `Радиус: ${radius}\n\n`;
+            
+            let x = 0;
+            let y = radius;
+            let d = 3 - 2 * radius;
+            
+            calcText += `Начальные значения: x = 0, y = ${radius}\n`;
+            calcText += `Начальное решение: d = 3 - 2 * ${radius} = ${d}\n\n`;
+            
+            let step = 1;
+            
+            const drawCirclePoints = (x, y, stepNum) => {
+                const points = [
+                    {x: cx + x, y: cy + y},
+                    {x: cx - x, y: cy + y},
+                    {x: cx + x, y: cy - y},
+                    {x: cx - x, y: cy - y},
+                    {x: cx + y, y: cy + x},
+                    {x: cx - y, y: cy + x},
+                    {x: cx + y, y: cy - x},
+                    {x: cx - y, y: cy - x}
+                ];
+                
+                points.forEach(point => {
+                    algorithmSteps.push({x: point.x, y: point.y});
+                });
+                
+                calcText += `Шаг ${stepNum}: Рисуем 8 симметричных точек для (${x}, ${y})\n`;
+            };
+            
+            drawCirclePoints(x, y, step);
+            
+            while (y >= x) {
+                step++;
+                x++;
+                
+                calcText += `\nШаг ${step}: x = ${x}\n`;
+                
+                if (d > 0) {
+                    y--;
+                    calcText += `  d = ${d} > 0, поэтому уменьшаем y: y = ${y}\n`;
+                    d = d + 4 * (x - y) + 10;
+                    calcText += `  Новое d = ${d - 4 * (x - y) - 10} + 4 * (${x} - ${y}) + 10 = ${d}\n`;
+                } else {
+                    d = d + 4 * x + 6;
+                    calcText += `  d = ${d - 4 * x - 6} <= 0, поэтому d = ${d - 4 * x - 6} + 4 * ${x} + 6 = ${d}\n`;
+                }
+                
+                drawCirclePoints(x, y, step);
+            }
+            
+            algorithmCalculations.push(calcText);
+        }
+        
+        function executeStep(stepIndex) {
+            if (stepIndex < algorithmSteps.length) {
+                const step = algorithmSteps[stepIndex];
+                const alpha = step.alpha || 1.0;
+                const color = step.color || (stepIndex === algorithmSteps.length - 1 ? '#e74c3c' : '#3498db');
+                drawPixel(step.x, step.y, color, alpha);
+            }
+        }
+        
+        function drawPoints(x1, y1, x2, y2) {
+            drawPixel(x1, y1, '#2ecc71');
+            drawPixel(x2, y2, '#e74c3c');
+            updatePointIndicators();
+        }
+        
+        function updatePointIndicators() {
+            const x1 = parseInt(startXInput.value);
+            const y1 = parseInt(startYInput.value);
+            const x2 = parseInt(endXInput.value);
+            const y2 = parseInt(endYInput.value);
+            
+            if (isNaN(x1) || isNaN(y1) || isNaN(x2) || isNaN(y2)) return;
+            
+            const startCoords = toCanvasCoords(x1, y1);
+            const endCoords = toCanvasCoords(x2, y2);
+            
+            pointIndicators.innerHTML = `
+                <div class="point-indicator point-start" style="left: ${startCoords.x}px; top: ${startCoords.y}px;"></div>
+                <div class="coordinates" style="left: ${startCoords.x}px; top: ${startCoords.y}px;">(${x1}, ${y1})</div>
+                <div class="point-indicator point-end" style="left: ${endCoords.x}px; top: ${endCoords.y}px;"></div>
+                <div class="coordinates" style="left: ${endCoords.x}px; top: ${endCoords.y}px;">(${x2}, ${y2})</div>
+            `;
+        }
+        
+        function displayCalculations() {
+            if (algorithmCalculations.length > 0) {
+                calcDetails.textContent = algorithmCalculations[algorithmCalculations.length - 1];
+            }
+        }
+        
+        function redrawAll() {
+            drawGrid();
+            
+            const x1 = parseInt(startXInput.value);
+            const y1 = parseInt(startYInput.value);
+            const x2 = parseInt(endXInput.value);
+            const y2 = parseInt(endYInput.value);
+            
+            if (!isNaN(x1) && !isNaN(y1) && !isNaN(x2) && !isNaN(y2)) {
+                drawPoints(x1, y1, x2, y2);
+                
+                if (algorithmSteps.length > 0) {
+                    for (let i = 0; i < algorithmSteps.length; i++) {
+                        const step = algorithmSteps[i];
+                        const alpha = step.alpha || 1.0;
+                        const color = step.color || (i === algorithmSteps.length - 1 ? '#e74c3c' : '#3498db');
+                        drawPixel(step.x, step.y, color, alpha);
+                    }
+                }
+            }
+            
+            updatePointIndicators();
+        }
+        
+        function resetCanvas() {
+            drawGrid();
+            algorithmSteps = [];
+            algorithmCalculations = [];
+            currentStep = 0;
+            stepMode = false;
+            stepBtn.disabled = true;
+            drawBtn.disabled = false;
+            timeValue.textContent = "0 мс";
+            pixelCount.textContent = "0";
+            currentStepEl.textContent = "-";
+            calcDetails.textContent = "Выберите алгоритм и нарисуйте линию для просмотра вычислений.";
+            pointIndicators.innerHTML = "";
+            
+            const x1 = parseInt(startXInput.value);
+            const y1 = parseInt(startYInput.value);
+            const x2 = parseInt(endXInput.value);
+            const y2 = parseInt(endYInput.value);
+            
+            if (!isNaN(x1) && !isNaN(y1) && !isNaN(x2) && !isNaN(y2)) {
+                drawPoints(x1, y1, x2, y2);
+            }
+        }
+        
+        init();
+    </script>
+</body>
+</html>

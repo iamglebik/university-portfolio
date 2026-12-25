@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Назначить разработчика</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header>
+    <h1>Назначение на проект</h1>
+</header>
+
+<div class="container">
+    <div class="card">
+        <form method="post" th:action="@{/app/assign}">
+
+            <!-- Выбор проекта -->
+            <label>Выберите проект:</label>
+            <select name="projectId" required class="custom-select">
+                <option value="" disabled selected>-- Выберите проект --</option>
+                <option th:each="p : ${allProjects}"
+                        th:value="${p.id}"
+                        th:text="'Проект №' + ${p.id} + ' (Стоимость: ' + ${p.cost} + ')'">
+                </option>
+            </select>
+
+            <!-- Выбор разработчика -->
+            <label>Выберите разработчика:</label>
+            <select name="developerId" required class="custom-select">
+                <option value="" disabled selected>-- Выберите разработчика --</option>
+                <!-- Перебираем разработчиков -->
+                <option th:each="d : ${allDevelopers}"
+                        th:value="${d.id}"
+                        th:disabled="${d.busy}"
+                        th:text="${d.fullName} + ' (' + ${d.qualification} + ')' + (${d.busy} ? ' — ЗАНЯТ' : ' — Свободен')">
+                </option>
+            </select>
+
+            <p class="hint">
+                * Занятые разработчики недоступны для выбора.
+            </p>
+
+            <label>Количество часов:</label>
+            <input type="number" name="hours" required placeholder="Например: 40" min="1">
+
+            <button type="submit">Назначить на проект</button>
+        </form>
+        <a th:href="@{/app/}" class="back-link">← Вернуться на главную</a>
+    </div>
+</div>
+</body>
+</html>

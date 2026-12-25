@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Проекты заказчика</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header><h1>Проекты заказчика</h1></header>
+<div class="container">
+    <div class="card">
+        <form method="get" th:action="@{/app/projects}">
+            <label>Выберите заказчика:</label>
+            <select name="customerId" class="custom-select" onchange="this.form.submit()">
+                <option value="" disabled selected>-- Выберите заказчика --</option>
+                <option th:each="c : ${allCustomers}"
+                        th:value="${c.id}"
+                        th:text="'Заказчик №' + ${c.id} + ': ' + ${c.name}"
+                        th:selected="${c.id == selectedCustomerId}">
+                </option>
+            </select>
+        </form>
+
+        <div th:if="${projects != null}">
+            <table>
+                <tr><th>ID</th><th>Стоимость</th><th>Дата создания</th><th>Заказчик</th></tr>
+                <tr th:each="p : ${projects}">
+                    <td th:text="${p.id}">1</td>
+                    <td th:text="${p.cost}">0</td>
+                    <td th:text="${p.createdAt}">—</td>
+                    <td th:text="${p.customer.name}">—</td>
+                </tr>
+            </table>
+            <p th:if="${#lists.isEmpty(projects)}" style="color:#cc0000;">У этого заказчика нет проектов.</p>
+        </div>
+        <a th:href="@{/app/}" class="back-link">← На главную</a>
+    </div>
+</div>
+</body>
+</html>

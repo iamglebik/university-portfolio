@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Частотные словари — Лабораторная №1</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">🔥</span>
+    <h1>Частотные словари</h1>
+    <span class="tags">RU · EN · FR</span>
+  </div>
+
+  <div class="controls">
+    <label>Язык:
+      <select id="lang-select">
+        {% for code, name in langs.items() %}
+          <option value="{{ code }}">{{ name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="toggle">
+      <input type="checkbox" id="lemma-toggle" checked>
+      <span>Лемматизация</span>
+    </label>
+    <button id="build-btn" class="ghost">Собрать корпус</button>
+  </div>
+</header>
+
+<main class="layout">
+
+  <aside class="sidebar">
+
+    <section class="card">
+      <h2>Статистика</h2>
+      <div class="stat-row"><span>Уникальных слов:</span><b id="stat-unique">—</b></div>
+      <div class="stat-row"><span>Всего словоупотреблений:</span><b id="stat-total">—</b></div>
+    </section>
+
+    <section class="card">
+      <h2>Сортировка</h2>
+      <button class="sort-btn" data-sort="alpha" data-order="asc">Алфавит ↑</button>
+      <button class="sort-btn" data-sort="alpha" data-order="desc">Алфавит ↓</button>
+      <button class="sort-btn" data-sort="freq"  data-order="asc">Частота ↑</button>
+      <button class="sort-btn" data-sort="freq"  data-order="desc">Частота ↓</button>
+    </section>
+
+    <section class="card">
+      <h2>Поиск по началу</h2>
+      <input id="search-input" type="text" placeholder="например: вост">
+      <div class="row">
+        <button id="search-btn">Найти</button>
+        <button id="clear-search" class="ghost">Сброс</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Действия</h2>
+      <button id="fix-btn">✎ Исправить слово</button>
+      <button id="add-btn">＋ Добавить слово</button>
+      <button id="upload-btn">📄 Пополнить из файла</button>
+      <button id="delete-btn" class="danger">🗑 Удалить слово</button>
+      <input id="file-input" type="file" accept=".txt" hidden>
+    </section>
+
+  </aside>
+
+  <section class="content">
+
+    <div class="content-header">
+      <h2 id="table-title">Словарь не выбран</h2>
+      <div class="pager">
+        <button id="prev-page" class="ghost">← Назад</button>
+        <span id="page-info">—</span>
+        <button id="next-page" class="ghost">Вперёд →</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table id="words-table">
+        <thead>
+          <tr>
+            <th data-sort="alpha">Слово</th>
+            <th data-sort="freq" class="num">Частота</th>
+          </tr>
+        </thead>
+        <tbody id="words-body">
+          <tr><td colspan="2" class="empty">Выберите язык сверху</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="statusbar">
+  <span id="status">Готово</span>
+</footer>
+
+<div class="modal" id="modal-fix">
+  <div class="modal-box">
+    <h3>Исправить слово</h3>
+    <label>Старое слово <input id="fix-old" type="text"></label>
+    <label>Новое слово <input id="fix-new" type="text"></label>
+    <div class="modal-actions">
+      <button class="ghost" data-close>Отмена</button>
+      <button id="fix-confirm">Исправить</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal-add">
+  <div class="modal-box">
+    <h3>Добавить слово</h3>
+    <label>Слово <input id="add-word" type="text"></label>
+    <div class="modal-actions">
+      <button class="ghost" data-close>Отмена</button>
+      <button id="add-confirm">Добавить</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal-delete">
+  <div class="modal-box">
+    <h3>Удалить слово</h3>
+    <p>Вы уверены? Это небезопасная операция.</p>
+    <label>Слово <input id="delete-word" type="text"></label>
+    <div class="modal-actions">
+      <button class="ghost" data-close>Отмена</button>
+      <button id="delete-confirm" class="danger">Удалить</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

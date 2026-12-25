@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Все разработчики</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header>
+    <h1>Все разработчики</h1>
+</header>
+
+<div class="container">
+    <div class="card">
+        <table>
+            <tr><th>ID</th><th>ФИО</th><th>Квалификация</th><th>Статус</th></tr>
+            <tr th:each="d : ${developers}">
+                <td th:text="${d.id}">1</td>
+                <td th:text="${d.fullName}">—</td>
+                <td th:text="${d.qualification}">—</td>
+                <td>
+                    <!-- Если busy = true, показываем красный бейдж, иначе зеленый -->
+                    <span th:if="${d.busy}" class="badge badge-busy">Занят</span>
+                    <span th:unless="${d.busy}" class="badge badge-free">Свободен</span>
+                </td>
+                <td>
+                    <form method="post" th:action="@{/app/free-dev}" style="margin:0; padding:0; border:none; max-width:100px;">
+                        <input type="hidden" name="id" th:value="${d.id}">
+                        <button type="submit" style="padding: 5px; font-size: 12px; background-color: #666;" th:if="${d.busy}">Освободить</button>
+                    </form>
+                </td>
+            </tr>
+        </table>
+        <a th:href="@{/app/}" class="back-link">← Вернуться на главную</a>
+    </div>
+</div>
+</body>
+</html>

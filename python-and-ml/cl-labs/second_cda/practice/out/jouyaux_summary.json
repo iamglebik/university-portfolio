@@ -1,0 +1,32 @@
+[
+  {
+    "lang": "ru",
+    "n_segments": 4,
+    "top_n": 200,
+    "D_mean": 92.39443759690941,
+    "D_median": 94.70121462445225,
+    "D_min": 61.78292174836454,
+    "D_max": 99.47510199526934,
+    "csv": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\out\\jouyaux_ru_top200.csv"
+  },
+  {
+    "lang": "en",
+    "n_segments": 4,
+    "top_n": 200,
+    "D_mean": 83.6069431895115,
+    "D_median": 85.58295026436974,
+    "D_min": 18.600289840164464,
+    "D_max": 97.78938215068271,
+    "csv": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\out\\jouyaux_en_top200.csv"
+  },
+  {
+    "lang": "fr",
+    "n_segments": 4,
+    "top_n": 200,
+    "D_mean": 74.88512408363042,
+    "D_median": 81.13490295041345,
+    "D_min": 14.027378798141877,
+    "D_max": 100.0,
+    "csv": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\out\\jouyaux_fr_top200.csv"
+  }
+]

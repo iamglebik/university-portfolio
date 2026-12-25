@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа 5: Алгоритмы отсечения</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        :root {
+            --primary: #3498db;
+            --secondary: #2c3e50;
+            --accent: #e74c3c;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --purple: #9b59b6;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --border-radius: 12px;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+        }
+
+        .container {
+            max-width: 1600px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            padding: 30px;
+            margin: 20px 0;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid var(--primary);
+            position: relative;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        h1 {
+            color: var(--secondary);
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: #6c757d;
+            font-size: 1.3rem;
+            font-weight: 400;
+            margin-bottom: 5px;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1.2fr 2fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 1200px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+
+        .control-panel {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .control-panel:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .visualization {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            color: var(--secondary);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(52, 152, 219, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: var(--primary);
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+        }
+
+        select {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: var(--light);
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+            background: white;
+        }
+
+        .buttons-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #2980b9);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--success), #27ae60);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--accent), #c0392b);
+            color: white;
+        }
+
+        .btn-purple {
+            background: linear-gradient(135deg, var(--purple), #8e44ad);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .legend {
+            margin-top: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .color-box {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            margin-right: 15px;
+            border: 2px solid white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .algorithm-info {
+            margin-top: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            border-radius: 10px;
+            border-left: 4px solid var(--warning);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .status {
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: 10px;
+            font-weight: 500;
+            text-align: center;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            animation: slideIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .status.show {
+            display: flex;
+        }
+
+        .status.success {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            color: #155724;
+            border: 2px solid #b1dfbb;
+        }
+
+        .status.error {
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+            color: #721c24;
+            border: 2px solid #f1b0b7;
+        }
+
+        .status.info {
+            background: linear-gradient(135deg, #d1ecf1, #bee5eb);
+            color: #0c5460;
+            border: 2px solid #abdde5;
+        }
+
+        .canvas-container {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 3px solid #e0e0e0;
+            background: #f8f9fa;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        #canvas {
+            background-color: #f8f9fa;
+            display: block;
+            cursor: crosshair;
+        }
+
+        .instructions {
+            margin-top: 20px;
+            padding: 18px;
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+            color: #1976d2;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        .instructions-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 10px 0 0 0;
+        }
+
+        .instructions-list li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .instructions-list li:before {
+            content: "•";
+            color: #1976d2;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .mode-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .mode-btn {
+            padding: 12px;
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .mode-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .mode-btn:hover:not(.active) {
+            background: #e9ecef;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 2px solid rgba(0, 0, 0, 0.1);
+            color: #6c757d;
+            margin-top: 30px;
+        }
+
+        footer p {
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            justify-content: center;
+        }
+
+        .nav-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            background: var(--primary);
+            color: white;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .nav-btn:hover {
+            background: #2980b9;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .copy-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            display: none;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+            animation: slideInRight 0.4s ease;
+        }
+
+        .copy-notification.show {
+            display: flex;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-cut"></i> Лабораторная работа 5</h1>
+            <p class="subtitle">Алгоритмы отсечения отрезков</p>
+        </header>
+
+        <div class="main-content">
+            <div class="control-panel">
+                <h2 class="section-title"><i class="fas fa-sliders-h"></i> Управление</h2>
+                
+                <div class="input-group">
+                    <label for="algorithm"><i class="fas fa-code"></i> Выберите алгоритм:</label>
+                    <select id="algorithm">
+                        <option value="cohen-sutherland">Сазерленда-Коэна</option>
+                        <option value="liang-barsky">Лианга-Барски</option>
+                        <option value="midpoint">Средней точки</option>
+                        <option value="convex-polygon">Выпуклым многоугольником</option>
+                    </select>
+                </div>
+                
+                <div class="buttons-row">
+                    <button class="btn btn-secondary" id="load-example">
+                        <i class="fas fa-download"></i> Пример
+                    </button>
+                    <button class="btn btn-purple" id="auto-generate">
+                        <i class="fas fa-magic"></i> Автогенерация
+                    </button>
+                    <button class="btn btn-danger" id="clear-btn">
+                        <i class="fas fa-trash"></i> Очистить
+                    </button>
+                </div>
+                
+                <div class="input-group">
+                    <label><i class="fas fa-paint-brush"></i> Режим рисования:</label>
+                    <div class="mode-buttons">
+                        <button class="mode-btn active" data-mode="clip">Окно</button>
+                        <button class="mode-btn" data-mode="polygon">Многоугольник</button>
+                        <button class="mode-btn" data-mode="lines">Отрезки</button>
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <button class="btn btn-primary" id="clip-btn">
+                        <i class="fas fa-cut"></i> Отсечь
+                    </button>
+                    <button class="btn btn-secondary" id="export-btn">
+                        <i class="fas fa-file-export"></i> Экспорт
+                    </button>
+                </div>
+                
+                <div class="legend">
+                    <h3 class="section-title" style="font-size: 1.1rem; margin-top: 0; border-bottom: none;">
+                        <i class="fas fa-palette"></i> Легенда
+                    </h3>
+                    <div class="legend-item">
+                        <div class="color-box" style="background-color: #3498db;"></div>
+                        <span>Отсекающее окно</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="color-box" style="background-color: #9b59b6;"></div>
+                        <span>Выпуклый многоугольник</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="color-box" style="background-color: #e74c3c;"></div>
+                        <span>Исходные отрезки</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="color-box" style="background-color: #2ecc71;"></div>
+                        <span>Видимые части</span>
+                    </div>
+                </div>
+                
+                <div class="algorithm-info" id="algorithm-description">
+                    <strong><i class="fas fa-info-circle"></i> Алгоритм Сазерленда-Коэна:</strong> Алгоритм отсечения отрезков прямоугольным окном через явное задание прямой, содержащей отрезок.
+                </div>
+                
+                <div class="status info" id="status">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Готов к работе. Выберите алгоритм и нарисуйте данные.</span>
+                </div>
+            </div>
+            
+            <div class="visualization">
+                <h2 class="section-title"><i class="fas fa-eye"></i> Визуализация</h2>
+                <div class="canvas-container">
+                    <canvas id="canvas" width="1000" height="600"></canvas>
+                </div>
+                
+                <div class="nav-buttons">
+                    <button class="nav-btn" id="center-btn"><i class="fas fa-crosshairs"></i> Центр</button>
+                    <button class="nav-btn" id="zoom-in-btn"><i class="fas fa-search-plus"></i> +</button>
+                    <button class="nav-btn" id="zoom-out-btn"><i class="fas fa-search-minus"></i> -</button>
+                    <button class="nav-btn" id="reset-view-btn"><i class="fas fa-redo"></i> Сброс</button>
+                </div>
+                
+                <div class="instructions">
+                    <i class="fas fa-mouse-pointer"></i> Инструкция:
+                    <ul class="instructions-list">
+                        <li>Выберите режим рисования и кликайте на холсте</li>
+                        <li>Окно - 2 точки, Многоугольник - 3+ точек (двойной клик для замыкания)</li>
+                        <li>Отрезки - 2 точки на каждый отрезок</li>
+                        <li>Используйте колесо мыши для масштабирования</li>
+                        <li>Перетаскивайте холст с зажатой левой кнопкой мыши</li>
+                        <li>Кнопки управления видом выше</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="copy-notification" id="copyNotification">
+            <i class="fas fa-check-circle"></i>
+            <span>Результаты скопированы в буфер обмена!</span>
+        </div>
+
+        <footer>
+            <p><strong>Лабораторная работа по компьютерной графике</strong></p>
+            <p>Алгоритмы отсечения отрезков</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const canvas = document.getElementById('canvas');
+            const ctx = canvas.getContext('2d');
+            const algorithmSelect = document.getElementById('algorithm');
+            const loadExampleBtn = document.getElementById('load-example');
+            const autoGenerateBtn = document.getElementById('auto-generate');
+            const clearBtn = document.getElementById('clear-btn');
+            const clipBtn = document.getElementById('clip-btn');
+            const exportBtn = document.getElementById('export-btn');
+            const modeButtons = document.querySelectorAll('.mode-btn');
+            const statusDiv = document.getElementById('status');
+            const algorithmDescription = document.getElementById('algorithm-description');
+            const copyNotification = document.getElementById('copyNotification');
+            const centerBtn = document.getElementById('center-btn');
+            const zoomInBtn = document.getElementById('zoom-in-btn');
+            const zoomOutBtn = document.getElementById('zoom-out-btn');
+            const resetViewBtn = document.getElementById('reset-view-btn');
+            
+            let state = {
+                mode: 'clip',
+                clipWindow: null,
+                convexPolygon: [],
+                polygonComplete: false,
+                lines: [],
+                clippedLines: [],
+                drawing: false,
+                tempPoint: null,
+                scale: 1,
+                offsetX: canvas.width / 2,
+                offsetY: canvas.height / 2,
+                isDragging: false,
+                dragStartX: 0,
+                dragStartY: 0
+            };
+
+            function cohenSutherlandClip(line, clip) {
+                const INSIDE = 0;
+                const LEFT = 1;
+                const RIGHT = 2;
+                const BOTTOM = 4;
+                const TOP = 8;
+                
+                function computeCode(x, y) {
+                    let code = INSIDE;
+                    if (x < clip.x1) code |= LEFT;
+                    else if (x > clip.x2) code |= RIGHT;
+                    if (y < clip.y1) code |= BOTTOM;
+                    else if (y > clip.y2) code |= TOP;
+                    return code;
+                }
+                
+                let x1 = line.x1, y1 = line.y1;
+                let x2 = line.x2, y2 = line.y2;
+                let code1 = computeCode(x1, y1);
+                let code2 = computeCode(x2, y2);
+                let accept = false;
+                
+                while (true) {
+                    if ((code1 | code2) === 0) {
+                        accept = true;
+                        break;
+                    } else if ((code1 & code2) !== 0) {
+                        break;
+                    } else {
+                        let x, y;
+                        let codeOut = code1 !== 0 ? code1 : code2;
+                        
+                        if (codeOut & TOP) {
+                            x = x1 + (x2 - x1) * (clip.y2 - y1) / (y2 - y1);
+                            y = clip.y2;
+                        } else if (codeOut & BOTTOM) {
+                            x = x1 + (x2 - x1) * (clip.y1 - y1) / (y2 - y1);
+                            y = clip.y1;
+                        } else if (codeOut & RIGHT) {
+                            y = y1 + (y2 - y1) * (clip.x2 - x1) / (x2 - x1);
+                            x = clip.x2;
+                        } else if (codeOut & LEFT) {
+                            y = y1 + (y2 - y1) * (clip.x1 - x1) / (x2 - x1);
+                            x = clip.x1;
+                        }
+                        
+                        if (codeOut === code1) {
+                            x1 = x;
+                            y1 = y;
+                            code1 = computeCode(x1, y1);
+                        } else {
+                            x2 = x;
+                            y2 = y;
+                            code2 = computeCode(x2, y2);
+                        }
+                    }
+                }
+                
+                if (accept) {
+                    return { x1, y1, x2, y2 };
+                }
+                return null;
+            }
+            
+            function liangBarskyClip(line, clip) {
+                let x1 = line.x1, y1 = line.y1;
+                let x2 = line.x2, y2 = line.y2;
+                let dx = x2 - x1;
+                let dy = y2 - y1;
+                let p = [-dx, dx, -dy, dy];
+                let q = [x1 - clip.x1, clip.x2 - x1, y1 - clip.y1, clip.y2 - y1];
+                let u1 = 0, u2 = 1;
+                
+                for (let i = 0; i < 4; i++) {
+                    if (p[i] === 0) {
+                        if (q[i] < 0) return null;
+                        continue;
+                    }
+                    
+                    let r = q[i] / p[i];
+                    if (p[i] < 0) {
+                        if (r > u2) return null;
+                        else if (r > u1) u1 = r;
+                    } else {
+                        if (r < u1) return null;
+                        else if (r < u2) u2 = r;
+                    }
+                }
+                
+                if (u1 > u2) return null;
+                
+                return {
+                    x1: x1 + u1 * dx,
+                    y1: y1 + u1 * dy,
+                    x2: x1 + u2 * dx,
+                    y2: y1 + u2 * dy
+                };
+            }
+            
+            function midpointClip(line, clip) {
+                function isInside(point) {
+                    return point.x >= clip.x1 && point.x <= clip.x2 &&
+                           point.y >= clip.y1 && point.y <= clip.y2;
+                }
+                
+                function findIntersection(p1, p2) {
+                    let dx = p2.x - p1.x;
+                    let dy = p2.y - p1.y;
+                    let t = Infinity;
+                    let intersection = null;
+                    
+                    if (dx !== 0) {
+                        let tLeft = (clip.x1 - p1.x) / dx;
+                        if (tLeft >= 0 && tLeft <= 1) {
+                            let y = p1.y + tLeft * dy;
+                            if (y >= clip.y1 && y <= clip.y2) {
+                                if (tLeft < t) {
+                                    t = tLeft;
+                                    intersection = { x: clip.x1, y: y };
+                                }
+                            }
+                        }
+                    }
+                    
+                    if (dx !== 0) {
+                        let tRight = (clip.x2 - p1.x) / dx;
+                        if (tRight >= 0 && tRight <= 1) {
+                            let y = p1.y + tRight * dy;
+                            if (y >= clip.y1 && y <= clip.y2) {
+                                if (tRight < t) {
+                                    t = tRight;
+                                    intersection = { x: clip.x2, y: y };
+                                }
+                            }
+                        }
+                    }
+                    
+                    if (dy !== 0) {
+                        let tBottom = (clip.y1 - p1.y) / dy;
+                        if (tBottom >= 0 && tBottom <= 1) {
+                            let x = p1.x + tBottom * dx;
+                            if (x >= clip.x1 && x <= clip.x2) {
+                                if (tBottom < t) {
+                                    t = tBottom;
+                                    intersection = { x: x, y: clip.y1 };
+                                }
+                            }
+                        }
+                    }
+                    
+                    if (dy !== 0) {
+                        let tTop = (clip.y2 - p1.y) / dy;
+                        if (tTop >= 0 && tTop <= 1) {
+                            let x = p1.x + tTop * dx;
+                            if (x >= clip.x1 && x <= clip.x2) {
+                                if (tTop < t) {
+                                    t = tTop;
+                                    intersection = { x: x, y: clip.y2 };
+                                }
+                            }
+                        }
+                    }
+                    
+                    return intersection;
+                }
+                
+                let p1 = { x: line.x1, y: line.y1 };
+                let p2 = { x: line.x2, y: line.y2 };
+                let inside1 = isInside(p1);
+                let inside2 = isInside(p2);
+                
+                if (inside1 && inside2) {
+                    return { x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y };
+                }
+                
+                if (!inside1 && !inside2) {
+                    let i1 = findIntersection(p1, p2);
+                    let i2 = findIntersection(p2, p1);
+                    if (i1 && i2) {
+                        return { x1: i1.x, y1: i1.y, x2: i2.x, y2: i2.y };
+                    }
+                    return null;
+                }
+                
+                if (inside1 && !inside2) {
+                    let intersection = findIntersection(p1, p2);
+                    if (intersection) {
+                        return { x1: p1.x, y1: p1.y, x2: intersection.x, y2: intersection.y };
+                    }
+                } else if (!inside1 && inside2) {
+                    let intersection = findIntersection(p2, p1);
+                    if (intersection) {
+                        return { x1: intersection.x, y1: intersection.y, x2: p2.x, y2: p2.y };
+                    }
+                }
+                
+                return null;
+            }
+            
+            function convexPolygonClip(line, polygon) {
+                if (polygon.length < 3) return null;
+                
+                function computeNormal(p1, p2) {
+                    let dx = p2.x - p1.x;
+                    let dy = p2.y - p1.y;
+                    return { x: -dy, y: dx };
+                }
+                
+                let tE = 0;
+                let tL = 1;
+                let p1 = { x: line.x1, y: line.y1 };
+                let p2 = { x: line.x2, y: line.y2 };
+                let D = { x: p2.x - p1.x, y: p2.y - p1.y };
+                
+                for (let i = 0; i < polygon.length; i++) {
+                    let current = polygon[i];
+                    let next = polygon[(i + 1) % polygon.length];
+                    let normal = computeNormal(current, next);
+                    let f = { x: current.x - p1.x, y: current.y - p1.y };
+                    let numerator = normal.x * f.x + normal.y * f.y;
+                    let denominator = normal.x * D.x + normal.y * D.y;
+                    
+                    if (Math.abs(denominator) < 0.00001) {
+                        if (numerator < 0) {
+                            return null;
+                        }
+                        continue;
+                    }
+                    
+                    let t = numerator / denominator;
+                    if (denominator > 0) {
+                        if (t > tE) tE = t;
+                    } else {
+                        if (t < tL) tL = t;
+                    }
+                    
+                    if (tE > tL) {
+                        return null;
+                    }
+                }
+                
+                if (tE <= tL && tE <= 1 && tL >= 0) {
+                    let t1 = Math.max(0, tE);
+                    let t2 = Math.min(1, tL);
+                    
+                    if (t1 <= t2) {
+                        return {
+                            x1: p1.x + D.x * t1,
+                            y1: p1.y + D.y * t1,
+                            x2: p1.x + D.x * t2,
+                            y2: p1.y + D.y * t2
+                        };
+                    }
+                }
+                
+                return null;
+            }
+            
+            function performClipping() {
+                const algorithm = algorithmSelect.value;
+                
+                if (algorithm === 'convex-polygon') {
+                    if (state.convexPolygon.length < 3 || !state.polygonComplete) {
+                        showStatus('Создайте выпуклый многоугольник (3+ точек)', 'error');
+                        return;
+                    }
+                } else {
+                    if (!state.clipWindow) {
+                        showStatus('Создайте отсекающее окно', 'error');
+                        return;
+                    }
+                }
+                
+                if (state.lines.length === 0) {
+                    showStatus('Нет отрезков для отсечения', 'error');
+                    return;
+                }
+                
+                state.clippedLines = [];
+                
+                for (let line of state.lines) {
+                    let clippedLine = null;
+                    
+                    switch(algorithm) {
+                        case 'cohen-sutherland':
+                            clippedLine = cohenSutherlandClip(line, state.clipWindow);
+                            break;
+                        case 'liang-barsky':
+                            clippedLine = liangBarskyClip(line, state.clipWindow);
+                            break;
+                        case 'midpoint':
+                            clippedLine = midpointClip(line, state.clipWindow);
+                            break;
+                        case 'convex-polygon':
+                            clippedLine = convexPolygonClip(line, state.convexPolygon);
+                            break;
+                    }
+                    
+                    if (clippedLine) {
+                        state.clippedLines.push(clippedLine);
+                    }
+                }
+                
+                const algorithmName = {
+                    'cohen-sutherland': 'Сазерленда-Коэна',
+                    'liang-barsky': 'Лианга-Барски',
+                    'midpoint': 'средней точки',
+                    'convex-polygon': 'выпуклым многоугольником'
+                }[algorithm];
+                
+                showStatus(`Отсечение ${algorithmName} выполнено. Видимых отрезков: ${state.clippedLines.length}/${state.lines.length}`, 'success');
+                draw();
+            }
+            
+            function init() {
+                canvas.addEventListener('mousedown', handleMouseDown);
+                canvas.addEventListener('mousemove', handleMouseMove);
+                canvas.addEventListener('mouseup', handleMouseUp);
+                canvas.addEventListener('dblclick', handleDoubleClick);
+                canvas.addEventListener('wheel', handleWheel);
+                
+                algorithmSelect.addEventListener('change', updateAlgorithmDescription);
+                loadExampleBtn.addEventListener('click', loadExampleData);
+                autoGenerateBtn.addEventListener('click', autoGenerateData);
+                clearBtn.addEventListener('click', clearAll);
+                clipBtn.addEventListener('click', performClipping);
+                exportBtn.addEventListener('click', exportResults);
+                centerBtn.addEventListener('click', centerView);
+                zoomInBtn.addEventListener('click', () => zoom(1.2));
+                zoomOutBtn.addEventListener('click', () => zoom(0.8));
+                resetViewBtn.addEventListener('click', resetView);
+                
+                modeButtons.forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        setMode(this.dataset.mode);
+                    });
+                });
+                
+                updateAlgorithmDescription();
+                draw();
+                showStatus('Готов к работе. Выберите алгоритм и нарисуйте данные.', 'info');
+            }
+            
+            function loadExampleData() {
+                state.clipWindow = { x1: 50, y1: 50, x2: 250, y2: 250 };
+                state.convexPolygon = [
+                    { x: 300, y: 100 },
+                    { x: 450, y: 150 },
+                    { x: 400, y: 250 },
+                    { x: 350, y: 300 },
+                    { x: 250, y: 200 }
+                ];
+                state.polygonComplete = true;
+                state.lines = [
+                    { x1: 0, y1: 0, x2: 300, y2: 300 },
+                    { x1: 100, y1: 0, x2: 100, y2: 300 },
+                    { x1: 0, y1: 100, x2: 300, y2: 100 },
+                    { x1: -50, y1: 150, x2: 200, y2: 50 },
+                    { x1: 150, y1: -50, x2: 150, y2: 350 },
+                    { x1: 300, y1: 150, x2: 50, y2: 150 },
+                    { x1: 200, y1: 200, x2: 350, y2: 350 },
+                    { x1: 30, y1: 30, x2: 80, y2: 80 },
+                    { x1: 350, y1: 50, x2: 450, y2: 200 },
+                    { x1: 280, y1: 180, x2: 420, y2: 280 }
+                ];
+                state.clippedLines = [];
+                showStatus('Пример данных загружен', 'success');
+                draw();
+            }
+            
+            function autoGenerateData() {
+                state.lines = [];
+                state.clippedLines = [];
+                
+                for (let i = 0; i < 12; i++) {
+                    const x1 = Math.random() * 500 - 100;
+                    const y1 = Math.random() * 500 - 100;
+                    const x2 = Math.random() * 500 - 100;
+                    const y2 = Math.random() * 500 - 100;
+                    state.lines.push({ x1, y1, x2, y2 });
+                }
+                
+                if (Math.random() > 0.5) {
+                    const size = 150 + Math.random() * 100;
+                    const x = Math.random() * 200 - 50;
+                    const y = Math.random() * 200 - 50;
+                    state.clipWindow = { x1: x, y1: y, x2: x + size, y2: y + size };
+                }
+                
+                if (Math.random() > 0.5 && !state.clipWindow) {
+                    const sides = 3 + Math.floor(Math.random() * 4);
+                    const centerX = 200 + Math.random() * 100;
+                    const centerY = 200 + Math.random() * 100;
+                    const radius = 80 + Math.random() * 70;
+                    state.convexPolygon = [];
+                    for (let i = 0; i < sides; i++) {
+                        const angle = (i * 2 * Math.PI) / sides;
+                        const x = centerX + radius * Math.cos(angle);
+                        const y = centerY + radius * Math.sin(angle);
+                        state.convexPolygon.push({ x, y });
+                    }
+                    state.polygonComplete = true;
+                }
+                
+                showStatus('Данные сгенерированы', 'success');
+                draw();
+            }
+            
+            function setMode(mode) {
+                state.mode = mode;
+                state.drawing = false;
+                state.tempPoint = null;
+                
+                modeButtons.forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.dataset.mode === mode) {
+                        btn.classList.add('active');
+                    }
+                });
+                
+                if (mode !== 'polygon') {
+                    state.polygonComplete = false;
+                }
+                
+                draw();
+            }
+            
+            function getMousePos(event) {
+                const rect = canvas.getBoundingClientRect();
+                return {
+                    x: (event.clientX - rect.left - state.offsetX) / state.scale,
+                    y: (event.clientY - rect.top - state.offsetY) / state.scale
+                };
+            }
+            
+            function handleMouseDown(event) {
+                const pos = getMousePos(event);
+                
+                if (event.shiftKey) {
+                    state.isDragging = true;
+                    state.dragStartX = event.clientX - state.offsetX;
+                    state.dragStartY = event.clientY - state.offsetY;
+                    return;
+                }
+                
+                if (state.mode === 'clip') {
+                    if (!state.drawing) {
+                        state.clipWindow = { x1: pos.x, y1: pos.y, x2: pos.x, y2: pos.y };
+                        state.drawing = true;
+                        state.tempPoint = pos;
+                        state.clippedLines = [];
+                    } else {
+                        state.clipWindow.x2 = pos.x;
+                        state.clipWindow.y2 = pos.y;
+                        state.drawing = false;
+                        state.tempPoint = null;
+                        showStatus('Отсекающее окно создано', 'success');
+                    }
+                } else if (state.mode === 'polygon') {
+                    if (!state.polygonComplete) {
+                        state.convexPolygon.push(pos);
+                        showStatus(`Вершина добавлена (${state.convexPolygon.length})`, 'success');
+                    }
+                } else if (state.mode === 'lines') {
+                    if (!state.drawing) {
+                        state.tempPoint = pos;
+                        state.drawing = true;
+                    } else {
+                        state.lines.push({
+                            x1: state.tempPoint.x,
+                            y1: state.tempPoint.y,
+                            x2: pos.x,
+                            y2: pos.y
+                        });
+                        state.drawing = false;
+                        state.tempPoint = null;
+                        state.clippedLines = [];
+                        showStatus('Отрезок добавлен', 'success');
+                    }
+                }
+                
+                draw();
+            }
+            
+            function handleMouseMove(event) {
+                const pos = getMousePos(event);
+                
+                if (state.isDragging) {
+                    state.offsetX = event.clientX - state.dragStartX;
+                    state.offsetY = event.clientY - state.dragStartY;
+                    draw();
+                    return;
+                }
+                
+                if (state.drawing && state.tempPoint) {
+                    if (state.mode === 'clip') {
+                        state.clipWindow.x2 = pos.x;
+                        state.clipWindow.y2 = pos.y;
+                    }
+                    draw();
+                }
+                
+                if (state.mode === 'lines' && state.drawing && state.tempPoint) {
+                    draw();
+                    ctx.save();
+                    ctx.setTransform(state.scale, 0, 0, state.scale, state.offsetX, state.offsetY);
+                    ctx.beginPath();
+                    ctx.moveTo(state.tempPoint.x, state.tempPoint.y);
+                    ctx.lineTo(pos.x, pos.y);
+                    ctx.strokeStyle = 'rgba(231, 76, 60, 0.7)';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                    ctx.restore();
+                }
+                
+                if (state.mode === 'polygon' && state.convexPolygon.length > 0 && !state.polygonComplete) {
+                    draw();
+                    ctx.save();
+                    ctx.setTransform(state.scale, 0, 0, state.scale, state.offsetX, state.offsetY);
+                    ctx.beginPath();
+                    ctx.moveTo(state.convexPolygon[state.convexPolygon.length - 1].x, 
+                              state.convexPolygon[state.convexPolygon.length - 1].y);
+                    ctx.lineTo(pos.x, pos.y);
+                    ctx.strokeStyle = 'rgba(155, 89, 182, 0.7)';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                    ctx.restore();
+                }
+            }
+            
+            function handleMouseUp(event) {
+                state.isDragging = false;
+            }
+            
+            function handleDoubleClick() {
+                if (state.mode === 'polygon' && state.convexPolygon.length >= 3 && !state.polygonComplete) {
+                    state.polygonComplete = true;
+                    showStatus('Многоугольник завершен', 'success');
+                    draw();
+                }
+            }
+            
+            function handleWheel(event) {
+                event.preventDefault();
+                const zoomIntensity = 0.1;
+                const mouseX = event.clientX;
+                const mouseY = event.clientY;
+                const oldX = (mouseX - state.offsetX) / state.scale;
+                const oldY = (mouseY - state.offsetY) / state.scale;
+                const delta = event.deltaY < 0 ? 1 + zoomIntensity : 1 - zoomIntensity;
+                state.scale *= delta;
+                state.scale = Math.max(0.1, Math.min(10, state.scale));
+                state.offsetX = mouseX - oldX * state.scale;
+                state.offsetY = mouseY - oldY * state.scale;
+                draw();
+            }
+            
+            function centerView() {
+                state.offsetX = canvas.width / 2;
+                state.offsetY = canvas.height / 2;
+                state.scale = 1;
+                draw();
+                showStatus('Вид отцентрирован', 'info');
+            }
+            
+            function zoom(factor) {
+                state.scale *= factor;
+                state.scale = Math.max(0.1, Math.min(10, state.scale));
+                draw();
+                showStatus(`Масштаб: ${state.scale.toFixed(1)}x`, 'info');
+            }
+            
+            function resetView() {
+                state.offsetX = canvas.width / 2;
+                state.offsetY = canvas.height / 2;
+                state.scale = 1;
+                draw();
+                showStatus('Вид сброшен', 'info');
+            }
+            
+            function clearAll() {
+                state.clipWindow = null;
+                state.convexPolygon = [];
+                state.polygonComplete = false;
+                state.lines = [];
+                state.clippedLines = [];
+                state.drawing = false;
+                state.tempPoint = null;
+                showStatus('Все данные очищены', 'info');
+                draw();
+            }
+            
+            function updateAlgorithmDescription() {
+                const algorithm = algorithmSelect.value;
+                let description = '';
+                
+                switch(algorithm) {
+                    case 'cohen-sutherland':
+                        description = '<strong><i class="fas fa-info-circle"></i> Алгоритм Сазерленда-Коэна:</strong> Отсечение прямоугольным окном. Использует коды регионов для определения расположения отрезков.';
+                        break;
+                    case 'liang-barsky':
+                        description = '<strong><i class="fas fa-info-circle"></i> Алгоритм Лианга-Барски:</strong> Отсечение прямоугольным окном. Использует параметрическое представление отрезков. Более эффективный.';
+                        break;
+                    case 'midpoint':
+                        description = '<strong><i class="fas fa-info-circle"></i> Алгоритм средней точки:</strong> Отсечение прямоугольным окном. Использует метод деления пополам. Простой в реализации.';
+                        break;
+                    case 'convex-polygon':
+                        description = '<strong><i class="fas fa-info-circle"></i> Алгоритм отсечения выпуклым многоугольником:</strong> Отсечение произвольным выпуклым многоугольником. Алгоритм Cyrus-Beck.';
+                        break;
+                }
+                
+                algorithmDescription.innerHTML = description;
+            }
+            
+            function exportResults() {
+                let result = "РЕЗУЛЬТАТЫ ОТСЕЧЕНИЯ\n";
+                result += "=".repeat(50) + "\n\n";
+                
+                const algorithmName = {
+                    'cohen-sutherland': 'Сазерленда-Коэна',
+                    'liang-barsky': 'Лианга-Барски',
+                    'midpoint': 'средней точки',
+                    'convex-polygon': 'выпуклым многоугольником'
+                }[algorithmSelect.value];
+                
+                result += `Алгоритм: ${algorithmName}\n\n`;
+                
+                if (state.clipWindow) {
+                    result += `Отсекающее окно:\n`;
+                    result += `  (${state.clipWindow.x1.toFixed(2)}, ${state.clipWindow.y1.toFixed(2)}) - (${state.clipWindow.x2.toFixed(2)}, ${state.clipWindow.y2.toFixed(2)})\n\n`;
+                }
+                
+                if (state.convexPolygon.length > 0 && state.polygonComplete) {
+                    result += `Выпуклый многоугольник (${state.convexPolygon.length} вершин):\n`;
+                    state.convexPolygon.forEach((point, i) => {
+                        result += `  ${i+1}. (${point.x.toFixed(2)}, ${point.y.toFixed(2)})\n`;
+                    });
+                    result += "\n";
+                }
+                
+                result += `Исходные отрезки (${state.lines.length} шт.):\n`;
+                state.lines.forEach((line, i) => {
+                    result += `${i+1}. (${line.x1.toFixed(2)}, ${line.y1.toFixed(2)}) - (${line.x2.toFixed(2)}, ${line.y2.toFixed(2)})\n`;
+                });
+                
+                result += `\nРезультат отсечения (${state.clippedLines.length} видимых отрезков):\n`;
+                state.clippedLines.forEach((line, i) => {
+                    result += `${i+1}. (${line.x1.toFixed(2)}, ${line.y1.toFixed(2)}) - (${line.x2.toFixed(2)}, ${line.y2.toFixed(2)})\n`;
+                });
+                
+                navigator.clipboard.writeText(result).then(() => {
+                    showCopyNotification();
+                    showStatus('Результаты скопированы', 'success');
+                }).catch(err => {
+                    console.error('Ошибка копирования:', err);
+                    showStatus('Не удалось скопировать', 'error');
+                });
+            }
+            
+            function showStatus(message, type) {
+                statusDiv.querySelector('span').textContent = message;
+                statusDiv.className = 'status ' + type + ' show';
+                
+                setTimeout(() => {
+                    statusDiv.classList.remove('show');
+                }, 4000);
+            }
+            
+            function showCopyNotification() {
+                copyNotification.classList.add('show');
+                setTimeout(() => {
+                    copyNotification.classList.remove('show');
+                }, 2000);
+            }
+            
+            function draw() {
+                ctx.save();
+                ctx.setTransform(1, 0, 0, 1, 0, 0);
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.restore();
+                
+                ctx.save();
+                ctx.setTransform(state.scale, 0, 0, state.scale, state.offsetX, state.offsetY);
+                
+                drawCoordinateSystem();
+                
+                if (state.clipWindow) {
+                    drawClipWindow();
+                }
+                
+                if (state.convexPolygon.length > 0) {
+                    drawConvexPolygon();
+                }
+                
+                if (state.lines.length > 0) {
+                    drawLines();
+                }
+                
+                if (state.clippedLines.length > 0) {
+                    drawClippedLines();
+                }
+                
+                ctx.restore();
+            }
+            
+            function drawCoordinateSystem() {
+                const size = 1000;
+                const step = 100;
+                
+                ctx.strokeStyle = 'rgba(241, 196, 15, 0.2)';
+                ctx.lineWidth = 1;
+                ctx.setLineDash([5, 5]);
+                
+                for (let x = -size; x <= size; x += step) {
+                    ctx.beginPath();
+                    ctx.moveTo(x, -size);
+                    ctx.lineTo(x, size);
+                    ctx.stroke();
+                }
+                
+                for (let y = -size; y <= size; y += step) {
+                    ctx.beginPath();
+                    ctx.moveTo(-size, y);
+                    ctx.lineTo(size, y);
+                    ctx.stroke();
+                }
+                
+                ctx.setLineDash([]);
+                ctx.lineWidth = 2;
+                ctx.strokeStyle = '#e67e22';
+                ctx.beginPath();
+                ctx.moveTo(-size, 0);
+                ctx.lineTo(size, 0);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(0, -size);
+                ctx.lineTo(0, size);
+                ctx.stroke();
+            }
+            
+            function drawClipWindow() {
+                const clip = state.clipWindow;
+                ctx.fillStyle = 'rgba(52, 152, 219, 0.1)';
+                ctx.strokeStyle = '#3498db';
+                ctx.lineWidth = 2;
+                ctx.fillRect(clip.x1, clip.y1, clip.x2 - clip.x1, clip.y2 - clip.y1);
+                ctx.strokeRect(clip.x1, clip.y1, clip.x2 - clip.x1, clip.y2 - clip.y1);
+            }
+            
+            function drawConvexPolygon() {
+                if (state.convexPolygon.length < 2) return;
+                
+                ctx.beginPath();
+                ctx.moveTo(state.convexPolygon[0].x, state.convexPolygon[0].y);
+                
+                for (let i = 1; i < state.convexPolygon.length; i++) {
+                    ctx.lineTo(state.convexPolygon[i].x, state.convexPolygon[i].y);
+                }
+                
+                if (state.polygonComplete) {
+                    ctx.closePath();
+                }
+                
+                ctx.fillStyle = 'rgba(155, 89, 182, 0.15)';
+                ctx.fill();
+                ctx.strokeStyle = '#9b59b6';
+                ctx.lineWidth = state.polygonComplete ? 3 : 2;
+                ctx.stroke();
+                
+                ctx.fillStyle = '#8e44ad';
+                state.convexPolygon.forEach(point => {
+                    ctx.beginPath();
+                    ctx.arc(point.x, point.y, 4, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+            }
+            
+            function drawLines() {
+                ctx.lineWidth = 2;
+                state.lines.forEach(line => {
+                    ctx.beginPath();
+                    ctx.moveTo(line.x1, line.y1);
+                    ctx.lineTo(line.x2, line.y2);
+                    ctx.strokeStyle = 'rgba(231, 76, 60, 0.5)';
+                    ctx.stroke();
+                    
+                    ctx.fillStyle = '#e74c3c';
+                    ctx.beginPath();
+                    ctx.arc(line.x1, line.y1, 3, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.arc(line.x2, line.y2, 3, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+            }
+            
+            function drawClippedLines() {
+                ctx.lineWidth = 3;
+                state.clippedLines.forEach(line => {
+                    ctx.beginPath();
+                    ctx.moveTo(line.x1, line.y1);
+                    ctx.lineTo(line.x2, line.y2);
+                    ctx.strokeStyle = '#2ecc71';
+                    ctx.stroke();
+                    
+                    ctx.fillStyle = '#27ae60';
+                    ctx.beginPath();
+                    ctx.arc(line.x1, line.y1, 4, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.arc(line.x2, line.y2, 4, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+            }
+            
+            init();
+        });
+    </script>
+</body>
+</html>

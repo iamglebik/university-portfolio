@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Доступ запрещён</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<h1>403 — Доступ запрещён</h1>
+<p>У вас нет прав для доступа к этому ресурсу.</p>
+<p><a th:href="@{/app/home}">На главную</a></p>
+</body>
+</html>

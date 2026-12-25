@@ -1,0 +1,6 @@
+flask
+requests
+wikipedia-api
+pymorphy3
+pymorphy3-dicts-ru
+simplemma

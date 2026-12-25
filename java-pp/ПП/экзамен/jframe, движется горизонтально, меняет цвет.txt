@@ -1,0 +1,51 @@
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.Random;
+
+public class Task1 extends JFrame {
+    private String text;
+    private int x = 0;
+    private int dx = 5;
+    private Color color = Color.RED;
+    private Color[] colors = {Color.RED, Color.GREEN, Color.BLUE, Color.ORANGE, Color.MAGENTA};
+    private int colorIndex = 0;
+
+    public Task1(String text) {
+        this.text = text;
+        setTitle("Движущаяся строка");
+        setSize(600, 200);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+
+        Timer timer = new Timer(50, new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                x += dx;
+                if (x + getFontMetrics(getFont()).stringWidth(text) > getWidth() || x < 0) {
+                    dx = -dx;
+                    colorIndex = (colorIndex + 1) % colors.length;
+                    color = colors[colorIndex];
+                }
+                repaint();
+            }
+        });
+        timer.start();
+    }
+
+    @Override
+    public void paint(Graphics g) {
+        super.paint(g);
+        g.setColor(color);
+        g.setFont(new Font("Arial", Font.BOLD, 24));
+        g.drawString(text, x, getHeight() / 2);
+    }
+
+    public static void main(String[] args) {
+        String text = args.length > 0 ? args[0] : "Hello World!";
+        SwingUtilities.invokeLater(() -> {
+            new Task1(text).setVisible(true);
+        });
+    }
+}

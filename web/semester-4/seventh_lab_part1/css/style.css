@@ -1,0 +1,237 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.app-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    overflow: hidden;
+}
+
+.app-header {
+    background: linear-gradient(135deg, #800020 0%, #a00030 100%);
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+.app-header h1 {
+    font-size: 2rem;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.app-header p {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+.app-nav {
+    display: flex;
+    background: #f5e8ef;
+    border-bottom: 2px solid #800020;
+}
+
+.app-nav .nav-link {
+    flex: 1;
+    text-align: center;
+    padding: 15px 20px;
+    color: #800020;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.app-nav .nav-link:hover {
+    background: #800020;
+    color: white;
+}
+
+.app-nav .nav-link.active {
+    background: #800020;
+    color: white;
+}
+
+.app-content {
+    min-height: 500px;
+    padding: 30px;
+}
+
+.home-page {
+    text-align: center;
+}
+
+.home-page h2 {
+    color: #800020;
+    margin-bottom: 20px;
+}
+
+.home-page p {
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+.home-stats {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 40px 0;
+    flex-wrap: wrap;
+}
+
+.stat-card {
+    background: #f9e6ed;
+    padding: 25px;
+    border-radius: 12px;
+    min-width: 180px;
+    border-left: 4px solid #800020;
+}
+
+.stat-card .number {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #800020;
+}
+
+.stat-card .label {
+    color: #666;
+    margin-top: 8px;
+}
+
+.info-box {
+    background: #e8f4f8;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 30px;
+    border-left: 4px solid #800020;
+    text-align: left;
+}
+
+.info-box h3 {
+    color: #800020;
+    margin-bottom: 15px;
+}
+
+.info-box ul {
+    margin-left: 20px;
+    color: #555;
+    line-height: 1.8;
+}
+
+.employees-page h2 {
+    color: #800020;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 10px;
+}
+
+.employee-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.employee-table th {
+    background: #800020;
+    color: white;
+    padding: 12px;
+    text-align: left;
+}
+
+.employee-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.employee-table tr:hover {
+    background: #f9e6ed;
+}
+
+.department-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.department-tag {
+    background: #800020;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+.btn {
+    display: inline-block;
+    background: #800020;
+    color: white;
+    padding: 12px 24px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-top: 20px;
+    transition: background 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #a00030;
+}
+
+.loading {
+    text-align: center;
+    padding: 50px;
+    color: #800020;
+    font-size: 1.2rem;
+}
+
+.error {
+    text-align: center;
+    padding: 50px;
+    color: #dc3545;
+}
+
+.app-footer {
+    background: #333;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 768px) {
+    .employee-table {
+        font-size: 0.85rem;
+    }
+    
+    .employee-table th,
+    .employee-table td {
+        padding: 8px;
+    }
+    
+    .home-stats {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .stat-card {
+        width: 100%;
+        max-width: 250px;
+    }
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<nav th:fragment="navbar(activeTab)" class="navbar">
+    <a th:href="@{/home}" class="navbar-brand" th:text="#{app.name}">DevTeam</a>
+
+    <div class="nav-links">
+        <a th:href="@{/home}" th:classappend="${activeTab == 'home'} ? 'active'" th:text="#{nav.home}">Home</a>
+        <a th:href="@{/customers}" th:classappend="${activeTab == 'customers'} ? 'active'" th:text="#{nav.customers}">Customers</a>
+        <a th:href="@{/developers}" th:classappend="${activeTab == 'developers'} ? 'active'" th:text="#{nav.developers}">Developers</a>
+        <a th:href="@{/projects}" th:classappend="${activeTab == 'projects'} ? 'active'" th:text="#{nav.projects}">Projects</a>
+        <a th:href="@{/assignments}" th:classappend="${activeTab == 'assignments'} ? 'active'" th:text="#{nav.assignments}">Assignments</a>
+        <a th:href="@{/invoices}" th:classappend="${activeTab == 'invoices'} ? 'active'" th:text="#{nav.invoices}">Invoices</a>
+    </div>
+
+    <div class="lang-switcher">
+        <a th:href="@{''(lang='ru')}">RU</a>
+        <a th:href="@{''(lang='en')}">EN</a>
+        <a th:href="@{''(lang='de')}">DE</a>
+    </div>
+</nav>
+
+<div th:fragment="pagination(pageObj, baseUrl, pageSize)" class="pagination" th:if="${pageObj.totalPages > 0}">
+    <div>
+        <span th:text="#{common.page}">Page</span>
+        <strong th:text="${pageObj.number + 1}">1</strong>
+        <span th:text="#{common.of}">of</span>
+        <strong th:text="${pageObj.totalPages}">1</strong>
+    </div>
+
+    <div class="page-links">
+        <a th:if="${pageObj.hasPrevious()}"
+           th:href="@{${baseUrl}(page=${pageObj.number - 1}, size=${pageSize})}"
+           th:text="#{common.prev}">Prev</a>
+        <span th:unless="${pageObj.hasPrevious()}" class="disabled" th:text="#{common.prev}">Prev</span>
+
+        <a th:each="i : ${#numbers.sequence(0, pageObj.totalPages - 1)}"
+           th:href="@{${baseUrl}(page=${i}, size=${pageSize})}"
+           th:text="${i + 1}"
+           th:classappend="${i == pageObj.number} ? 'active'">1</a>
+
+        <a th:if="${pageObj.hasNext()}"
+           th:href="@{${baseUrl}(page=${pageObj.number + 1}, size=${pageSize})}"
+           th:text="#{common.next}">Next</a>
+        <span th:unless="${pageObj.hasNext()}" class="disabled" th:text="#{common.next}">Next</span>
+    </div>
+</div>
+
+</body>
+</html>

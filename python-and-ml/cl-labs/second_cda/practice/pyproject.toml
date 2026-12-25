@@ -1,0 +1,25 @@
+[project]
+name = "practice"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Gleb Sinyakov", email = "glebassinyakov@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pymorphy3>=2.0.6",
+    "requests>=2.34.2",
+    "scipy>=1.18.1",
+    "simplemma>=2.0.0",
+    "wikipedia-api>=0.16.0",
+]
+
+[project.scripts]
+practice = "practice:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"

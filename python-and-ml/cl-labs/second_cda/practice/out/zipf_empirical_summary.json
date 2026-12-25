@@ -1,0 +1,74 @@
+[
+  {
+    "lang": "ru",
+    "dict": "lemma",
+    "n_words": 70,
+    "pearson_r": -0.2885212589931704,
+    "pearson_p": 0.015425535007680704,
+    "spearman_r": -0.29468854825019675,
+    "spearman_p": 0.013271213860792665,
+    "graph_scatter": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\out\\zipf_emp_scatter_ru_lemma.png",
+    "graph_by_len": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\out\\zipf_emp_bylen_ru_lemma.png",
+    "csv": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\out\\zipf_emp_ru_lemma.csv"
+  },
+  {
+    "lang": "ru",
+    "dict": "raw",
+    "n_words": 110,
+    "pearson_r": -0.2811606294925393,
+    "pearson_p": 0.0029259076363095464,
+    "spearman_r": -0.2738307974893891,
+    "spearman_p": 0.003795249777750139,
+    "graph_scatter": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\out\\zipf_emp_scatter_ru_raw.png",
+    "graph_by_len": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\out\\zipf_emp_bylen_ru_raw.png",
+    "csv": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\out\\zipf_emp_ru_raw.csv"
+  },
+  {
+    "lang": "en",
+    "dict": "lemma",
+    "n_words": 82,
+    "pearson_r": -0.376853384984592,
+    "pearson_p": 0.00048344837619372687,
+    "spearman_r": -0.4847327644537566,
+    "spearman_p": 3.9349542630387935e-06,
+    "graph_scatter": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\out\\zipf_emp_scatter_en_lemma.png",
+    "graph_by_len": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\out\\zipf_emp_bylen_en_lemma.png",
+    "csv": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\out\\zipf_emp_en_lemma.csv"
+  },
+  {
+    "lang": "en",
+    "dict": "raw",
+    "n_words": 99,
+    "pearson_r": -0.31644678242828744,
+    "pearson_p": 0.0014176069502552047,
+    "spearman_r": -0.4683827898763419,
+    "spearman_p": 1.0131255962146585e-06,
+    "graph_scatter": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\out\\zipf_emp_scatter_en_raw.png",
+    "graph_by_len": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\out\\zipf_emp_bylen_en_raw.png",
+    "csv": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\out\\zipf_emp_en_raw.csv"
+  },
+  {
+    "lang": "fr",
+    "dict": "lemma",
+    "n_words": 69,
+    "pearson_r": -0.3470418399318616,
+    "pearson_p": 0.0034838967700591425,
+    "spearman_r": -0.47834414208667103,
+    "spearman_p": 3.222873857335924e-05,
+    "graph_scatter": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\out\\zipf_emp_scatter_fr_lemma.png",
+    "graph_by_len": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\out\\zipf_emp_bylen_fr_lemma.png",
+    "csv": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\out\\zipf_emp_fr_lemma.csv"
+  },
+  {
+    "lang": "fr",
+    "dict": "raw",
+    "n_words": 106,
+    "pearson_r": -0.34051751719396717,
+    "pearson_p": 0.00035476497990907585,
+    "spearman_r": -0.35660559251798424,
+    "spearman_p": 0.00017536995615331433,
+    "graph_scatter": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\out\\zipf_emp_scatter_fr_raw.png",
+    "graph_by_len": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\out\\zipf_emp_bylen_fr_raw.png",
+    "csv": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\out\\zipf_emp_fr_raw.csv"
+  }
+]

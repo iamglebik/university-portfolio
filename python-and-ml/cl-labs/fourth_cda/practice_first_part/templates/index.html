@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Статические эмбеддинги — РГР №4 (часть 1)</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <h1>Статические эмбеддинги</h1>
+    <span class="tags">РГР №4 · ЧАСТЬ 1 · WORD2VEC · НКРЯ (180)</span>
+  </div>
+
+  <div class="steps">
+    <span class="step done" id="step-1"><span class="num">1</span>Корпус RU</span>
+    <span class="arrow">→</span>
+    <span class="step" id="step-2"><span class="num">2</span>Предобработка</span>
+    <span class="arrow">→</span>
+    <span class="step" id="step-3"><span class="num">3</span>Модели</span>
+  </div>
+
+  <div class="controls">
+    <span class="badge">Gensim Word2Vec</span>
+  </div>
+</header>
+
+<main class="layout">
+
+  <aside class="sidebar">
+
+    <section class="card">
+      <h2>Шаг 1 · Корпус</h2>
+      <div class="hint">
+        Текст <b>ru.txt</b> из РГР №1 и предобученная модель НКРЯ (<b>180.zip</b>).
+      </div>
+      <div class="check done" id="chk-corpus">
+        <span class="dot"></span>
+        <span>ru.txt подключён</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Шаг 2 · Предобработка</h2>
+      <div class="hint">
+        Лемматизация, нижний регистр, удаление стоп-слов и добавление POS-тегов.
+      </div>
+      <button id="prep-btn">🧹 Предобработать текст</button>
+      <div class="check" id="chk-prep">
+        <span class="dot"></span>
+        <span id="chk-prep-text">Текст ещё не обработан</span>
+      </div>
+      <div class="stat-row"><span>Символов (raw):</span><b id="raw-chars">—</b></div>
+      <div class="stat-row"><span>Токенов (lemma_POS):</span><b id="prep-tokens">—</b></div>
+    </section>
+
+    <section class="card">
+      <h2>Шаг 3 · Модели</h2>
+      <div class="hint">
+        CBOW (dim=500, win=10), Skip-gram (dim=300, win=10) и поиск соседей в НКРЯ.
+      </div>
+      <button id="build-btn">⚙️ Обучить и посчитать всё</button>
+      <div class="check" id="chk-models">
+        <span class="dot"></span>
+        <span id="chk-models-text">Модели ещё не посчитаны</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Сводка</h2>
+      <div class="stat-row"><span>Всего токенов:</span><b id="sum-tokens">—</b></div>
+      <div class="stat-row"><span>Уникальных токенов:</span><b id="sum-unique">—</b></div>
+      <div class="stat-row"><span>Словарь CBOW/SG:</span><b id="sum-vocab">—</b></div>
+      <div class="stat-row"><span>Словарь НКРЯ (180):</span><b id="sum-ncry-vocab">—</b></div>
+    </section>
+
+    <section class="card">
+      <h2>Просмотр</h2>
+      <button id="peek-btn" class="ghost">👁 Токены (lemma_POS)</button>
+      <button id="open-summary-btn" class="ghost">📊 JSON-сводка</button>
+    </section>
+
+  </aside>
+
+  <section class="content">
+
+    <div class="content-header">
+      <h2 id="results-title">Результаты</h2>
+      <div class="pager">
+        <span id="page-info">—</span>
+      </div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="prep" class="active">1 · Предобработка текста</button>
+      <button data-tab="train">2 · CBOW vs Skip-gram</button>
+      <button data-tab="ncry">3 · Соседи в модели НКРЯ (180)</button>
+      <button data-tab="probe">4 · Интерактивный поиск в НКРЯ</button>
+    </div>
+
+    <div class="results" id="tab-content">
+      <div class="empty-tab">
+        Нажмите <b>«Обучить и посчитать всё»</b> слева — здесь появятся
+        результаты предобработки, сравнения моделей и ближайшие соседи из НКРЯ.
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="statusbar">
+  <span id="status">Готово</span>
+</footer>
+
+<div class="modal" id="modal-tokens">
+  <div class="modal-box" style="min-width: 560px; max-width: 760px;">
+    <h3 id="tokens-title">Обработанные токены (lemma_POS)</h3>
+    <div style="max-height: 55vh; overflow-y: auto;">
+      <table class="tokens-table">
+        <thead>
+          <tr><th class="num">#</th><th>Токен (лемма + POS-тег)</th></tr>
+        </thead>
+        <tbody id="tokens-body">
+          <tr><td colspan="2" class="empty">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="modal-actions">
+      <button class="ghost" id="peek-refresh">Обновить</button>
+      <button data-close>Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal-summary">
+  <div class="modal-box" style="min-width: 640px; max-width: 900px;">
+    <h3>data/rgr4_summary.json</h3>
+    <pre id="summary-json"
+         style="background: var(--panel-alt); border: 1px solid var(--border);
+                border-radius: 8px; padding: 12px; max-height: 60vh; overflow: auto;
+                font-family: Consolas, monospace; font-size: 12px; color: var(--text);">—</pre>
+    <div class="modal-actions">
+      <button class="ghost" data-close>Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<div class="d-flex justify-content-between mb-3">
+  <h3>Список разработчиков</h3>
+  <button class="btn btn-success" routerLink="/developers/new">
+    + Добавить
+  </button>
+</div>
+
+@if (developers$ | async; as developers) {
+  <ul class="list-group">
+    @for (developer of developers; track developer.id) {
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <div (click)="onSelect(developer)" style="cursor: pointer; flex: 1;">
+          <strong>{{ developer.name }}</strong> - {{ developer.qualification }} 
+          ({{ developer.salary }}$)
+        </div>
+        <div>
+          <button 
+            class="btn btn-sm btn-warning me-1" 
+            [routerLink]="['/developers', developer.id, 'edit']">
+            Edit
+          </button>
+          <button 
+            class="btn btn-sm btn-danger" 
+            (click)="delete(developer.id, $event)">
+            Delete
+          </button>
+        </div>
+      </li>
+    }
+  </ul>
+} @else {
+  <div class="alert alert-info">
+    Загрузка данных...
+  </div>
+}

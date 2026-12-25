@@ -1,0 +1,44 @@
+import java.util.*;
+import java.util.regex.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        List<FloatEntry> entries = new ArrayList<>();
+        Pattern floatPattern = Pattern.compile("^[+-]?\\d+\\.\\d+[fF]?$|^[+-]?\\d+[fF]$");
+        
+        int lineNumber = 1;
+        while (scanner.hasNextLine()) {
+            String line = scanner.nextLine();
+            String[] words = line.split("\\s+");
+            
+            for (String word : words) {
+                if (!word.isEmpty() && floatPattern.matcher(word).matches()) {
+                    String cleanWord = word.replaceAll("[fF]$", "");
+                    try {
+                        float value = Float.parseFloat(cleanWord);
+                        entries.add(new FloatEntry(value, lineNumber));
+                    } catch (NumberFormatException ignored) {}
+                }
+            }
+            lineNumber++;
+        }
+        scanner.close();
+        
+        entries.sort((a, b) -> Float.compare(b.value, a.value));
+        
+        for (FloatEntry entry : entries) {
+            System.out.println(entry.value + " " + entry.lineNumber);
+        }
+    }
+    
+    static class FloatEntry {
+        float value;
+        int lineNumber;
+        
+        FloatEntry(float value, int lineNumber) {
+            this.value = value;
+            this.lineNumber = lineNumber;
+        }
+    }
+}

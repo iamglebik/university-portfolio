@@ -1,0 +1,45 @@
+# -*- coding: utf-8 -*-
+"""Служебные слова для задания 2 (эмпирический закон Ципфа)."""
+
+SERVICE_WORDS = {
+    "en": [
+        "the", "a", "an", "and", "or", "but", "if", "of", "to", "in", "on", "at",
+        "for", "with", "by", "from", "into", "onto", "upon", "about", "as", "than",
+        "so", "not", "no", "nor", "is", "are", "was", "were", "be", "been", "being",
+        "am", "do", "does", "did", "have", "has", "had", "will", "would", "shall",
+        "should", "can", "could", "may", "might", "must", "it", "its", "this",
+        "that", "these", "those", "he", "she", "they", "we", "you", "i", "him",
+        "her", "them", "us", "me", "his", "their", "our", "your", "my", "who",
+        "whom", "whose", "which", "what", "when", "where", "why", "how", "there",
+        "here", "all", "any", "both", "each", "few", "more", "most", "other",
+        "some", "such", "only", "own", "same", "too", "very", "just", "also",
+    ],
+    "ru": [
+        "и", "а", "но", "или", "да", "же", "ли", "бы", "не", "ни", "в", "во",
+        "на", "с", "со", "к", "ко", "по", "о", "об", "обо", "от", "ото", "до",
+        "из", "изо", "за", "под", "подо", "над", "надо", "при", "про", "для",
+        "без", "безо", "через", "между", "перед", "передо", "у", "около",
+        "после", "вокруг", "я", "ты", "он", "она", "оно", "мы", "вы", "они",
+        "меня", "тебя", "его", "её", "нас", "вас", "их", "мне", "тебе", "ему",
+        "ей", "нам", "вам", "им", "это", "этот", "эта", "эти", "тот", "та",
+        "те", "который", "которая", "которое", "которые", "чей", "чья", "чьё",
+        "что", "кто", "как", "где", "когда", "куда", "откуда", "почему",
+        "зачем", "если", "чтобы", "хотя", "пока", "так", "тоже", "также",
+        "ещё", "уже", "был", "была", "было", "были", "быть", "есть", "будет",
+        "будут", "все", "всё", "весь", "вся", "один", "одна", "одно",
+    ],
+    "fr": [
+        "le", "la", "les", "un", "une", "des", "du", "de", "d", "et", "ou",
+        "mais", "donc", "or", "ni", "car", "que", "qui", "quoi", "dont", "où",
+        "à", "au", "aux", "en", "dans", "sur", "sous", "avec", "sans", "pour",
+        "par", "vers", "chez", "entre", "contre", "depuis", "pendant", "avant",
+        "après", "je", "tu", "il", "elle", "on", "nous", "vous", "ils", "elles",
+        "me", "te", "se", "lui", "leur", "moi", "toi", "soi", "mon", "ton",
+        "son", "ma", "ta", "sa", "mes", "tes", "ses", "notre", "votre", "leur",
+        "nos", "vos", "leurs", "ce", "cet", "cette", "ces", "est", "sont",
+        "était", "étaient", "être", "été", "a", "ont", "avait", "avaient",
+        "avoir", "eu", "pas", "ne", "n", "plus", "moins", "très", "trop",
+        "bien", "tout", "tous", "toute", "toutes", "aussi", "encore", "déjà",
+        "comme", "si", "quand", "comment", "pourquoi", "où",
+    ],
+}

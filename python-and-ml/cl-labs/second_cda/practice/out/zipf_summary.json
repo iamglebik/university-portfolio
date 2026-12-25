@@ -1,0 +1,74 @@
+[
+  {
+    "lang": "ru",
+    "dict": "lemma",
+    "unique_words": 92596,
+    "total_tokens": 2259230,
+    "c_mean": 107687.18272927556,
+    "c_median_mid": 310399.5,
+    "c_regression": 726634.5955912449,
+    "alpha_regression": 1.1271427742098197,
+    "graph": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\out\\zipf_ru_lemma.png",
+    "csv_top": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\out\\zipf_ru_lemma_top1000.csv"
+  },
+  {
+    "lang": "ru",
+    "dict": "raw",
+    "unique_words": 211245,
+    "total_tokens": 2259413,
+    "c_mean": 186252.94501171625,
+    "c_median_mid": 278717.0,
+    "c_regression": 94840.99380531338,
+    "alpha_regression": 0.8699793294651775,
+    "graph": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\out\\zipf_ru_raw.png",
+    "csv_top": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\out\\zipf_ru_raw_top1000.csv"
+  },
+  {
+    "lang": "en",
+    "dict": "lemma",
+    "unique_words": 38423,
+    "total_tokens": 1624848,
+    "c_mean": 57053.10597819015,
+    "c_median_mid": 151203.0,
+    "c_regression": 1200824.8028901967,
+    "alpha_regression": 1.2913890142722642,
+    "graph": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\out\\zipf_en_lemma.png",
+    "csv_top": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\out\\zipf_en_lemma_top1000.csv"
+  },
+  {
+    "lang": "en",
+    "dict": "raw",
+    "unique_words": 51324,
+    "total_tokens": 1624904,
+    "c_mean": 69569.81306990882,
+    "c_median_mid": 160440.0,
+    "c_regression": 421139.6689124373,
+    "alpha_regression": 1.137756261407689,
+    "graph": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\out\\zipf_en_raw.png",
+    "csv_top": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\out\\zipf_en_raw_top1000.csv"
+  },
+  {
+    "lang": "fr",
+    "dict": "lemma",
+    "unique_words": 58227,
+    "total_tokens": 1267935,
+    "c_mean": 62857.05325708005,
+    "c_median_mid": 133864.0,
+    "c_regression": 297548.5642059528,
+    "alpha_regression": 1.1167981511450125,
+    "graph": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\out\\zipf_fr_lemma.png",
+    "csv_top": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\out\\zipf_fr_lemma_top1000.csv"
+  },
+  {
+    "lang": "fr",
+    "dict": "raw",
+    "unique_words": 81804,
+    "total_tokens": 1270211,
+    "c_mean": 80584.47310644956,
+    "c_median_mid": 136751.0,
+    "c_regression": 136833.17877776778,
+    "alpha_regression": 1.0069978840974496,
+    "graph": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\out\\zipf_fr_raw.png",
+    "csv_top": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\out\\zipf_fr_raw_top1000.csv"
+  }
+]

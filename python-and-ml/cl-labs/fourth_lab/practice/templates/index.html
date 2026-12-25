@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Классификация тональности — Лаб. работа №4</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <h1>Классификация тональности отзывов</h1>
+    <span class="tags">ЛАБ. №4 · ONE-HOT · TF · TF-IDF · LOGREG</span>
+  </div>
+
+  <div class="steps">
+    <span class="step done" id="step-1"><span class="num">1</span>Корпус</span>
+    <span class="arrow">→</span>
+    <span class="step done" id="step-2"><span class="num">2</span>Векторизация</span>
+    <span class="arrow">→</span>
+    <span class="step done" id="step-3"><span class="num">3</span>Сравнение</span>
+  </div>
+
+  <div class="controls">
+    <label>Режим:
+      <select id="mode-select">
+        <option value="with_preprocessing" selected>С предобработкой (pymorphy3 + nltk)</option>
+        <option value="without_preprocessing">Без предобработки</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main class="layout">
+
+  <aside class="sidebar">
+
+    <section class="card">
+      <h2>Шаг 1 · Данные</h2>
+      <div class="hint">
+        Уникальный корпус из <b>50 отзывов</b> об онлайн-курсах и тестовые отзывы для классификации[cite: 17].
+      </div>
+      <div class="check done">
+        <span class="dot"></span>
+        <span>Корпус загружен</span>
+      </div>
+      <div class="stat-row"><span>Отзывов всего:</span><b id="st-total">—</b></div>
+      <div class="stat-row"><span>Позитивных (1):</span><b id="st-pos">—</b></div>
+      <div class="stat-row"><span>Негативных (0):</span><b id="st-neg">—</b></div>
+    </section>
+
+    <section class="card">
+      <h2>Шаг 2 · Пересчёт</h2>
+      <div class="hint">
+        Обучение логистической регрессии для One-Hot, TF и TF-IDF[cite: 17].
+      </div>
+      <button id="recalc-btn">Пересчитать модели</button>
+      <button id="add-test-btn" class="ghost">Добавить тестовый отзыв</button>
+    </section>
+
+    <section class="card">
+      <h2>Словарь признаков</h2>
+      <div class="stat-row"><span>Размер словаря:</span><b id="st-vocab">—</b></div>
+      <div class="stat-row"><span>Тестовых фраз:</span><b id="st-tests">—</b></div>
+    </section>
+
+    <section class="card">
+      <h2>Просмотр</h2>
+      <button id="open-json-btn" class="ghost">JSON-результаты</button>
+    </section>
+
+  </aside>
+
+  <section class="content">
+
+    <div class="content-header">
+      <h2 id="results-title">Результаты</h2>
+      <div class="pager">
+        <span id="page-info">—</span>
+      </div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="corpus" class="active">1 · Корпус и предобработка</button>
+      <button data-tab="matrices">2 · Матрицы признаков</button>
+      <button data-tab="predict">3 · Предсказания</button>
+      <button data-tab="compare">4 · Сравнение и итоги</button>
+    </div>
+
+    <div class="results" id="tab-content"></div>
+
+  </section>
+
+</main>
+
+<footer class="statusbar">
+  <span id="status">Готово</span>
+</footer>
+
+<div class="modal" id="modal-test">
+  <div class="modal-box" style="min-width: 440px;">
+    <h3>Новый тестовый отзыв</h3>
+    <label>Текст отзыва для предсказания тональности:
+      <input type="text" id="extra-test-input" placeholder="Например: Курс понравился, но мало практики">
+    </label>
+    <div class="modal-actions">
+      <button class="ghost" data-close>Отмена</button>
+      <button id="save-test-btn">Пересчитать с отзывом</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal-json">
+  <div class="modal-box" style="min-width: 640px; max-width: 900px;">
+    <h3>data/lab4_summary.json</h3>
+    <pre id="json-view"
+         style="background: var(--panel-alt); border: 1px solid var(--border);
+                border-radius: 8px; padding: 12px; max-height: 60vh; overflow: auto;
+                font-family: Consolas, monospace; font-size: 12px; color: var(--text);">—</pre>
+    <div class="modal-actions">
+      <button class="ghost" data-close>Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

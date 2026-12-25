@@ -1,0 +1,27 @@
+{
+  "lang": "ru",
+  "n": 4,
+  "total_tokens": 2259413,
+  "segments": [
+    {
+      "index": 1,
+      "path": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\segments\\ru_seg1.txt",
+      "tokens": 564853
+    },
+    {
+      "index": 2,
+      "path": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\segments\\ru_seg2.txt",
+      "tokens": 564853
+    },
+    {
+      "index": 3,
+      "path": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\segments\\ru_seg3.txt",
+      "tokens": 564854
+    },
+    {
+      "index": 4,
+      "path": "D:\\Important\\Labs\\CL_labs\\second_cda\\practice\\segments\\ru_seg4.txt",
+      "tokens": 564853
+    }
+  ]
+}

@@ -1,0 +1,298 @@
+<mxfile host="app.diagrams.net" agent="Gemini">
+  <diagram id="ERD_Menu_System" name="ERD Ресторанное меню">
+    <mxGraphModel dx="1212" dy="774" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-1" parent="1" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Меню" vertex="1">
+          <mxGeometry height="90" width="220" x="680" y="1130" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-2" parent="rnod8IxpZ-r0JUb-6FcP-1" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;fontStyle=1" value="PK | id_меню : INT" vertex="1">
+          <mxGeometry height="30" width="220" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-3" parent="rnod8IxpZ-r0JUb-6FcP-1" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;" value="      тип_меню : NVARCHAR(20)" vertex="1">
+          <mxGeometry height="30" width="220" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-4" parent="1" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;fillColor=#e1d5e7;strokeColor=#9673a6;" value="Вид_кухни" vertex="1">
+          <mxGeometry height="120" width="240" x="690" y="1310" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-5" parent="rnod8IxpZ-r0JUb-6FcP-4" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;fontStyle=1" value="PK | id_вид_кухни : INT" vertex="1">
+          <mxGeometry height="30" width="240" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-6" parent="rnod8IxpZ-r0JUb-6FcP-4" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;" value="      название : NVARCHAR(50)" vertex="1">
+          <mxGeometry height="30" width="240" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-7" parent="rnod8IxpZ-r0JUb-6FcP-4" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;" value="      описание : NVARCHAR(200)" vertex="1">
+          <mxGeometry height="30" width="240" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-8" parent="1" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;fillColor=#e1d5e7;strokeColor=#9673a6;" value="Категория_блюда" vertex="1">
+          <mxGeometry height="120" width="240" x="1030" y="1470" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-9" parent="rnod8IxpZ-r0JUb-6FcP-8" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;fontStyle=1" value="PK | id_категория : INT" vertex="1">
+          <mxGeometry height="30" width="240" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-10" parent="rnod8IxpZ-r0JUb-6FcP-8" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;" value="      название : NVARCHAR(50)" vertex="1">
+          <mxGeometry height="30" width="240" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-11" parent="rnod8IxpZ-r0JUb-6FcP-8" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;" value="      подкатегория : NVARCHAR(50)" vertex="1">
+          <mxGeometry height="30" width="240" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-12" parent="1" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;fillColor=#d5e8d4;strokeColor=#82b366;" value="Блюдо" vertex="1">
+          <mxGeometry height="330" width="270" x="1030" y="1110" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-13" parent="rnod8IxpZ-r0JUb-6FcP-12" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;fontStyle=1" value="PK | id_блюда : INT" vertex="1">
+          <mxGeometry height="30" width="270" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-14" parent="rnod8IxpZ-r0JUb-6FcP-12" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;fontStyle=1" value="FK | id_меню : INT" vertex="1">
+          <mxGeometry height="30" width="270" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-15" parent="rnod8IxpZ-r0JUb-6FcP-12" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;fontStyle=1" value="FK | id_вид_кухни : INT" vertex="1">
+          <mxGeometry height="30" width="270" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-16" parent="rnod8IxpZ-r0JUb-6FcP-12" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;fontStyle=1" value="FK | id_категория : INT" vertex="1">
+          <mxGeometry height="30" width="270" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-17" parent="rnod8IxpZ-r0JUb-6FcP-12" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;" value="      название : NVARCHAR(100)" vertex="1">
+          <mxGeometry height="30" width="270" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-18" parent="rnod8IxpZ-r0JUb-6FcP-12" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;" value="      цена : DECIMAL(10,2)" vertex="1">
+          <mxGeometry height="30" width="270" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-19" parent="rnod8IxpZ-r0JUb-6FcP-12" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;" value="      время_приготовления : INT" vertex="1">
+          <mxGeometry height="30" width="270" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-20" parent="rnod8IxpZ-r0JUb-6FcP-12" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;" value="      вегетарианское : BIT" vertex="1">
+          <mxGeometry height="30" width="270" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-21" parent="rnod8IxpZ-r0JUb-6FcP-12" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;" value="      в_наличии : BIT" vertex="1">
+          <mxGeometry height="30" width="270" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-22" parent="rnod8IxpZ-r0JUb-6FcP-12" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;" value="      рецепт : NVARCHAR(MAX)" vertex="1">
+          <mxGeometry height="30" width="270" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-23" parent="1" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;fillColor=#fff2cc;strokeColor=#d6b656;" value="Состав_блюда" vertex="1">
+          <mxGeometry height="150" width="280" x="1450" y="1110" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-24" parent="rnod8IxpZ-r0JUb-6FcP-23" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;fontStyle=1" value="PK, FK | id_блюда : INT" vertex="1">
+          <mxGeometry height="30" width="280" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-25" parent="rnod8IxpZ-r0JUb-6FcP-23" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;fontStyle=1" value="PK, FK | id_компонента : INT" vertex="1">
+          <mxGeometry height="30" width="280" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-26" parent="rnod8IxpZ-r0JUb-6FcP-23" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;" value="      расход_на_порцию : DECIMAL(10,2)" vertex="1">
+          <mxGeometry height="30" width="280" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-27" parent="rnod8IxpZ-r0JUb-6FcP-23" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;" value="      единица_измерения : NVARCHAR(10)" vertex="1">
+          <mxGeometry height="30" width="280" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-28" parent="1" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;fillColor=#ffe6cc;strokeColor=#d79b00;" value="Компонент" vertex="1">
+          <mxGeometry height="210" width="260" x="1850" y="1110" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-29" parent="rnod8IxpZ-r0JUb-6FcP-28" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;fontStyle=1" value="PK | id_компонента : INT" vertex="1">
+          <mxGeometry height="30" width="260" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-30" parent="rnod8IxpZ-r0JUb-6FcP-28" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;fontStyle=1" value="FK | id_тип_компонента : INT" vertex="1">
+          <mxGeometry height="30" width="260" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-31" parent="rnod8IxpZ-r0JUb-6FcP-28" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;" value="      название : NVARCHAR(100)" vertex="1">
+          <mxGeometry height="30" width="260" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-32" parent="rnod8IxpZ-r0JUb-6FcP-28" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;" value="      калорийность : INT" vertex="1">
+          <mxGeometry height="30" width="260" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-33" parent="rnod8IxpZ-r0JUb-6FcP-28" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;" value="      цена : DECIMAL(10,2)" vertex="1">
+          <mxGeometry height="30" width="260" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-34" parent="rnod8IxpZ-r0JUb-6FcP-28" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;" value="      в_наличии : BIT" vertex="1">
+          <mxGeometry height="30" width="260" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-35" parent="1" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;fillColor=#e1d5e7;strokeColor=#9673a6;" value="Тип_компонента" vertex="1">
+          <mxGeometry height="90" width="260" x="1850" y="1370" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-36" parent="rnod8IxpZ-r0JUb-6FcP-35" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;fontStyle=1" value="PK | id_тип_компонента : INT" vertex="1">
+          <mxGeometry height="30" width="260" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-37" parent="rnod8IxpZ-r0JUb-6FcP-35" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;" value="      название : NVARCHAR(50)" vertex="1">
+          <mxGeometry height="30" width="260" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-38" edge="1" parent="1" source="rnod8IxpZ-r0JUb-6FcP-2" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;endArrow=open;endFill=0;" target="rnod8IxpZ-r0JUb-6FcP-14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-39" edge="1" parent="1" source="rnod8IxpZ-r0JUb-6FcP-5" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;endArrow=open;endFill=0;" target="rnod8IxpZ-r0JUb-6FcP-15">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="960" y="1355" />
+              <mxPoint x="960" y="1215" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-40" edge="1" parent="1" source="rnod8IxpZ-r0JUb-6FcP-9" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;endArrow=open;endFill=0;" target="rnod8IxpZ-r0JUb-6FcP-16">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="970.02" y="1515" />
+              <mxPoint x="970.02" y="1370.02" />
+              <mxPoint x="990.02" y="1370.02" />
+              <mxPoint x="990.02" y="1245" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-41" edge="1" parent="1" source="rnod8IxpZ-r0JUb-6FcP-13" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;endArrow=open;endFill=0;" target="rnod8IxpZ-r0JUb-6FcP-24">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-42" edge="1" parent="1" source="rnod8IxpZ-r0JUb-6FcP-29" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;endArrow=open;endFill=0;" target="rnod8IxpZ-r0JUb-6FcP-25">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rnod8IxpZ-r0JUb-6FcP-43" edge="1" parent="1" source="rnod8IxpZ-r0JUb-6FcP-36" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;endArrow=open;endFill=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="rnod8IxpZ-r0JUb-6FcP-30">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1800" y="1415.02" />
+              <mxPoint x="1800" y="1185.02" />
+            </Array>
+            <mxPoint x="1790" y="1230" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-83" parent="1" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Меню" vertex="1">
+          <mxGeometry height="60" width="380" x="1220" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-84" parent="OkKpi0QU-oQ32HOVz28q-83" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;fontStyle=1" value="PK | тип_меню : NVARCHAR(20) [NOT NULL, CHECK]" vertex="1">
+          <mxGeometry height="30" width="380" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-85" parent="1" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;fillColor=#e1d5e7;strokeColor=#9673a6;" value="Вид_кухни" vertex="1">
+          <mxGeometry height="90" width="380" x="1220" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-86" parent="OkKpi0QU-oQ32HOVz28q-85" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;fontStyle=1" value="PK | название : NVARCHAR(50) [NOT NULL, CHECK]" vertex="1">
+          <mxGeometry height="30" width="380" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-87" parent="OkKpi0QU-oQ32HOVz28q-85" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;" value="      описание : NVARCHAR(200) [NULL]" vertex="1">
+          <mxGeometry height="30" width="380" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-88" parent="1" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;fillColor=#e1d5e7;strokeColor=#9673a6;" value="Категория_блюда" vertex="1">
+          <mxGeometry height="90" width="380" x="1220" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-89" parent="OkKpi0QU-oQ32HOVz28q-88" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;fontStyle=1" value="PK | название : NVARCHAR(50) [NOT NULL, CHECK]" vertex="1">
+          <mxGeometry height="30" width="380" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-90" parent="OkKpi0QU-oQ32HOVz28q-88" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;fontStyle=1" value="PK | подкатегория : NVARCHAR(50) [NOT NULL, CHECK]" vertex="1">
+          <mxGeometry height="30" width="380" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-91" parent="1" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;fillColor=#d5e8d4;strokeColor=#82b366;" value="Блюдо" vertex="1">
+          <mxGeometry height="360" width="410" x="1700" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-92" parent="OkKpi0QU-oQ32HOVz28q-91" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;fontStyle=1" value="PK | код_блюда : NVARCHAR(10) [NOT NULL, CHECK]" vertex="1">
+          <mxGeometry height="30" width="410" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-93" parent="OkKpi0QU-oQ32HOVz28q-91" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;" value="      название : NVARCHAR(100) [NOT NULL, CHECK]" vertex="1">
+          <mxGeometry height="30" width="410" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-94" parent="OkKpi0QU-oQ32HOVz28q-91" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;" value="      вес_порции : INT [NOT NULL, CHECK]" vertex="1">
+          <mxGeometry height="30" width="410" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-95" parent="OkKpi0QU-oQ32HOVz28q-91" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;" value="      цена : DECIMAL(10,2) [NOT NULL, CHECK]" vertex="1">
+          <mxGeometry height="30" width="410" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-96" parent="OkKpi0QU-oQ32HOVz28q-91" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;" value="      время_приготовления : INT [NOT NULL, CHECK]" vertex="1">
+          <mxGeometry height="30" width="410" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-97" parent="OkKpi0QU-oQ32HOVz28q-91" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;" value="      вегетарианское : BIT = 0 [NOT NULL]" vertex="1">
+          <mxGeometry height="30" width="410" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-98" parent="OkKpi0QU-oQ32HOVz28q-91" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;" value="      в_наличии : BIT = 1 [NOT NULL]" vertex="1">
+          <mxGeometry height="30" width="410" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-99" parent="OkKpi0QU-oQ32HOVz28q-91" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;" value="      рецепт : NVARCHAR(MAX) [NULL]" vertex="1">
+          <mxGeometry height="30" width="410" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-100" parent="OkKpi0QU-oQ32HOVz28q-91" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;fontStyle=1" value="FK | тип_меню : NVARCHAR(20) [NOT NULL]" vertex="1">
+          <mxGeometry height="30" width="410" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-101" parent="OkKpi0QU-oQ32HOVz28q-91" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;fontStyle=1" value="FK | название_кухни : NVARCHAR(50) [NOT NULL]" vertex="1">
+          <mxGeometry height="30" width="410" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-102" parent="OkKpi0QU-oQ32HOVz28q-91" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;fontStyle=1" value="FK | название_категории, подкатегория : NVARCHAR(50) [NOT NULL]" vertex="1">
+          <mxGeometry height="30" width="410" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-103" parent="1" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;fillColor=#fff2cc;strokeColor=#d6b656;" value="Состав_блюда" vertex="1">
+          <mxGeometry height="150" width="420" x="2200" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-104" parent="OkKpi0QU-oQ32HOVz28q-103" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;fontStyle=1" value="PK, FK | код_блюда : NVARCHAR(10) [NOT NULL]" vertex="1">
+          <mxGeometry height="30" width="420" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-105" parent="OkKpi0QU-oQ32HOVz28q-103" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;fontStyle=1" value="PK, FK | код_компонента : NVARCHAR(10) [NOT NULL]" vertex="1">
+          <mxGeometry height="30" width="420" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-106" parent="OkKpi0QU-oQ32HOVz28q-103" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;" value="      расход_на_порцию : DECIMAL(10,2) [NOT NULL, CHECK]" vertex="1">
+          <mxGeometry height="30" width="420" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-107" parent="OkKpi0QU-oQ32HOVz28q-103" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;" value="      единица_измерения : NVARCHAR(10) [NOT NULL, CHECK]" vertex="1">
+          <mxGeometry height="30" width="420" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-108" parent="1" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;fillColor=#ffe6cc;strokeColor=#d79b00;" value="Компонент" vertex="1">
+          <mxGeometry height="210" width="400" x="2700" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-109" parent="OkKpi0QU-oQ32HOVz28q-108" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;fontStyle=1" value="PK | код_компонента : NVARCHAR(10) [NOT NULL, CHECK]" vertex="1">
+          <mxGeometry height="30" width="400" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-110" parent="OkKpi0QU-oQ32HOVz28q-108" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;" value="      название : NVARCHAR(100) [NOT NULL, CHECK]" vertex="1">
+          <mxGeometry height="30" width="400" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-111" parent="OkKpi0QU-oQ32HOVz28q-108" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;" value="      калорийность : INT [NOT NULL, CHECK]" vertex="1">
+          <mxGeometry height="30" width="400" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-112" parent="OkKpi0QU-oQ32HOVz28q-108" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;" value="      цена : DECIMAL(10,2) [NOT NULL, CHECK]" vertex="1">
+          <mxGeometry height="30" width="400" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-113" parent="OkKpi0QU-oQ32HOVz28q-108" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;" value="      в_наличии : BIT = 1 [NOT NULL]" vertex="1">
+          <mxGeometry height="30" width="400" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-114" parent="OkKpi0QU-oQ32HOVz28q-108" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;fontStyle=1" value="FK | название_типа : NVARCHAR(50) [NOT NULL]" vertex="1">
+          <mxGeometry height="30" width="400" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-115" parent="1" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;fillColor=#e1d5e7;strokeColor=#9673a6;" value="Тип_компонента" vertex="1">
+          <mxGeometry height="60" width="380" x="2700" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-116" parent="OkKpi0QU-oQ32HOVz28q-115" style="shape=tableRow;fillColor=none;align=left;spacingLeft=5;fontStyle=1" value="PK | название : NVARCHAR(50) [NOT NULL, CHECK]" vertex="1">
+          <mxGeometry height="30" width="380" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-117" edge="1" parent="1" source="OkKpi0QU-oQ32HOVz28q-84" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;endArrow=open;endFill=0;" target="OkKpi0QU-oQ32HOVz28q-100">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1410" y="460" />
+              <mxPoint x="1670" y="460" />
+              <mxPoint x="1670" y="664.94" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-118" edge="1" parent="1" source="OkKpi0QU-oQ32HOVz28q-86" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;endArrow=open;endFill=0;" target="OkKpi0QU-oQ32HOVz28q-101">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1640" y="545" />
+              <mxPoint x="1640" y="695" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-119" edge="1" parent="1" source="OkKpi0QU-oQ32HOVz28q-89" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;endArrow=open;endFill=0;" target="OkKpi0QU-oQ32HOVz28q-102">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1620" y="685" />
+              <mxPoint x="1620" y="725" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-120" edge="1" parent="1" source="OkKpi0QU-oQ32HOVz28q-92" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;endArrow=open;endFill=0;" target="OkKpi0QU-oQ32HOVz28q-104">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-121" edge="1" parent="1" source="OkKpi0QU-oQ32HOVz28q-109" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;endArrow=open;endFill=0;" target="OkKpi0QU-oQ32HOVz28q-105">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="OkKpi0QU-oQ32HOVz28q-122" edge="1" parent="1" source="OkKpi0QU-oQ32HOVz28q-116" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;endArrow=open;endFill=0;" target="OkKpi0QU-oQ32HOVz28q-114">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2650" y="705" />
+              <mxPoint x="2650" y="575" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,4 @@
+SELECT *
+FROM Student
+ORDER BY Data
+OFFSET 4 ROWS;

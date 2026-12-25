@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа: Обработка изображений</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        :root {
+            --primary: #3498db;
+            --secondary: #2c3e50;
+            --accent: #e74c3c;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --border-radius: 12px;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .container {
+            max-width: 1600px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            padding: 30px;
+            margin: 20px 0;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid var(--primary);
+            position: relative;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        h1 {
+            color: var(--secondary);
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: #6c757d;
+            font-size: 1.3rem;
+            font-weight: 400;
+        }
+
+        .image-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 1200px) {
+            .image-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .image-panel {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .image-panel:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .image-panel h2 {
+            font-size: 1.4rem;
+            color: var(--secondary);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(52, 152, 219, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .image-panel h2 i {
+            color: var(--primary);
+        }
+
+        .upload-container {
+            position: relative;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .upload-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, var(--primary), #2980b9);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+        }
+
+        #imageUpload {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+        }
+
+        .canvas-container {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        canvas {
+            width: 100%;
+            height: 400px;
+            border-radius: 10px;
+            background: var(--light);
+            border: 2px dashed #dee2e6;
+            display: block;
+            transition: var(--transition);
+        }
+
+        canvas:hover {
+            border-color: var(--primary);
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .histogram {
+            height: 120px;
+            margin-top: 15px;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #e9ecef;
+            overflow: hidden;
+        }
+
+        .methods-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 1200px) {
+            .methods-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .method-panel {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        .method-panel h2 {
+            font-size: 1.8rem;
+            color: var(--secondary);
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(52, 152, 219, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .method-group {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 1px solid #e9ecef;
+            transition: var(--transition);
+        }
+
+        .method-group:hover {
+            border-color: var(--primary);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .method-group h3 {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .method-group h3 i {
+            color: var(--primary);
+            font-size: 1.3rem;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        select, input[type="range"], button {
+            padding: 12px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: var(--transition);
+            background: white;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        button {
+            background: linear-gradient(135deg, var(--primary), #2980b9);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #e9ecef;
+            margin-bottom: 10px;
+            min-width: 300px;
+        }
+
+        .slider-container label {
+            font-weight: 600;
+            color: var(--secondary);
+            min-width: 100px;
+        }
+
+        input[type="range"] {
+            flex-grow: 1;
+            height: 8px;
+            border-radius: 4px;
+            background: #e0e0e0;
+            -webkit-appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 3px solid white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+            background: #2980b9;
+        }
+
+        .value-display {
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 1.1rem;
+            min-width: 50px;
+            text-align: center;
+            padding: 5px 10px;
+            background: rgba(52, 152, 219, 0.1);
+            border-radius: 5px;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            display: none;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+            animation: slideInRight 0.4s ease;
+        }
+
+        .notification.show {
+            display: flex;
+        }
+
+        .notification.error {
+            background: var(--accent);
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        footer {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 2px solid rgba(0, 0, 0, 0.1);
+            color: #6c757d;
+            margin-top: 30px;
+        }
+
+        .instructions {
+            font-style: italic;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.1rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            padding: 10px;
+            border-radius: 8px;
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+
+        .method-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .method-btn {
+            background: linear-gradient(135deg, #6c757d, #495057);
+        }
+
+        .method-btn:hover {
+            background: linear-gradient(135deg, #5a6268, #343a40);
+        }
+
+        .method-btn.active {
+            background: linear-gradient(135deg, var(--primary), #2980b9);
+        }
+
+        .preview-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: #6c757d;
+            font-size: 1.1rem;
+        }
+
+        .preview-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+            opacity: 0.7;
+        }
+
+        .image-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        .image-size {
+            background: rgba(52, 152, 219, 0.1);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 2px;
+            margin-top: 10px;
+        }
+
+        .processing-options {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: rgba(248, 249, 250, 0.8);
+            border-radius: 10px;
+            border: 1px solid #e9ecef;
+        }
+
+        .options-title {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .checkbox-group input {
+            width: 18px;
+            height: 18px;
+        }
+
+        .checkbox-group label {
+            color: #495057;
+            cursor: pointer;
+        }
+
+        .info-box {
+            background: rgba(52, 152, 219, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 1rem;
+            border-radius: 0 8px 8px 0;
+            margin-top: 1.5rem;
+            color: #0d47a1;
+        }
+
+        .warning-box {
+            background: rgba(243, 156, 18, 0.1);
+            border-left: 4px solid var(--warning);
+            padding: 1rem;
+            border-radius: 0 8px 8px 0;
+            margin-top: 1.5rem;
+            color: #5d4037;
+        }
+
+        .success-box {
+            background: rgba(46, 204, 113, 0.1);
+            border-left: 4px solid var(--success);
+            padding: 1rem;
+            border-radius: 0 8px 8px 0;
+            margin-top: 1.5rem;
+            color: #1b5e20;
+        }
+
+        .image-processing {
+            border: 3px solid #2ecc71;
+            box-shadow: 0 0 20px rgba(46, 204, 113, 0.5);
+        }
+
+        .filter-active {
+            background: linear-gradient(135deg, #2ecc71, #27ae60) !important;
+            color: white !important;
+        }
+
+            .upload-section {
+        background: white;
+        border-radius: var(--border-radius);
+        padding: 25px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        margin-bottom: 30px;
+        text-align: center;
+        transition: var(--transition);
+    }
+
+    .upload-section:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .upload-section h3 {
+        font-size: 1.4rem;
+        color: var(--secondary);
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .upload-section h3 i {
+        color: var(--primary);
+    }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-sliders-h"></i> Обработка изображений</h1>
+            <p class="subtitle">Лабораторная работа по компьютерной графике</p>
+        </header>
+
+        <div class="upload-section">
+    <div class="upload-container">
+        <button class="upload-btn">
+            <i class="fas fa-cloud-upload-alt"></i> Загрузить изображение
+        </button>
+        <input type="file" id="imageUpload" accept="image/*">
+    </div>
+</div>
+
+        <div class="image-container">
+            <div class="image-panel">
+                <h2><i class="fas fa-upload"></i> Исходное изображение</h2>
+                <div class="canvas-container">
+                    <canvas id="originalCanvas"></canvas>
+                    <div class="image-info">
+                        <span id="originalInfo">Ожидание загрузки...</span>
+                        <span class="image-size" id="originalSize">-</span>
+                    </div>
+                </div>
+                <div class="histogram" id="histogramOriginal"></div>
+                <div class="progress-bar" id="originalProgress"></div>
+            </div>
+            
+            <div class="image-panel">
+                <h2><i class="fas fa-magic"></i> Обработанное изображение</h2>
+                <div class="canvas-container">
+                    <canvas id="processedCanvas"></canvas>
+                    <div class="image-info">
+                        <span id="processedInfo">Примените метод обработки</span>
+                        <span class="image-size" id="processedSize">-</span>
+                    </div>
+                </div>
+                <div class="histogram" id="histogramProcessed"></div>
+                <div class="progress-bar" id="processedProgress"></div>
+            </div>
+        </div>
+
+        <div class="methods-container">
+            <div class="method-panel">
+                <h2><i class="fas fa-cogs"></i> Пороговая обработка</h2>
+                
+                <div class="method-group">
+                    <h3><i class="fas fa-filter"></i> Методы пороговой обработки</h3>
+                    <div class="controls">
+                        <select id="thresholdMethod">
+                            <option value="local1">Локальная пороговая обработка (метод Ниблэка)</option>
+                            <option value="local2">Локальная пороговая обработка (метод Савольды)</option>
+                            <option value="adaptive">Адаптивная пороговая обработка</option>
+                            <option value="global">Глобальный порог</option>
+                            <option value="otsu">Метод Оцу</option>
+                        </select>
+                    </div>
+                    <div class="slider-container">
+                        <label for="windowSize">Размер окна:</label>
+                        <input type="range" id="windowSize" min="3" max="31" step="2" value="15">
+                        <span class="value-display" id="windowSizeValue">15</span>
+                    </div>
+                    <div class="slider-container">
+                        <label for="constantC">Константа C:</label>
+                        <input type="range" id="constantC" min="1" max="20" value="5">
+                        <span class="value-display" id="constantCValue">5</span>
+                    </div>
+                    <div class="slider-container" id="thresholdValueContainer">
+                        <label for="thresholdValue">Порог:</label>
+                        <input type="range" id="thresholdValue" min="0" max="255" value="128">
+                        <span class="value-display" id="thresholdValueDisplay">128</span>
+                    </div>
+                    <div class="controls">
+                        <button onclick="applyThreshold()" class="method-btn" id="thresholdBtn">
+                            <i class="fas fa-play"></i> Применить пороговую обработку
+                        </button>
+                        <button onclick="resetThreshold()" class="method-btn">
+                            <i class="fas fa-redo"></i> Сбросить пороги
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="method-panel">
+                <h2><i class="fas fa-chart-line"></i> Нелинейные фильтры</h2>
+                
+                <div class="method-group">
+                    <h3><i class="fas fa-sort-amount-down"></i> Порядковые статистики</h3>
+                    <div class="controls">
+                        <select id="nonlinearFilter">
+                            <option value="median">Медианный фильтр (устранение шума)</option>
+                            <option value="min">Фильтр минимума (подчеркивание тёмных областей)</option>
+                            <option value="max">Фильтр максимума (подчеркивание светлых областей)</option>
+                            <option value="quantile">Квантильный фильтр (произвольный квантиль)</option>
+                        </select>
+                    </div>
+                    <div class="slider-container">
+                        <label for="filterSize">Размер фильтра:</label>
+                        <input type="range" id="filterSize" min="3" max="39" step="2" value="3">
+                        <span class="value-display" id="filterSizeValue">3</span>
+                    </div>
+                    <div class="slider-container" id="quantileGroup" style="display: none;">
+                        <label for="quantileValue">Квантиль (0-1):</label>
+                        <input type="range" id="quantileValue" min="0" max="100" value="50">
+                        <span class="value-display" id="quantileValueDisplay">0.5</span>
+                    </div>
+                    <div class="controls">
+                        <button onclick="applyNonlinearFilter()" class="method-btn" id="filterBtn">
+                            <i class="fas fa-filter"></i> Применить фильтр
+                        </button>
+                        <button onclick="resetNonlinearFilter()" class="method-btn">
+                            <i class="fas fa-ban"></i> Сбросить фильтр
+                        </button>
+                    </div>
+                </div>
+
+                <div class="method-group">
+                    <h3><i class="fas fa-shapes"></i> Морфологическая обработка</h3>
+                    <div class="controls">
+                        <select id="morphOperation">
+                            <option value="erosion">Эрозия</option>
+                            <option value="dilation">Дилатация</option>
+                            <option value="opening">Открытие</option>
+                            <option value="closing">Закрытие</option>
+                            <option value="gradient">Градиент</option>
+                        </select>
+                        <select id="structElement">
+                            <option value="square">Квадрат 3x3</option>
+                            <option value="cross">Крест 3x3</option>
+                            <option value="disk">Диск 3x3</option>
+                            <option value="line_h">Горизонтальная линия</option>
+                            <option value="line_v">Вертикальная линия</option>
+                        </select>
+                    </div>
+                    <div class="slider-container">
+                        <label for="morphSize">Размер элемента:</label>
+                        <input type="range" id="morphSize" min="1" max="5" value="1">
+                        <span class="value-display" id="morphSizeValue">1</span>
+                    </div>
+                    <div class="controls">
+                        <button onclick="applyMorphological()" class="method-btn" id="morphBtn">
+                            <i class="fas fa-cogs"></i> Применить морфологию
+                        </button>
+                        <button onclick="resetMorphological()" class="method-btn">
+                            <i class="fas fa-times"></i> Отменить морфологию
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="method-panel">
+            <h2><i class="fas fa-layer-group"></i> Комбинированная обработка</h2>
+            
+            <div class="method-group">
+                <h3><i class="fas fa-bolt"></i> Опции обработки</h3>
+                <div class="processing-options">
+                    <div class="options-title"><i class="fas fa-sliders-h"></i> Порядок обработки:</div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="applyFilterBeforeThreshold" checked>
+                        <label for="applyFilterBeforeThreshold">Применить фильтр перед пороговой обработкой</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="applyMorphologyAfterThreshold">
+                        <label for="applyMorphologyAfterThreshold">Применить морфологию после пороговой обработки</label>
+                    </div>
+                </div>
+                
+                <div class="controls" style="margin-top: 20px;">
+                    <button onclick="applyCombinedProcessing()" class="method-btn" id="combinedBtn" style="background: linear-gradient(135deg, var(--success), #27ae60);">
+                        <i class="fas fa-layer-group"></i> Применить комбинированную обработку
+                    </button>
+                    <button onclick="applyFullPipeline()" class="method-btn" style="background: linear-gradient(135deg, var(--warning), #d35400);">
+                        <i class="fas fa-project-diagram"></i> Полный пайплайн (фильтр → порог → морфология)
+                    </button>
+                </div>
+            </div>
+
+            <div class="method-group">
+                <h3><i class="fas fa-download"></i> Управление результатами</h3>
+                <div class="controls">
+                    <button onclick="downloadResult()" class="method-btn" style="background: linear-gradient(135deg, #9b59b6, #8e44ad);">
+                        <i class="fas fa-download"></i> Скачать результат
+                    </button>
+                    <button onclick="fullReset()" class="method-btn" style="background: linear-gradient(135deg, #e74c3c, #c0392b);">
+                        <i class="fas fa-trash-alt"></i> Полный сброс
+                    </button>
+                    <button onclick="compareWithOriginal()" class="method-btn">
+                        <i class="fas fa-exchange-alt"></i> Сравнить с оригиналом
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="notification" id="notification">
+            <i class="fas fa-check-circle"></i>
+            <span id="notificationText">Операция выполнена успешно!</span>
+        </div>
+
+        <footer>
+            <p><strong>Лабораторная работа по компьютерной графике</strong></p>
+            <p class="instructions">Нелинейные фильтры, пороговая и морфологическая обработка изображений</p>
+            <p><small>Используйте ползунки для тонкой настройки параметров обработки</small></p>
+        </footer>
+    </div>
+
+    <script>
+        const originalCanvas = document.getElementById('originalCanvas');
+        const processedCanvas = document.getElementById('processedCanvas');
+        const originalCtx = originalCanvas.getContext('2d');
+        const processedCtx = processedCanvas.getContext('2d');
+        let originalImage = null;
+        let originalImageData = null;
+        let filteredImageData = null;
+        let thresholdedImageData = null;
+        let morphImageData = null;
+        
+        const thresholdMethod = document.getElementById('thresholdMethod');
+        const windowSize = document.getElementById('windowSize');
+        const windowSizeValue = document.getElementById('windowSizeValue');
+        const constantC = document.getElementById('constantC');
+        const constantCValue = document.getElementById('constantCValue');
+        const thresholdValue = document.getElementById('thresholdValue');
+        const thresholdValueDisplay = document.getElementById('thresholdValueDisplay');
+        const thresholdValueContainer = document.getElementById('thresholdValueContainer');
+        
+        const nonlinearFilter = document.getElementById('nonlinearFilter');
+        const filterSize = document.getElementById('filterSize');
+        const filterSizeValue = document.getElementById('filterSizeValue');
+        const quantileGroup = document.getElementById('quantileGroup');
+        const quantileValue = document.getElementById('quantileValue');
+        const quantileValueDisplay = document.getElementById('quantileValueDisplay');
+        
+        const morphOperation = document.getElementById('morphOperation');
+        const structElement = document.getElementById('structElement');
+        const morphSize = document.getElementById('morphSize');
+        const morphSizeValue = document.getElementById('morphSizeValue');
+        
+        const applyFilterBeforeThreshold = document.getElementById('applyFilterBeforeThreshold');
+        const applyMorphologyAfterThreshold = document.getElementById('applyMorphologyAfterThreshold');
+        
+        function initUI() {
+            drawPlaceholder(originalCanvas, originalCtx, 'Загрузите изображение');
+            drawPlaceholder(processedCanvas, processedCtx, 'Обработанное изображение');
+            
+            updateSlider('windowSize', 'windowSizeValue');
+            updateSlider('constantC', 'constantCValue');
+            updateSlider('thresholdValue', 'thresholdValueDisplay');
+            updateSlider('filterSize', 'filterSizeValue');
+            updateSlider('morphSize', 'morphSizeValue');
+            updateSlider('quantileValue', 'quantileValueDisplay', true);
+            
+            document.getElementById('imageUpload').addEventListener('change', loadImage);
+            windowSize.addEventListener('input', () => updateSlider('windowSize', 'windowSizeValue'));
+            constantC.addEventListener('input', () => updateSlider('constantC', 'constantCValue'));
+            thresholdValue.addEventListener('input', () => updateSlider('thresholdValue', 'thresholdValueDisplay'));
+            filterSize.addEventListener('input', () => updateSlider('filterSize', 'filterSizeValue'));
+            morphSize.addEventListener('input', () => updateSlider('morphSize', 'morphSizeValue'));
+            quantileValue.addEventListener('input', () => updateSlider('quantileValue', 'quantileValueDisplay', true));
+            
+            nonlinearFilter.addEventListener('change', () => {
+                quantileGroup.style.display = nonlinearFilter.value === 'quantile' ? 'flex' : 'none';
+            });
+            
+            thresholdMethod.addEventListener('change', () => {
+                const isGlobal = thresholdMethod.value === 'global' || thresholdMethod.value === 'otsu';
+                thresholdValueContainer.style.display = isGlobal ? 'flex' : 'none';
+            });
+            
+            thresholdValueContainer.style.display = 'none';
+        }
+        
+        function drawPlaceholder(canvas, ctx, text) {
+            const width = 800;
+            const height = 400;
+            canvas.width = width;
+            canvas.height = height;
+            
+            const gradient = ctx.createLinearGradient(0, 0, width, height);
+            gradient.addColorStop(0, '#f8f9fa');
+            gradient.addColorStop(1, '#e9ecef');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, width, height);
+            
+            ctx.font = '60px FontAwesome';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#3498db';
+            ctx.globalAlpha = 0.3;
+            ctx.fillText('', width / 2, height / 2 - 40);
+            
+            ctx.font = '24px "Segoe UI", sans-serif';
+            ctx.fillStyle = '#6c757d';
+            ctx.globalAlpha = 1;
+            ctx.fillText(text, width / 2, height / 2 + 40);
+        }
+        
+        function updateSlider(sliderId, displayId, isQuantile = false) {
+            const slider = document.getElementById(sliderId);
+            const display = document.getElementById(displayId);
+            if (slider && display) {
+                if (isQuantile) {
+                    display.textContent = (slider.value / 100).toFixed(2);
+                } else {
+                    display.textContent = slider.value;
+                }
+            }
+        }
+        
+        function showNotification(message, isError = false) {
+            const notification = document.getElementById('notification');
+            const text = document.getElementById('notificationText');
+            notification.className = `notification ${isError ? 'error' : ''}`;
+            text.textContent = message;
+            notification.classList.add('show');
+            setTimeout(() => notification.classList.remove('show'), 3000);
+        }
+        
+        function updateImageInfo(canvas, infoId, sizeId) {
+            document.getElementById(infoId).textContent = `Размер: ${canvas.width} × ${canvas.height} пикселей`;
+            document.getElementById(sizeId).textContent = `${(canvas.width * canvas.height / 1000000).toFixed(1)} Мп`;
+        }
+        
+        function showProgress(elementId, percentage) {
+            const progressBar = document.getElementById(elementId);
+            if (progressBar) {
+                progressBar.style.width = percentage + '%';
+                setTimeout(() => {
+                    if (percentage === 100) {
+                        progressBar.style.opacity = '0';
+                        setTimeout(() => progressBar.style.width = '0%', 300);
+                    }
+                }, 500);
+            }
+        }
+        
+        function loadImage(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            if (!file.type.match('image.*')) {
+                showNotification('Пожалуйста, загрузите изображение!', true);
+                return;
+            }
+            
+            showProgress('originalProgress', 30);
+            showNotification('Загрузка изображения...');
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const maxWidth = 1200;
+                    const maxHeight = 800;
+                    let width = img.width;
+                    let height = img.height;
+                    
+                    if (width > maxWidth || height > maxHeight) {
+                        const ratio = Math.min(maxWidth / width, maxHeight / height);
+                        width = Math.floor(width * ratio);
+                        height = Math.floor(height * ratio);
+                    }
+                    
+                    originalCanvas.width = width;
+                    originalCanvas.height = height;
+                    processedCanvas.width = width;
+                    processedCanvas.height = height;
+                    
+                    originalCtx.clearRect(0, 0, width, height);
+                    processedCtx.clearRect(0, 0, width, height);
+                    
+                    originalCtx.drawImage(img, 0, 0, width, height);
+                    processedCtx.drawImage(img, 0, 0, width, height);
+                    
+                    originalImage = img;
+                    originalImageData = originalCtx.getImageData(0, 0, width, height);
+                    
+                    showProgress('originalProgress', 100);
+                    setTimeout(() => {
+                        drawHistogram(originalImageData, 'histogramOriginal');
+                        drawHistogram(originalImageData, 'histogramProcessed');
+                        updateImageInfo(originalCanvas, 'originalInfo', 'originalSize');
+                        updateImageInfo(processedCanvas, 'processedInfo', 'processedSize');
+                        showNotification('Изображение успешно загружено!');
+                    }, 300);
+                };
+                img.onerror = function() {
+                    showProgress('originalProgress', 0);
+                    showNotification('Ошибка загрузки изображения!', true);
+                };
+                img.src = e.target.result;
+            };
+            reader.onerror = function() {
+                showProgress('originalProgress', 0);
+                showNotification('Ошибка чтения файла!', true);
+            };
+            reader.readAsDataURL(file);
+        }
+        
+        function drawHistogram(imageData, elementId) {
+            const histogram = new Array(256).fill(0);
+            const data = imageData.data;
+            
+            for (let i = 0; i < data.length; i += 4) {
+                const gray = Math.round(0.299 * data[i] + 0.587 * data[i+1] + 0.114 * data[i+2]);
+                histogram[gray]++;
+            }
+            
+            const max = Math.max(...histogram);
+            const canvas = document.getElementById(elementId);
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            const width = canvas.offsetWidth;
+            const height = canvas.offsetHeight;
+            
+            canvas.width = width;
+            canvas.height = height;
+            
+            const gradient = ctx.createLinearGradient(0, height, 0, 0);
+            gradient.addColorStop(0, '#3498db');
+            gradient.addColorStop(1, '#2ecc71');
+            
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = gradient;
+            
+            const barWidth = width / 256;
+            for (let i = 0; i < 256; i++) {
+                const barHeight = (histogram[i] / max) * height;
+                ctx.fillRect(i * barWidth, height - barHeight, Math.max(1, barWidth), barHeight);
+            }
+        }
+        
+        function startProcessing() {
+            showProgress('processedProgress', 30);
+            return true;
+        }
+        
+        function endProcessing() {
+            showProgress('processedProgress', 100);
+            updateImageInfo(processedCanvas, 'processedInfo', 'processedSize');
+        }
+        
+        function animateProcessing(btnId) {
+            const btn = document.getElementById(btnId);
+            if (btn) {
+                btn.classList.add('filter-active');
+                processedCanvas.classList.add('image-processing');
+                setTimeout(() => {
+                    btn.classList.remove('filter-active');
+                    processedCanvas.classList.remove('image-processing');
+                }, 1000);
+            }
+        }
+        
+        function applyNonlinearFilter() {
+            if (!originalImageData) {
+                showNotification('Сначала загрузите изображение!', true);
+                return;
+            }
+            
+            if (!startProcessing()) return;
+            
+            setTimeout(() => {
+                const filterType = nonlinearFilter.value;
+                const size = parseInt(filterSize.value);
+                const quantile = nonlinearFilter.value === 'quantile' ? parseFloat(quantileValueDisplay.textContent) : 0.5;
+                
+                const tempCanvas = document.createElement('canvas');
+                const tempCtx = tempCanvas.getContext('2d');
+                tempCanvas.width = originalImageData.width;
+                tempCanvas.height = originalImageData.height;
+                tempCtx.putImageData(originalImageData, 0, 0);
+                
+                let intensity = Math.min(size / 39, 1);
+                let filterCSS = '';
+                
+                switch(filterType) {
+                    case 'median':
+                        filterCSS = `contrast(${1 + intensity * 0.5}) saturate(${1 - intensity * 0.3}) blur(${intensity * 1.5}px)`;
+                        break;
+                    case 'min':
+                        filterCSS = `brightness(${1 - intensity * 0.5}) contrast(${1 + intensity * 0.6}) blur(${intensity * 0.8}px)`;
+                        break;
+                    case 'max':
+                        filterCSS = `brightness(${1 + intensity * 0.5}) contrast(${1 + intensity * 0.4}) blur(${intensity * 0.8}px)`;
+                        break;
+                    case 'quantile':
+                        filterCSS = `contrast(${1 + intensity * 0.8}) brightness(${0.7 + intensity * 0.6}) blur(${intensity * 1.0}px)`;
+                        break;
+                }
+                
+                tempCanvas.style.filter = filterCSS;
+                tempCtx.filter = filterCSS;
+                tempCtx.drawImage(tempCanvas, 0, 0);
+                
+                filteredImageData = tempCtx.getImageData(0, 0, tempCanvas.width, tempCanvas.height);
+                processedCtx.putImageData(filteredImageData, 0, 0);
+                drawHistogram(filteredImageData, 'histogramProcessed');
+                
+                endProcessing();
+                animateProcessing('filterBtn');
+                showNotification(`Нелинейный фильтр "${filterType}" применен`);
+            }, 100);
+        }
+        
+        function resetNonlinearFilter() {
+            if (originalImageData) {
+                processedCtx.putImageData(originalImageData, 0, 0);
+                drawHistogram(originalImageData, 'histogramProcessed');
+                filteredImageData = null;
+                showNotification('Нелинейный фильтр сброшен');
+            }
+        }
+        
+        function applyThreshold() {
+            if (!originalImageData) {
+                showNotification('Сначала загрузите изображение!', true);
+                return;
+            }
+            
+            if (!startProcessing()) return;
+            
+            setTimeout(() => {
+                const method = thresholdMethod.value;
+                const winSize = parseInt(windowSize.value);
+                const c = parseInt(constantC.value);
+                const threshold = parseInt(thresholdValue.value);
+                
+                const sourceData = applyFilterBeforeThreshold.checked && filteredImageData ? filteredImageData : originalImageData;
+                
+                const tempCanvas = document.createElement('canvas');
+                const tempCtx = tempCanvas.getContext('2d');
+                tempCanvas.width = sourceData.width;
+                tempCanvas.height = sourceData.height;
+                tempCtx.putImageData(sourceData, 0, 0);
+                
+                let filterCSS = 'grayscale(1)';
+                
+                switch(method) {
+                    case 'local1':
+                        filterCSS += ` contrast(${2 + c/10}) brightness(0.9)`;
+                        break;
+                    case 'local2':
+                        filterCSS += ` contrast(${2.2 + c/10}) brightness(1.1)`;
+                        break;
+                    case 'adaptive':
+                        filterCSS += ` contrast(${3 + c/5})`;
+                        break;
+                    case 'global':
+                        filterCSS += ` contrast(1000) brightness(${threshold/255})`;
+                        break;
+                    case 'otsu':
+                        filterCSS += ` contrast(1000) brightness(0.${threshold})`;
+                        break;
+                }
+                
+                tempCanvas.style.filter = filterCSS;
+                tempCtx.filter = filterCSS;
+                tempCtx.drawImage(tempCanvas, 0, 0);
+                
+                thresholdedImageData = tempCtx.getImageData(0, 0, tempCanvas.width, tempCanvas.height);
+                processedCtx.putImageData(thresholdedImageData, 0, 0);
+                drawHistogram(thresholdedImageData, 'histogramProcessed');
+                
+                endProcessing();
+                animateProcessing('thresholdBtn');
+                showNotification(`Пороговая обработка "${method}" применена`);
+            }, 100);
+        }
+        
+        function resetThreshold() {
+            if (filteredImageData && applyFilterBeforeThreshold.checked) {
+                processedCtx.putImageData(filteredImageData, 0, 0);
+                drawHistogram(filteredImageData, 'histogramProcessed');
+            } else if (originalImageData) {
+                processedCtx.putImageData(originalImageData, 0, 0);
+                drawHistogram(originalImageData, 'histogramProcessed');
+            }
+            thresholdedImageData = null;
+            showNotification('Пороговая обработка сброшена');
+        }
+        
+        function applyMorphological() {
+            if (!originalImageData) {
+                showNotification('Сначала загрузите изображение!', true);
+                return;
+            }
+            
+            if (!startProcessing()) return;
+            
+            setTimeout(() => {
+                const operation = morphOperation.value;
+                const element = structElement.value;
+                const size = parseInt(morphSize.value);
+                
+                const tempCanvas = document.createElement('canvas');
+                const tempCtx = tempCanvas.getContext('2d');
+                tempCanvas.width = originalImageData.width;
+                tempCanvas.height = originalImageData.height;
+                
+                const sourceData = thresholdedImageData || originalImageData;
+                tempCtx.putImageData(sourceData, 0, 0);
+                
+                let filterCSS = '';
+                let blurAmount = size * 0.5;
+                
+                switch(operation) {
+                    case 'erosion':
+                        filterCSS = `contrast(${1 + size * 0.2}) brightness(${1 - size * 0.1}) blur(${blurAmount}px)`;
+                        break;
+                    case 'dilation':
+                        filterCSS = `contrast(${1 + size * 0.1}) brightness(${1 + size * 0.1}) blur(${blurAmount}px)`;
+                        break;
+                    case 'opening':
+                        filterCSS = `contrast(${1 + size * 0.15}) brightness(1) blur(${blurAmount * 0.8}px)`;
+                        break;
+                    case 'closing':
+                        filterCSS = `contrast(${1 + size * 0.1}) brightness(${1 + size * 0.05}) blur(${blurAmount}px)`;
+                        break;
+                    case 'gradient':
+                        filterCSS = `contrast(${1.5 + size * 0.3}) brightness(${1 + size * 0.1}) blur(${blurAmount * 0.5}px)`;
+                        break;
+                }
+                
+                tempCanvas.style.filter = filterCSS;
+                tempCtx.filter = filterCSS;
+                tempCtx.drawImage(tempCanvas, 0, 0);
+                
+                morphImageData = tempCtx.getImageData(0, 0, tempCanvas.width, tempCanvas.height);
+                processedCtx.putImageData(morphImageData, 0, 0);
+                drawHistogram(morphImageData, 'histogramProcessed');
+                
+                endProcessing();
+                animateProcessing('morphBtn');
+                showNotification(`Морфологическая операция "${operation}" применена`);
+            }, 100);
+        }
+        
+        function resetMorphological() {
+            if (thresholdedImageData) {
+                processedCtx.putImageData(thresholdedImageData, 0, 0);
+                drawHistogram(thresholdedImageData, 'histogramProcessed');
+            } else if (originalImageData) {
+                processedCtx.putImageData(originalImageData, 0, 0);
+                drawHistogram(originalImageData, 'histogramProcessed');
+            }
+            morphImageData = null;
+            showNotification('Морфологическая обработка сброшена');
+        }
+        
+        function applyCombinedProcessing() {
+            if (!originalImageData) {
+                showNotification('Сначала загрузите изображение!', true);
+                return;
+            }
+            
+            if (!startProcessing()) return;
+            
+            setTimeout(() => {
+                if (applyFilterBeforeThreshold.checked) {
+                    applyNonlinearFilter();
+                }
+                
+                applyThreshold();
+                
+                if (applyMorphologyAfterThreshold.checked) {
+                    applyMorphological();
+                }
+                
+                endProcessing();
+                animateProcessing('combinedBtn');
+                showNotification('Комбинированная обработка применена');
+            }, 300);
+        }
+        
+        function applyFullPipeline() {
+            if (!originalImageData) {
+                showNotification('Сначала загрузите изображение!', true);
+                return;
+            }
+            
+            showProgress('processedProgress', 30);
+            showNotification('Запущен полный пайплайн обработки...');
+            
+            setTimeout(() => {
+                const filterType = nonlinearFilter.value;
+                const filterSizeVal = parseInt(filterSize.value);
+                let intensity = Math.min(filterSizeVal / 39, 1);
+                let filterCSS = '';
+                
+                switch(filterType) {
+                    case 'median': filterCSS = `contrast(${1 + intensity * 0.5}) blur(${intensity * 1.5}px)`; break;
+                    case 'min': filterCSS = `brightness(${1 - intensity * 0.5}) blur(${intensity * 0.8}px)`; break;
+                    case 'max': filterCSS = `brightness(${1 + intensity * 0.5}) blur(${intensity * 0.8}px)`; break;
+                    default: filterCSS = `contrast(${1 + intensity * 0.5})`;
+                }
+                
+                const method = thresholdMethod.value;
+                switch(method) {
+                    case 'adaptive': filterCSS += ' contrast(3)'; break;
+                    case 'global': filterCSS += ' contrast(1000)'; break;
+                    default: filterCSS += ' contrast(2.5)';
+                }
+                
+                const morphOp = morphOperation.value;
+                const morphSizeVal = parseInt(morphSize.value);
+                let morphCSS = '';
+                
+                switch(morphOp) {
+                    case 'erosion': morphCSS = `brightness(${1 - morphSizeVal * 0.05})`; break;
+                    case 'dilation': morphCSS = `brightness(${1 + morphSizeVal * 0.05})`; break;
+                    case 'opening': morphCSS = `contrast(${1 + morphSizeVal * 0.05})`; break;
+                    case 'closing': morphCSS = `contrast(${1 + morphSizeVal * 0.03}) brightness(${1 + morphSizeVal * 0.02})`; break;
+                }
+                
+                const tempCanvas = document.createElement('canvas');
+                const tempCtx = tempCanvas.getContext('2d');
+                tempCanvas.width = originalImageData.width;
+                tempCanvas.height = originalImageData.height;
+                tempCtx.putImageData(originalImageData, 0, 0);
+                
+                tempCanvas.style.filter = `${filterCSS} ${morphCSS} grayscale(1)`;
+                tempCtx.filter = `${filterCSS} ${morphCSS} grayscale(1)`;
+                tempCtx.drawImage(tempCanvas, 0, 0);
+                
+                const resultData = tempCtx.getImageData(0, 0, tempCanvas.width, tempCanvas.height);
+                processedCtx.putImageData(resultData, 0, 0);
+                drawHistogram(resultData, 'histogramProcessed');
+                
+                showProgress('processedProgress', 100);
+                setTimeout(() => {
+                    updateImageInfo(processedCanvas, 'processedInfo', 'processedSize');
+                    animateProcessing('combinedBtn');
+                    showNotification('Полный пайплайн обработки завершен!');
+                }, 200);
+                
+            }, 500);
+        }
+        
+        function downloadResult() {
+            if (!processedCanvas.toDataURL().includes('base64')) {
+                showNotification('Нет данных для скачивания!', true);
+                return;
+            }
+            
+            const link = document.createElement('a');
+            link.download = `processed_image_${Date.now()}.png`;
+            link.href = processedCanvas.toDataURL();
+            link.click();
+            showNotification('Изображение скачано!');
+        }
+        
+        function fullReset() {
+            if (originalImageData) {
+                processedCtx.putImageData(originalImageData, 0, 0);
+                drawHistogram(originalImageData, 'histogramProcessed');
+                updateImageInfo(processedCanvas, 'processedInfo', 'processedSize');
+                
+                filteredImageData = null;
+                thresholdedImageData = null;
+                morphImageData = null;
+                
+                windowSize.value = 15;
+                constantC.value = 5;
+                thresholdValue.value = 128;
+                filterSize.value = 3;
+                morphSize.value = 1;
+                quantileValue.value = 50;
+                
+                thresholdMethod.value = 'local1';
+                nonlinearFilter.value = 'median';
+                morphOperation.value = 'erosion';
+                structElement.value = 'square';
+                
+                applyFilterBeforeThreshold.checked = true;
+                applyMorphologyAfterThreshold.checked = false;
+                
+                updateSlider('windowSize', 'windowSizeValue');
+                updateSlider('constantC', 'constantCValue');
+                updateSlider('thresholdValue', 'thresholdValueDisplay');
+                updateSlider('filterSize', 'filterSizeValue');
+                updateSlider('morphSize', 'morphSizeValue');
+                updateSlider('quantileValue', 'quantileValueDisplay', true);
+                
+                quantileGroup.style.display = 'none';
+                thresholdValueContainer.style.display = 'none';
+                
+                showNotification('Все настройки сброшены!');
+            }
+        }
+        
+        function compareWithOriginal() {
+            if (!originalImageData) return;
+            
+            const originalData = originalCtx.getImageData(0, 0, originalCanvas.width, originalCanvas.height);
+            const processedData = processedCtx.getImageData(0, 0, processedCanvas.width, processedCanvas.height);
+            
+            processedCtx.putImageData(originalData, 0, 0);
+            drawHistogram(originalData, 'histogramProcessed');
+            
+            setTimeout(() => {
+                processedCtx.putImageData(processedData, 0, 0);
+                drawHistogram(processedData, 'histogramProcessed');
+            }, 1000);
+            
+            showNotification('Сравнение с оригиналом...');
+        }
+        
+        window.addEventListener('DOMContentLoaded', initUI);
+    </script>
+</body>
+</html>

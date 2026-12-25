@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отдел кадров - Динамическая форма</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>КАДРОВАЯ ФОРМА</h1>
+            <p>Динамическое создание и валидация</p>
+        </div>
+        
+        <div class="nav">
+            <a href="MAKET_DIV.html">Главная</a>
+            <a href="form.html">Кадровая форма</a>
+            <a href="page6.html">Динамическое меню</a>
+            <a href="storage.html">Хранилище</a>
+        </div>
+        
+        <div class="main-wrapper">
+            <div class="menu-column">
+                <div class="menu-title">Управление формой:</div>
+                <ul class="menu-list">
+                    <li><a href="#" onclick="event.preventDefault(); rebuildForm();">🔄 Перестроить форму</a></li>
+                    <li><a href="#" onclick="event.preventDefault(); validateAllFields();">✅ Проверить все поля</a></li>
+                    <li><a href="#" onclick="event.preventDefault(); resetForm();">🧹 Очистить форму</a></li>
+                    <li><a href="#" onclick="event.preventDefault(); fillSampleData();">📝 Заполнить пример</a></li>
+                </ul>
+            </div>
+            
+            <div class="content-column">
+                <div class="info-section">
+                    <h3>📌 Динамическая форма из массива</h3>
+                    <p><strong>Массив FormA:</strong> содержит описание всех полей</p>
+                    <p><strong>Валидация:</strong> при изменении поля и при отправке</p>
+                </div>
+                
+                <div class="form-container">
+                    <h2>📋 Карточка сотрудника</h2>
+                    <form id="hrForm" name="hrForm" onsubmit="return handleSubmit(event)"></form>
+                </div>
+                
+                <div class="console-section">
+                    <div class="console-header">
+                        <span class="console-dot red"></span>
+                        <span class="console-dot yellow"></span>
+                        <span class="console-dot green"></span>
+                        <span class="console-title">Результаты валидации</span>
+                    </div>
+                    <div class="console-content" id="validation-console">
+                        Заполните форму. Ошибки будут отображаться рядом с полями.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Лабораторная работа №6 - Динамическое меню и LocalStorage</p>
+            <p>Студент: Синяков Глеб Максимович | Группа: 12 | Дата: 23.03.2026</p>
+            <p>© 2026 Отдел кадров - Автоматизированная система управления</p>
+        </div>
+    </div>
+    
+    <script src="js/form-builder.js"></script>
+    <script src="js/form-validation.js"></script>
+    <script src="js/local-storage.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            rebuildForm();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отдел кадров - Рамка документа</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            background-color: #f5f7fa;
+            padding: 20px;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #800020;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #800020;
+        }
+        
+        .frame-container {
+            width: 90%;
+            max-width: 1300px;
+            margin: 0 auto 40px;
+            position: relative;
+        }
+        
+        .simple-frame {
+            position: relative;
+            background-color: #fffef0;
+            min-height: 400px;
+            padding: 155px 156px;
+        }
+        
+        .frame-part {
+            position: absolute;
+            background-repeat: no-repeat;
+            z-index: 10;
+        }
+        
+        :root {
+            --h-line-thickness: 35px;
+            --v-line-thickness: 36px;
+            --corner-h-length: 120px;
+            --corner-v-length: 120px;
+            --bottom-line-down: 35px;
+            --bottom-right-corner-left: 120px;
+            --bottom-line-extra: 2px;
+        }
+        
+        .corner-h {
+            height: var(--h-line-thickness);
+            width: var(--corner-h-length);
+            background-image: url('images/ramka-corner-h.jpg');
+            background-size: var(--corner-h-length) var(--h-line-thickness);
+            background-repeat: no-repeat;
+            background-position: left top;
+        }
+        
+        .corner-tl-h {
+            top: 0;
+            left: 0;
+        }
+        
+        .corner-tr-h {
+            top: 0;
+            right: 0;
+            transform: scaleX(-1);
+        }
+        
+        .corner-bl-h {
+            bottom: 0;
+            left: 0;
+            transform: scaleY(-1);
+            transform-origin: bottom left;
+        }
+        
+        .corner-br-h {
+            bottom: 0;
+            right: calc(1 * var(--bottom-right-corner-left));
+            transform: scale(-1, -1);
+            transform-origin: bottom right;
+        }
+        
+        .corner-v {
+            width: var(--v-line-thickness);
+            height: var(--corner-v-length);
+            background-image: url('images/ramka-corner-v.jpg');
+            background-size: var(--v-line-thickness) var(--corner-v-length);
+            background-repeat: no-repeat;
+            background-position: left top;
+        }
+        
+        .corner-tl-v {
+            top: var(--h-line-thickness);
+            left: 0;
+        }
+        
+        .corner-tr-v {
+            top: var(--h-line-thickness);
+            right: 0;
+            transform: scaleX(-1);
+        }
+        
+        .corner-bl-v {
+            bottom: 0;
+            left: 0;
+            transform: scaleY(-1);
+        }
+        
+        .corner-br-v {
+            bottom: 0;
+            right: 0;
+            transform: scale(-1, -1);
+        }
+        
+        .border-left {
+            left: 0;
+            top: calc(var(--h-line-thickness) + var(--corner-v-length));
+            bottom: var(--corner-v-length);
+            width: var(--v-line-thickness);
+            background-image: url('images/ramka-line-v.jpg');
+            background-repeat: repeat-y;
+            background-size: var(--v-line-thickness) auto;
+            background-position: left top;
+        }
+        
+        .border-right {
+            right: 0;
+            top: calc(var(--h-line-thickness) + var(--corner-v-length));
+            bottom: var(--corner-v-length);
+            width: var(--v-line-thickness);
+            background-image: url('images/ramka-line-v.jpg');
+            background-repeat: repeat-y;
+            background-size: var(--v-line-thickness) auto;
+            background-position: right top;
+            transform: scaleX(-1);
+        }
+        
+        .border-top {
+            top: 0;
+            left: var(--corner-h-length);
+            right: var(--corner-h-length);
+            height: var(--h-line-thickness);
+            background-image: url('images/ramka-line-h.jpg');
+            background-repeat: repeat-x;
+            background-size: auto var(--h-line-thickness);
+        }
+        
+        .border-bottom {
+            bottom: calc(-1 * var(--bottom-line-down));
+            left: calc(var(--corner-h-length) - var(--bottom-line-extra));
+            right: calc(var(--corner-h-length) - var(--bottom-line-extra));
+            height: var(--h-line-thickness);
+            background-image: url('images/ramka-line-h.jpg');
+            background-repeat: repeat-x;
+            background-size: auto var(--h-line-thickness);
+            transform: scaleY(-1);
+        }
+        
+        .frame-content {
+            position: relative;
+            z-index: 20;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .document-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #800020;
+        }
+        
+        .document-title {
+            font-size: 2rem;
+            color: #800020;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .document-subtitle {
+            font-size: 1.3rem;
+            color: #660019;
+            font-style: italic;
+        }
+        
+        .document-content {
+            padding: 20px 0;
+        }
+        
+        .document-section {
+            margin-bottom: 25px;
+        }
+        
+        .document-section h3 {
+            color: #800020;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+            padding-left: 15px;
+            border-left: 3px solid #800020;
+        }
+        
+        .document-section p {
+            margin-bottom: 12px;
+            text-align: justify;
+            padding-left: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .document-footer {
+            margin-top: 40px;
+            padding-top: 25px;
+            border-top: 2px solid #800020;
+        }
+        
+        .signature-block {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        
+        .signature {
+            flex: 1;
+            min-width: 250px;
+            margin: 15px;
+            text-align: center;
+        }
+        
+        .signature-line {
+            width: 200px;
+            height: 1px;
+            background-color: #333;
+            margin: 40px auto 8px;
+            border-bottom: 2px solid #333;
+        }
+        
+        .signature-text {
+            font-size: 1rem;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .back-link {
+            display: block;
+            width: 220px;
+            margin: 40px auto;
+            padding: 15px 25px;
+            background-color: #800020;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .back-link:hover {
+            background-color: #660019;
+        }
+        
+        .info-box {
+            background-color: #f9e6ed;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            border-left: 4px solid #800020;
+        }
+        
+        .employee-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .employee-table th {
+            background-color: #800020;
+            color: white;
+            padding: 10px;
+            border: 1px solid #660019;
+        }
+        
+        .employee-table td {
+            padding: 8px;
+            border: 1px solid #ccc;
+        }
+        
+        .employee-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <h1>Отдел кадров - Кадровые документы</h1>
+    
+    <div class="info-box">
+        <p><strong>Официальные документы отдела кадров оформляются в рамке с использованием разрезанного изображения. Рамка резиновая - размеры адаптируются под содержание.</strong></p>
+    </div>
+    
+    <div class="frame-container">
+        <div class="simple-frame">
+            <div class="frame-part corner-h corner-tl-h"></div>
+            <div class="frame-part corner-h corner-tr-h"></div>
+            <div class="frame-part corner-h corner-bl-h"></div>
+            <div class="frame-part corner-h corner-br-h"></div>
+            
+            <div class="frame-part corner-v corner-tl-v"></div>
+            <div class="frame-part corner-v corner-tr-v"></div>
+            <div class="frame-part corner-v corner-bl-v"></div>
+            <div class="frame-part corner-v corner-br-v"></div>
+            
+            <div class="frame-part border-left"></div>
+            <div class="frame-part border-right"></div>
+            <div class="frame-part border-top"></div>
+            <div class="frame-part border-bottom"></div>
+            
+            <div class="frame-content">
+                <div class="document-header">
+                    <div class="document-title">ПРИКАЗ № 247-К</div>
+                    <div class="document-subtitle">по личному составу отдела кадров</div>
+                    <p>г. Москва, 22 февраля 2026 года</p>
+                </div>
+                
+                <div class="document-content">
+                    <div class="document-section">
+                        <h3>О назначении на должность</h3>
+                        <p>Назначить Синякова Глеба Максимовича на должность начальника отдела кадров с 22 февраля 2026 года с окладом согласно штатному расписанию. Основание: трудовой договор № 247-К от 22.02.2026.</p>
+                    </div>
+                    
+                    <div class="document-section">
+                        <h3>Об утверждении штатного расписания</h3>
+                        <p>Утвердить штатное расписание отдела кадров на 2026 год в следующем составе:</p>
+                    </div>
+                    
+                    <div class="document-section">
+                        <h3>О премировании сотрудников</h3>
+                        <p>Выплатить премию сотрудникам отдела кадров по итогам работы за первый квартал 2026 года в размере 25% от должностного оклада. Основание: служебная записка начальника отдела.</p>
+                    </div>
+                    
+                    <div class="document-section">
+                        <h3>О предоставлении отпуска</h3>
+                        <p>Предоставить ежегодный оплачиваемый отпуск сотрудникам отдела кадров согласно графику отпусков на 2026 год. Замещение на период отпусков возложить на временно исполняющих обязанности.</p>
+                    </div>
+                    
+                    <div class="document-section">
+                        <h3>О проведении аттестации</h3>
+                        <p>Провести аттестацию сотрудников отдела кадров в период с 15 по 30 марта 2026 года. Создать аттестационную комиссию в составе: председатель - заместитель директора по персоналу, члены комиссии - начальники отделов.</p>
+                    </div>
+                    
+                    <div class="document-section">
+                        <h3>О повышении квалификации</h3>
+                        <p>Направить сотрудников отдела кадров на курсы повышения квалификации по программе "Современные технологии управления персоналом" в период с 1 по 15 апреля 2026 года. Оплату произвести за счет средств предприятия.</p>
+                    </div>
+                </div>
+                
+                <div class="document-footer">
+                    <div class="signature-block">
+                        <div class="signature">
+                            <div class="signature-line"></div>
+                            <div class="signature-text">Генеральный директор</div>
+                            <div class="signature-text">Иванов И.И.</div>
+                        </div>
+                        <div class="signature">
+                            <div class="signature-line"></div>
+                            <div class="signature-text">Начальник отдела кадров</div>
+                            <div class="signature-text">Синяков Г.М.</div>
+                        </div>
+                    </div>
+                    <p style="text-align: right; margin-top: 20px;">С приказом ознакомлены: __________________</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <a href="index.html" class="back-link">Вернуться на главную страницу</a>
+</body>
+</html>

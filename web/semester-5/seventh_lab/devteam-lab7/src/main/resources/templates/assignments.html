@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{assignments.title}">Assignments</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/layout :: navbar('assignments')}"></div>
+
+<div class="container">
+    <div th:if="${assignError}" class="alert-error" th:text="#{assignments.error}">Error</div>
+
+    <div class="card">
+        <h2 th:text="#{assignments.addTitle}">Assign Developer</h2>
+        <form th:action="@{/assignments}" method="post" class="form-inline">
+            <div class="form-group">
+                <label th:text="#{assignments.project}">Project</label>
+                <select name="projectId" required>
+                    <option th:each="p : ${projects}"
+                            th:value="${p.id}"
+                            th:text="|#${p.id} - ${p.techTask.description}|">Project</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label th:text="#{assignments.developer}">Developer</label>
+                <select name="developerId" required>
+                    <option th:each="d : ${availableDevelopers}"
+                            th:value="${d.id}"
+                            th:text="|${d.fullName} (${d.qualification})|">Dev</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label th:text="#{assignments.hours}">Hours</label>
+                <input type="number" name="hours" min="1" value="40" required>
+            </div>
+            <button type="submit" class="btn" th:text="#{common.add}">Assign</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2 th:text="#{assignments.title}">Assignments</h2>
+        <table>
+            <thead>
+            <tr>
+                <th th:text="#{common.id}">ID</th>
+                <th th:text="#{assignments.project}">Project</th>
+                <th th:text="#{assignments.developer}">Developer</th>
+                <th th:text="#{assignments.hours}">Hours</th>
+                <th th:text="#{common.actions}">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="a : ${assignmentPage.content}">
+                <td th:text="${a.id}">1</td>
+                <td th:text="|#${a.project.id} - ${a.project.techTask.description}|">Project</td>
+                <td th:text="${a.developer.fullName}">Developer</td>
+                <td th:text="${a.hours}">40</td>
+                <td>
+                    <form th:action="@{/assignments/{id}/hours(id=${a.id})}" method="post" class="form-inline">
+                        <input type="number" name="extraHours" min="1" value="8" style="width:70px;">
+                        <button type="submit" class="btn btn-sm" th:text="#{assignments.addHours}">+ Hours</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${assignmentPage.empty}">
+                <td colspan="5" th:text="#{common.empty}">Empty</td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div th:replace="~{fragments/layout :: pagination(${assignmentPage}, '/assignments', ${pageSize})}"></div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "lab7-express",
+  "version": "1.0.0",
+  "description": "Лабораторная работа №7 часть 2 - AJAX и Express",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "author": "Синяков Глеб Максимович, группа 12",
+  "license": "MIT"
+}

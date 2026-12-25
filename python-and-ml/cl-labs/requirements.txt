@@ -1,0 +1,16 @@
+flask>=3.0.0
+requests
+wikipedia-api
+pymorphy3
+pymorphy3-dicts-ru
+simplemma
+matplotlib
+numpy
+scipy
+pandas
+nltk
+scikit-learn
+httpx
+gensim
+python-docx
+pytest

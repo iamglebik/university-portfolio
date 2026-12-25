@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Fine-tuning BERT — РГР №4 (часть 2, вариант 1)</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <h1>Дообучение BERT</h1>
+    <span class="tags">РГР №4 · ЧАСТЬ 2 · ВАРИАНТ 1 (№21) · КЛАССИФИКАЦИЯ ТЕКСТОВ</span>
+  </div>
+
+  <div class="steps">
+    <span class="step done" id="step-1"><span class="num">1</span>Датасет</span>
+    <span class="arrow">→</span>
+    <span class="step" id="step-2"><span class="num">2</span>Параметры</span>
+    <span class="arrow">→</span>
+    <span class="step" id="step-3"><span class="num">3</span>Fine-tuning</span>
+  </div>
+
+  <div class="controls">
+    <span class="badge">Transformers + Trainer</span>
+  </div>
+</header>
+
+<main class="layout">
+
+  <aside class="sidebar">
+
+    <section class="card">
+      <h2>Шаг 1 · Датасет</h2>
+      <div class="hint">
+        Размеченные тексты на русском языке (3 класса) в <b>data/sample_cls.jsonl</b>.
+      </div>
+      <div class="check done">
+        <span class="dot"></span>
+        <span>Датасет подключён</span>
+      </div>
+      <div class="stat-row"><span>Всего примеров:</span><b id="ds-total">—</b></div>
+      <div class="stat-row"><span>Train / Val:</span><b id="ds-split">—</b></div>
+    </section>
+
+    <section class="card">
+      <h2>Шаг 2 · Гиперпараметры</h2>
+      <label style="color: var(--text-dim); font-size: 12px; display: block; margin-bottom: 8px;">
+        Модель BERT:
+        <select id="cfg-model" style="margin-top: 4px;">
+          <option value="cointegrated/rubert-tiny2">cointegrated/rubert-tiny2 (быстрая)</option>
+          <option value="DeepPavlov/rubert-base-cased">DeepPavlov/rubert-base-cased</option>
+          <option value="bert-base-multilingual-cased">bert-base-multilingual-cased</option>
+        </select>
+      </label>
+
+      <div class="row" style="margin-bottom: 8px;">
+        <label style="flex: 1; color: var(--text-dim); font-size: 12px;">
+          max_length:
+          <select id="cfg-maxlen" style="margin-top: 4px;">
+            <option value="128" selected>128</option>
+            <option value="256">256</option>
+            <option value="512">512</option>
+          </select>
+        </label>
+        <label style="flex: 1; color: var(--text-dim); font-size: 12px;">
+          Learning rate:
+          <select id="cfg-lr" style="margin-top: 4px;">
+            <option value="2e-5">2e-5</option>
+            <option value="3e-5" selected>3e-5</option>
+            <option value="5e-5">5e-5</option>
+          </select>
+        </label>
+      </div>
+
+      <label style="color: var(--text-dim); font-size: 12px; display: block; margin-bottom: 8px;">
+        Эпохи обучения:
+        <select id="cfg-epochs" style="margin-top: 4px;">
+          <option value="3">3 эпохи</option>
+          <option value="4" selected>4 эпохи</option>
+          <option value="6">6 эпох</option>
+        </select>
+      </label>
+
+      <label class="toggle" style="margin-top: 6px;">
+        <input type="checkbox" id="cfg-freeze">
+        <span>Заморозить энкодер BERT</span>
+      </label>
+    </section>
+
+    <section class="card">
+      <h2>Шаг 3 · Обучение</h2>
+      <button id="train-btn">Запустить дообучение BERT</button>
+      <div class="check" id="chk-trained">
+        <span class="dot"></span>
+        <span id="chk-trained-text">Модель ещё не дообучена</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Метрики</h2>
+      <div class="stat-row"><span>Accuracy (val):</span><b id="sum-acc">—</b></div>
+      <div class="stat-row"><span>Eval Loss:</span><b id="sum-loss">—</b></div>
+      <div class="stat-row"><span>Время обучения:</span><b id="sum-time">—</b></div>
+      <div class="stat-row"><span>Устройство:</span><b id="sum-dev">—</b></div>
+    </section>
+
+    <section class="card">
+      <h2>Просмотр</h2>
+      <button id="open-ds-btn" class="ghost">Датасет (JSONL)</button>
+      <button id="open-json-btn" class="ghost">JSON-отчёт</button>
+    </section>
+
+  </aside>
+
+  <section class="content">
+
+    <div class="content-header">
+      <h2>Результаты — РГР №4 (часть 2 · Классификация)</h2>
+      <div class="pager">
+        <span id="header-info">Вариант 1 · [CLS] Head</span>
+      </div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="overview" class="active">1 · Архитектура и токенизация</button>
+      <button data-tab="metrics">2 · Обучение и метрики</button>
+      <button data-tab="val">3 · Проверка на валидации</button>
+      <button data-tab="probe">4 · Интерактивная классификация</button>
+    </div>
+
+    <div class="results" id="tab-content">
+      <div class="empty-tab">
+        Нажмите <b>«Запустить дообучение BERT»</b> слева — модель загрузит предобученный энкодер,
+        добавит классификационный слой поверх <code>[CLS]</code> и покажет результаты.
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="statusbar">
+  <span id="status">Готово</span>
+</footer>
+
+<div class="modal" id="modal-json">
+  <div class="modal-box" style="min-width: 640px; max-width: 900px;">
+    <h3 id="modal-title">Отчёт</h3>
+    <pre id="modal-pre"
+         style="background: var(--panel-alt); border: 1px solid var(--border);
+                border-radius: 8px; padding: 12px; max-height: 60vh; overflow: auto;
+                font-family: Consolas, monospace; font-size: 12px; color: var(--text);">—</pre>
+    <div class="modal-actions">
+      <button class="ghost" data-close>Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{customers.title}">Customers</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/layout :: navbar('customers')}"></div>
+
+<div class="container">
+    <div class="card">
+        <h2 th:text="#{customers.addTitle}">Add Customer</h2>
+        <form th:action="@{/customers}" th:object="${newCustomer}" method="post" class="form-inline">
+            <div class="form-group">
+                <label th:text="#{customers.name}">Name</label>
+                <input type="text" th:field="*{name}" required>
+            </div>
+            <div class="form-group">
+                <label th:text="#{customers.contact}">Contact</label>
+                <input type="text" th:field="*{contactInfo}">
+            </div>
+            <button type="submit" class="btn" th:text="#{common.add}">Add</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2 th:text="#{customers.title}">Customers</h2>
+        <table>
+            <thead>
+            <tr>
+                <th th:text="#{common.id}">ID</th>
+                <th th:text="#{customers.name}">Name</th>
+                <th th:text="#{customers.contact}">Contact</th>
+                <th th:text="#{common.actions}">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="c : ${customerPage.content}">
+                <td th:text="${c.id}">1</td>
+                <td th:text="${c.name}">Customer</td>
+                <td th:text="${c.contactInfo}">Contact</td>
+                <td>
+                    <a th:href="@{/projects(customerId=${c.id})}" class="btn btn-sm" th:text="#{customers.viewProjects}">Projects</a>
+                </td>
+            </tr>
+            <tr th:if="${customerPage.empty}">
+                <td colspan="4" th:text="#{common.empty}">Empty</td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div th:replace="~{fragments/layout :: pagination(${customerPage}, '/customers', ${pageSize})}"></div>
+    </div>
+</div>
+
+</body>
+</html>

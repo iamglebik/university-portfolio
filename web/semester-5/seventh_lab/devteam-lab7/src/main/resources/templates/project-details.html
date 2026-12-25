@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{projects.detailsTitle(${project.id})}">Project Details</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/layout :: navbar('projects')}"></div>
+
+<div class="container">
+    <div class="card">
+        <h2 th:text="#{projects.detailsTitle(${project.id})}">Project #1</h2>
+        <p><strong th:text="#{projects.customer}">Customer</strong>: <span th:text="${project.techTask.customer.name}"></span></p>
+        <p><strong th:text="#{projects.techTask}">Tech Task</strong>: <span th:text="${project.techTask.description}"></span></p>
+        <p><strong th:text="#{projects.cost}">Cost</strong>: <span th:text="${project.cost}"></span></p>
+        <p><strong th:text="#{projects.createdAt}">Created</strong>: <span th:text="${project.createdAt}"></span></p>
+        <a th:href="@{/projects}" class="btn btn-sm btn-secondary" th:text="#{common.back}">Back</a>
+    </div>
+
+    <div class="card">
+        <h3 th:text="#{projects.assignedDevs}">Assigned Developers</h3>
+        <table>
+            <thead>
+            <tr>
+                <th th:text="#{developers.fullName}">Developer</th>
+                <th th:text="#{developers.qualification}">Qualification</th>
+                <th th:text="#{assignments.hours}">Hours</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="a : ${assignments}">
+                <td th:text="${a.developer.fullName}">Dev</td>
+                <td th:text="${a.developer.qualification}">Java</td>
+                <td th:text="${a.hours}">0</td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(assignments)}">
+                <td colspan="3" th:text="#{common.empty}">Empty</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h3 th:text="#{projects.invoices}">Invoices</h3>
+        <table>
+            <thead>
+            <tr>
+                <th th:text="#{common.id}">ID</th>
+                <th th:text="#{invoices.amount}">Amount</th>
+                <th th:text="#{invoices.status}">Status</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="inv : ${invoices}">
+                <td th:text="${inv.id}">1</td>
+                <td th:text="${inv.amount}">0</td>
+                <td>
+                    <span th:if="${inv.paid}" class="badge badge-success" th:text="#{invoices.paid}">Paid</span>
+                    <span th:unless="${inv.paid}" class="badge badge-danger" th:text="#{invoices.unpaid}">Unpaid</span>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(invoices)}">
+                <td colspan="3" th:text="#{common.empty}">Empty</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Разработчики проекта</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header><h1>Разработчики проекта</h1></header>
+<div class="container">
+    <div class="card">
+        <form method="get" th:action="@{/app/project-devs}">
+            <label>Выберите проект для просмотра:</label>
+            <select name="projectId" class="custom-select" onchange="this.form.submit()">
+                <option value="" disabled selected>-- Выберите проект --</option>
+                <option th:each="p : ${allProjects}"
+                        th:value="${p.id}"
+                        th:text="'Проект №' + ${p.id} + ' (Стоимость: ' + ${p.cost} + ')'"
+                        th:selected="${p.id == selectedProjectId}">
+                </option>
+            </select>
+        </form>
+
+        <!-- Таблица показывается только если выбран проект -->
+        <div th:if="${developers != null}">
+            <table>
+                <tr><th>ID</th><th>ФИО</th><th>Квалификация</th></tr>
+                <tr th:each="d : ${developers}">
+                    <td th:text="${d.id}">1</td>
+                    <td th:text="${d.fullName}">—</td>
+                    <td th:text="${d.qualification}">—</td>
+                </tr>
+            </table>
+            <p th:if="${#lists.isEmpty(developers)}" style="color:#cc0000;">На этот проект еще никто не назначен.</p>
+        </div>
+
+        <a th:href="@{/app/}" class="back-link">← На главную</a>
+    </div>
+</div>
+</body>
+</html>

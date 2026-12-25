@@ -1,0 +1,7 @@
+USE Ucheb_11;
+GO
+
+SELECT *
+FROM Products
+WHERE price BETWEEN 20000 AND 40000
+GO

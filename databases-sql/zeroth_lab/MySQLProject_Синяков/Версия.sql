@@ -1,0 +1,1 @@
+EXEC sp_helpdb 'Ucheb_11_Синяков'

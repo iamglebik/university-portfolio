@@ -1,0 +1,62 @@
+<div class="card">
+  <div class="card-header">
+    <h3>{{ isEditMode ? 'Редактирование' : 'Добавление' }} разработчика</h3>
+  </div>
+  <div class="card-body">
+    
+    @if (isLoading) {
+      <div class="alert alert-info">
+        Загрузка данных...
+      </div>
+    } @else {
+      <form #developerForm="ngForm" (ngSubmit)="save()">
+
+        <div class="mb-3">
+          <label for="name" class="form-label">Имя:</label>
+          <input 
+            type="text" 
+            class="form-control" 
+            id="name"
+            name="name"
+            [(ngModel)]="developer.name" 
+            required>
+        </div>
+
+        <div class="mb-3">
+          <label for="qualification" class="form-label">Квалификация:</label>
+          <input 
+            type="text" 
+            class="form-control" 
+            id="qualification"
+            name="qualification"
+            [(ngModel)]="developer.qualification" 
+            required>
+        </div>
+
+        <div class="mb-3">
+          <label for="salary" class="form-label">Зарплата ($):</label>
+          <input 
+            type="number" 
+            class="form-control" 
+            id="salary"
+            name="salary"
+            [(ngModel)]="developer.salary" 
+            required>
+        </div>
+
+        <button 
+          type="submit" 
+          class="btn btn-primary me-2"
+          [disabled]="!developerForm.form.valid">
+          {{ isEditMode ? 'Сохранить' : 'Добавить' }}
+        </button>
+        <button 
+          type="button" 
+          class="btn btn-secondary" 
+          (click)="cancel()">
+          Отмена
+        </button>
+      </form>
+    }
+  </div>
+</div>

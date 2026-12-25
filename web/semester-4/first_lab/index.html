@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа №1 - Отдел кадров</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eaeaea;
+        }
+        
+        h1 {
+            color: #8B0000;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .variant {
+            color: #800020;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+        
+        .tasks {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .task-card {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 25px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 4px solid #800020;
+        }
+        
+        .task-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .task-card h3 {
+            color: #8B0000;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .task-card h3::before {
+            content: "•";
+            color: #800020;
+            font-size: 2rem;
+            margin-right: 10px;
+        }
+        
+        .task-card p {
+            margin-bottom: 20px;
+            color: #555;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color:#800020;;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #660019;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eaeaea;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        .student-info {
+            background-color: #f5e8ef;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 4px solid #800020;
+        }
+        
+        .student-info p {
+            margin-bottom: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .tasks {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Лабораторная работа №1</h1>
+            <p class="subtitle">HTML, CSS</p>
+            <p class="variant">Вариант 20: Отдел кадров</p>
+        </header>
+        
+        <div class="student-info">
+            <p><strong>Студент:</strong> Синяков Глеб Максимович</p>
+            <p><strong>Группа:</strong> 12</p>
+            <p><strong>Дата выполнения:</strong> 09.02.26</p>
+        </div>
+        
+        <div class="tasks">
+            <div class="task-card">
+                <h3>Задание 1</h3>
+                <p>Создание двух HTML-страниц: page1.html содержит описание проекта с закладками, page2.html содержит ссылки на закладки первой страницы.</p>
+                <div class="button-group">
+                    <a href="page1.html" class="btn">Перейти к page1.html</a>
+                    <a href="page2.html" class="btn">Перейти к page2.html</a>
+                </div>
+            </div>
+            
+            <div class="task-card">
+                <h3>Задание 2</h3>
+                <p>Страница page3.html с использованием Google Fonts. Выбраны и настроены два шрифта для оформления текста.</p>
+                <a href="page3.html" class="btn">Перейти к page3.html</a>
+            </div>
+            
+            <div class="task-card">
+                <h3>Задание 3</h3>
+                <p>Страница page4.html с таблицей из трех столбцов. Таблица имеет одиночные рамки, объединенные ячейки и оформленный заголовок.</p>
+                <a href="page4.html" class="btn">Перейти к page4.html</a>
+            </div>
+            
+            <div class="task-card">
+                <h3>Задание 4</h3>
+                <p>Страница page5.html с резиновым фоном из разрезанного изображения рамки. Размеры рамки адаптируются под размер текста и окна браузера.</p>
+                <a href="page5.html" class="btn">Перейти к page5.html</a>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Лабораторная работа по дисциплине "Web-технологии"</p>
+            <p>Максимальное количество баллов за работу – 30</p>
+            <p>© 2025</p>
+        </footer>
+    </div>
+</body>
+</html>

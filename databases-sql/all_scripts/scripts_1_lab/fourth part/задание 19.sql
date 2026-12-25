@@ -1,0 +1,6 @@
+USE Ucheb_11
+GO
+
+SELECT ROUND(AVG(CAST(KolNas AS FLOAT)), 1)
+FROM Tabl_Kontinent$
+GO
